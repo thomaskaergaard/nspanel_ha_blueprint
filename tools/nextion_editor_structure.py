@@ -174,6 +174,31 @@ def replace_picture(main, pid: int, picture_id: int, image: Path, debug_dir: Pat
     shot(debug_dir, f"picture_replace_confirmed_{picture_id}")
 
 
+def wait_saved(hmi_path: Path, timeout: float = 600) -> None:
+    """Wait until the editor has finished writing the project (large saves take minutes)."""
+    time.sleep(20)
+    deadline = time.time() + timeout
+    last = None
+    stable_since = time.time()
+    while time.time() < deadline:
+        try:
+            stat = hmi_path.stat()
+            state = (stat.st_size, stat.st_mtime)
+        except OSError:
+            state = None
+        if state != last:
+            last = state
+            stable_since = time.time()
+        elif time.time() - stable_since >= 15:
+            try:
+                page_names(hmi_path)
+                return
+            except Exception:  # still being written, or locked by the editor
+                pass
+        time.sleep(3)
+    print("warning: the saved project did not settle in time")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("hmi", type=Path)
@@ -229,7 +254,7 @@ def main() -> int:
     if not saved:
         print("Save button not found; pressing Ctrl+S")
         keyboard.send_keys("^s")
-    time.sleep(20)
+    wait_saved(hmi_path)
     shot(debug_dir, "saved")
     compile_tft.dismiss_dialogs(proc.pid, main.handle, debug_dir)
     proc.kill()
