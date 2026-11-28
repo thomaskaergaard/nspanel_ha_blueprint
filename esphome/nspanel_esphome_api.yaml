@@ -40,7 +40,7 @@ api:
             ESP_LOGV("${TAG_API}", "Action: command");
             ESP_LOGV("${TAG_API}", "  cmd: %s", cmd.c_str());
             // Glass themes (EU): send the themed weather picture
-            if (display_mode == 1 and cmd.rfind("home.weather.pic=", 0) == 0) {
+            if (display_mode == 1 and strncmp(cmd.c_str(), "home.weather.pic=", 17) == 0) {
               const uint8_t themed = theme_weather_picture(atoi(cmd.c_str() + 17));
               if (themed > 0) {
                 disp1->send_command_printf("home.weather.pic=%" PRIu8, themed);
