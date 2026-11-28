@@ -84,7 +84,7 @@ def main():
                       PICS / f"{pid}.png", (85, 235))
         browser.close()
     for p in sorted(PICS.glob("*.png"), key=lambda p: int(p.stem) if p.stem.isdigit() else 0):
-        if p.stem.isdigit() and int(p.stem) >= 83:
+        if p.stem.isdigit() and int(p.stem) >= 82:
             Image.open(p).convert("RGB").save(p)
 
 

@@ -30,11 +30,11 @@ namespace nspanel_ha_blueprint {
 
         /// First themed weather picture (weather picture 1 = unknown): home (40x40), weather pages (100x100).
         constexpr uint8_t WEATHER_BASE[2] = {52, 67};
-        constexpr uint8_t WEATHER_PAGE_BASE[2] = {91, 106};
+        constexpr uint8_t WEATHER_PAGE_BASE[2] = {90, 105};
         constexpr uint8_t WEATHER_COUNT = 15;
 
         /// Page background picture per theme; +1 = button tiles off, +2 = button tiles on.
-        constexpr uint8_t PAGE_PICTURE[2] = {85, 88};
+        constexpr uint8_t PAGE_PICTURE[2] = {84, 87};
         /// Button page pictures of the original design (off, on).
         constexpr uint8_t BUTTON_PICTURE_CLASSIC[2] = {46, 47};
     }  // namespace theme

@@ -24,7 +24,7 @@ with sync_playwright() as pw:
         p.screenshot(path=bg)
         fill_bar(bg, t)
         p.goto(f'file://{HERE}/bg.html?t={t}&plain=1'); p.evaluate('document.fonts.ready'); p.wait_for_timeout(300)
-        plain = str(HERE.parent/'pics'/f'{83 if t=="dark" else 84}.png')
+        plain = str(HERE.parent/'pics'/f'{82 if t=="dark" else 83}.png')
         p.screenshot(path=plain)
         fill_bar(plain, t)
         for i,(name,cp) in enumerate(W,1):

@@ -93,8 +93,11 @@ def set_clipboard(text: str) -> None:
 def grow_page(main, name: str, size: int, pages: list[str], debug_dir: Path) -> None:
     """Append comment lines (about `size` bytes in the page block) to the page's Preinitialize event."""
     main.set_focus()
-    mouse.click(coords=PAGE_LIST_FIRST_ROW)
+    mouse.click(coords=PAGE_LIST_FIRST_ROW)  # the top visible row: the list may be scrolled
     time.sleep(1)
+    for _ in range(len(pages) + 2):
+        keyboard.send_keys("{UP}")  # Up stops at page 0
+        time.sleep(0.05)
     for _ in range(pages.index(name)):
         keyboard.send_keys("{DOWN}")
         time.sleep(0.2)

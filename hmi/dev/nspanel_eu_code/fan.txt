@@ -27,11 +27,11 @@ Page fan
             vis bt_oscillate,0
             if(swipex2==1)
             {
-                sys2=88
+                sys2=87
                 sys1=6438
             }else
             {
-                sys2=85
+                sys2=84
                 sys1=65535
             }
             fan.pic=sys2
@@ -58,8 +58,8 @@ Page fan
                 fan_value.pco=23343
                 bt_oscillate.bco=63422
                 bt_oscillate.pco=6438
-                fanslider.pic=123
-                fanslider.pic1=124
+                fanslider.pic=122
+                fanslider.pic1=123
                 swipey2=50778
             }else
             {
@@ -67,8 +67,8 @@ Page fan
                 fan_value.pco=38133
                 bt_oscillate.bco=4259
                 bt_oscillate.pco=65535
-                fanslider.pic=121
-                fanslider.pic1=122
+                fanslider.pic=120
+                fanslider.pic1=121
                 swipey2=14824
             }
             sendme

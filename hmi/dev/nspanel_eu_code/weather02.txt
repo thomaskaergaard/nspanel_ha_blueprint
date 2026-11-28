@@ -26,11 +26,11 @@ Page weather02
             }
             if(swipex2==1)
             {
-                sys2=88
+                sys2=87
                 sys1=6438
             }else
             {
-                sys2=85
+                sys2=84
                 sys1=65535
             }
             weather02.pic=sys2
@@ -64,10 +64,10 @@ Page weather02
                 value03_icon.pco=23343
                 value04_icon.pco=23343
                 value05_icon.pco=23343
-                if(weather_icon.pic<91)
+                if(weather_icon.pic<90)
                 {
-                    weather_icon.pic+=105
-                }else if(weather_icon.pic>=91&&weather_icon.pic<106)
+                    weather_icon.pic+=104
+                }else if(weather_icon.pic>=90&&weather_icon.pic<105)
                 {
                     weather_icon.pic+=15
                 }
@@ -81,10 +81,10 @@ Page weather02
                 value03_icon.pco=38133
                 value04_icon.pco=38133
                 value05_icon.pco=38133
-                if(weather_icon.pic<91)
+                if(weather_icon.pic<90)
                 {
-                    weather_icon.pic+=90
-                }else if(weather_icon.pic>=106&&weather_icon.pic<121)
+                    weather_icon.pic+=89
+                }else if(weather_icon.pic>=105&&weather_icon.pic<120)
                 {
                     weather_icon.pic-=15
                 }

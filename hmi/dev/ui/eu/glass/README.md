@@ -9,9 +9,9 @@
 | 51 | home background, light theme |
 | 52-66 | weather icons 1-15, dark theme (40x40, cropped from picture 50 at x 20, y 148) |
 | 67-81 | weather icons 1-15, light theme (cropped from picture 51) |
-| 83 / 84 | home background without the six tiles and the menu squares, dark / light |
+| 82 / 83 | home background without the six tiles and the menu squares, dark / light |
 
-The home page uses 83/84 as its background (`home.pic=sys2+33`) while every home
+The home page uses 82/83 as its background (`home.pic=sys2+32`) while every home
 component still crops 50/51. A tile or menu square therefore shows only while its
 button is visible: the blueprint hides unused custom buttons (`vis 0`) and the firmware
 hides the notification, QR code and utilities buttons.
@@ -32,7 +32,7 @@ Preinitialize event (it reads `swipex2` like the home page). `render_pages.py` d
 shared pictures and `preview.py` renders what the panel shows, with sample content:
 
 ```bash
-python render_pages.py            # pictures 85-124 in ../pics
+python render_pages.py            # pictures 84-123 in ../pics
 python pages.py --apply           # positions + theme code into hmi/dev/nspanel_eu_code/*.txt
 python ../../../../../tools/nextion_hmi_sync.py --variant nspanel_eu
 python preview.py /tmp/previews   # PNGs per page and theme (needs the Ubuntu webfont, see preview.py)
@@ -40,15 +40,15 @@ python preview.py /tmp/previews   # PNGs per page and theme (needs the Ubuntu we
 
 | Picture | Content |
 |---|---|
-| 85 / 88 | page background (dark / light): flat header, one card from y 44 to 314 |
-| 86 / 89 | 85 / 88 plus the ten button tiles (off) and two slider grooves |
-| 87 / 90 | 85 / 88 plus the ten button tiles (on) and the two slider fills |
-| 91-105 / 106-120 | 100x100 weather pictures 1-15 on the card colour (weather pages) |
-| 121 / 122, 123 / 124 | 85x235 vertical slider track / fill (cover, fan), dark / light |
+| 84 / 87 | page background (dark / light): flat header, one card from y 44 to 314 |
+| 85 / 88 | 84 / 87 plus the ten button tiles (off) and two slider grooves |
+| 86 / 89 | 84 / 87 plus the ten button tiles (on) and the two slider fills |
+| 90-104 / 105-119 | 100x100 weather pictures 1-15 on the card colour (weather pages) |
+| 120 / 121, 122 / 123 | 85x235 vertical slider track / fill (cover, fan), dark / light |
 
-So the light picture is always the dark one + 3 (85-87 / 88-90), and the firmware picks
-the tile pictures with `theme_button_picture()`. The slider band (y 260-313) of 86/89
-and 87/90 is shared by the settings and climate sliders: they crop the groove from the
+So the light picture is always the dark one + 3 (84-86 / 87-89), and the firmware picks
+the tile pictures with `theme_button_picture()`. The slider band (y 260-313) of 85/88
+and 86/89 is shared by the settings and climate sliders: they crop the groove from the
 "off" picture and the fill from the "on" picture. Header labels and the card interior are
 exact RGB565 colours, so solid colour components (labels, popups, page dots on the
 button pages) blend in. The colours are in `pages.RGB`.

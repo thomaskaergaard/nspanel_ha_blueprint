@@ -18,12 +18,12 @@ HERE = Path(__file__).resolve().parent
 CODE_DIR = HERE.parents[2] / "nspanel_eu_code"
 
 # --- Pictures (ids in nspanel_eu.HMI) --------------------------------------------------------
-HOME_PLAIN = {"dark": 83, "light": 84}   # home background without tiles (tiles come from 50/51)
-PAGE = {"dark": 85, "light": 88}         # page background: header + card
-OFF = {"dark": 86, "light": 89}          # PAGE + button tiles (off) + slider grooves
-ON = {"dark": 87, "light": 90}           # PAGE + button tiles (on) + slider fills
-WEATHER = {"dark": 91, "light": 106}     # 100x100 weather pictures 1-15 on the card colour
-VSLIDER = {"dark": (121, 122), "light": (123, 124)}  # 85x235 vertical slider: track, fill
+HOME_PLAIN = {"dark": 82, "light": 83}   # home background without tiles (tiles come from 50/51)
+PAGE = {"dark": 84, "light": 87}         # page background: header + card
+OFF = {"dark": 85, "light": 88}          # PAGE + button tiles (off) + slider grooves
+ON = {"dark": 86, "light": 89}           # PAGE + button tiles (on) + slider fills
+WEATHER = {"dark": 90, "light": 105}     # 100x100 weather pictures 1-15 on the card colour
+VSLIDER = {"dark": (120, 121), "light": (122, 123)}  # 85x235 vertical slider: track, fill
 INVISIBLE_CURSOR = 18                    # 1x1 picture used as "no cursor" by the HMI
 
 # --- Colours (all exact in RGB565, so solid components match the pictures) -----------------

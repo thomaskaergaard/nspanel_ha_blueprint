@@ -70,11 +70,11 @@ Page buttonpage01
             }
             if(swipex2==1)
             {
-                sys2=88
+                sys2=87
                 sys1=6438
             }else
             {
-                sys2=85
+                sys2=84
                 sys1=65535
             }
             buttonpage01.pic=sys2

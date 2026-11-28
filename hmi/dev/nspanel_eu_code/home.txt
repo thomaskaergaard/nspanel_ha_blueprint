@@ -39,7 +39,7 @@ Page home
                 sys1=65535
                 sys0=52
             }
-            home.pic=sys2+33
+            home.pic=sys2+32
             if(weather.pic<52)
             {
                 weather.pic=sys0
