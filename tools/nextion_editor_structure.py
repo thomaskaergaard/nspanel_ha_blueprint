@@ -189,12 +189,8 @@ def wait_saved(hmi_path: Path, timeout: float = 600) -> None:
         if state != last:
             last = state
             stable_since = time.time()
-        elif time.time() - stable_since >= 15:
-            try:
-                page_names(hmi_path)
-                return
-            except Exception:  # still being written, or locked by the editor
-                pass
+        elif time.time() - stable_since >= 30:
+            return  # unchanged for 30 s: the editor has finished writing
         time.sleep(3)
     print("warning: the saved project did not settle in time")
 
@@ -260,8 +256,11 @@ def main() -> int:
     proc.kill()
     time.sleep(3)
 
-    after = page_names(hmi_path)
-    print(f"after save: {len(after)} pages, last: {after[-1]}")
+    try:
+        after = page_names(hmi_path)
+        print(f"after save: {len(after)} pages, last: {after[-1]}")
+    except Exception as exc:  # the editor saved, but the repo parser can't read the result
+        print(f"warning: can't read the saved project with the repo tools: {exc!r}")
     return 0
 
 

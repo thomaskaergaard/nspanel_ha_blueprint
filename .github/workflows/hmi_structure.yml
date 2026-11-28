@@ -84,4 +84,6 @@ jobs:
         if: always()
         with:
           name: structure-debug
-          path: debug/
+          path: |
+            debug/
+            hmi/*.HMI
