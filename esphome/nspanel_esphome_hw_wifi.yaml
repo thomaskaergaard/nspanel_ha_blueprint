@@ -93,10 +93,10 @@ script:
           const uint16_t color_new = system_flags.blueprint_ready ? Colors::GRAY_MOSS : Colors::RED;
 
           // Update WiFi icon color (only when changed)
-          static uint16_t color_previous = 0;
-          if (color_new != color_previous) {
-            disp1->set_component_font_color("home.wifi_icon", static_cast<uint16_t>(color_new));
-            color_previous = color_new;
+          // wifi_icon_color_sent is reset by a theme change (page_home_theme) to force a resend
+          if (color_new != wifi_icon_color_sent) {
+            disp1->set_component_font_color("home.wifi_icon", theme_color(static_cast<uint16_t>(color_new)));
+            wifi_icon_color_sent = color_new;
           }
 
   - id: !extend stop_all

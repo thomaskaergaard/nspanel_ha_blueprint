@@ -1,0 +1,80 @@
+#####################################################################################################
+##### NSPANEL ESPHOME - Glass themes of the home page (EU)                                      #####
+##### The TFT draws the theme from the HMI global `swipex2` (0 = dark, 1 = light); this file    #####
+##### keeps the choice across reboots and repaints the home page when it changes.               #####
+##### Set it from Home Assistant: action `<device>_component_val`, page `mem`, id `home_theme`, #####
+##### val 0 (dark) or 1 (light). Colour mapping and weather pictures: theme.h / theme.cpp.      #####
+#####################################################################################################
+
+---
+substitutions:
+  TAG_PAGE_HOME_THEME: nspanel.page.home.theme
+
+esphome:
+  platformio_options:
+    build_flags:
+      - -D NSPANEL_HA_BLUEPRINT_PAGE_HOME_THEME
+  on_boot:
+    - priority: 600
+      then:
+        - lambda: home_theme = id(home_theme_saved);
+
+globals:
+  - id: home_theme_saved
+    type: uint8_t
+    restore_value: true
+    initial_value: '0'
+
+script:
+  - id: !extend action_component_val
+    then:
+      - lambda: |-
+          if (page != "mem") return;
+          if (component == "home_theme") {
+            const uint8_t new_theme = (val == 1) ? theme::LIGHT : theme::DARK;
+            ESP_LOGI("${TAG_PAGE_HOME_THEME}", "Home theme: %s", new_theme == theme::LIGHT ? "light" : "dark");
+            const bool changed = (new_theme != home_theme);
+            home_theme = new_theme;
+            id(home_theme_saved) = new_theme;
+            disp1->send_command_printf("swipex2=%" PRIu8, new_theme);
+            if (changed) home_theme_repaint->execute();
+          } else if (component == "outdoor_temp_font" and display_mode == 1) {
+            // The glass layout has room for the small font only
+            disp1->set_component_font(hmi::home::OUTDOOR_TEMP.name, 3);
+          }
+
+  - id: !extend event_from_display
+    then:
+      - lambda: |-
+          if (params_count >= 2 and params[0] == "boot" and params[1] == "params") {
+            // Tell the TFT the theme before it opens the home page
+            home_theme = id(home_theme_saved);
+            disp1->send_command_printf("swipex2=%" PRIu8, home_theme);
+          }
+
+  - id: !extend page_home
+    then:
+      - lambda: |-
+          if (display_mode != 1) return;
+          // The TFT resets text colours when the home page opens; repaint the firmware's own
+          disp1->set_component_font_color(hmi::home::DATE.name, theme_color(id(home_date_color)));
+          disp1->set_component_font_color(hmi::home::TIME.name, theme_color(id(home_time_color)));
+          #if defined(USE_ESP32_BLE_SERVER) || defined(USE_ESP32_BLE_CLIENT) || defined(USE_BLUETOOTH_PROXY)
+          disp1->set_component_font_color(hmi::home::BT_ICON.name, theme_color(Colors::BLUE_BLUETOOTH));
+          #endif
+          wifi_icon_color_sent = 0xFFFF;
+          refresh_wifi_icon->execute();
+
+  - id: home_theme_repaint
+    mode: restart
+    then:
+      - lambda: |-
+          wifi_icon_color_sent = 0xFFFF;
+          if (current_page_id == hmi::home::PAGE.id) disp1->send_command("page home");
+      - delay: 500ms
+      - lambda: |-
+          if (current_page_id != hmi::home::PAGE.id) return;
+          // Reloading the same page isn't a page change, so ask for a full repaint
+          page_home->execute();
+          fire_ha_event("page_changed", {{"page", "home"}, {"entity", ""}});
+...

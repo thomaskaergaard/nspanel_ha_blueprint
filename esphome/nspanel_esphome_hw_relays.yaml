@@ -42,10 +42,10 @@ script:
           if (page == "mem") {
             if (component == "relay1_icon_color") {
               id(home_relay1_icon_color) = color;
-              if (relay_1->state) disp1->set_component_font_color("home.chip_relay1", color);
+              if (relay_1->state) disp1->set_component_font_color("home.chip_relay1", theme_color(color));
             } else if (component == "relay2_icon_color") {
               id(home_relay2_icon_color) = color;
-              if (relay_2->state) disp1->set_component_font_color("home.chip_relay2", color);
+              if (relay_2->state) disp1->set_component_font_color("home.chip_relay2", theme_color(color));
             }
           }
 
@@ -89,8 +89,8 @@ script:
     then:
       - lambda: |-
           // Set relay chips to invisible initially (will be updated by refresh_relays when home page loads)
-          disp1->set_component_font_color(hmi::home::CHIP_RELAY1.name, Colors::BLACK);
-          disp1->set_component_font_color(hmi::home::CHIP_RELAY2.name, Colors::BLACK);
+          disp1->set_component_font_color(hmi::home::CHIP_RELAY1.name, theme_color(Colors::BLACK));
+          disp1->set_component_font_color(hmi::home::CHIP_RELAY2.name, theme_color(Colors::BLACK));
           feed_wdt_delay(${DELAY_DEFAULT});
 
   - id: !extend button_left_press_short
@@ -140,12 +140,12 @@ script:
           if (relay_mask & 1) {  // Chip - Relay 1
             ESP_LOGV("${TAG_HW_DISPLAY}", "  relay1_local:    %s", YESNO(id(hardware_settings).relay1_local));
             ESP_LOGV("${TAG_HW_DISPLAY}", "  relay1_fallback: %s", YESNO(id(hardware_settings).relay1_fallback));
-            disp1->set_component_font_color(hmi::home::CHIP_RELAY1.name, relay_1->state ? id(home_relay1_icon_color) : 0);
+            disp1->set_component_font_color(hmi::home::CHIP_RELAY1.name, theme_color(relay_1->state ? id(home_relay1_icon_color) : 0));
           }
           if (relay_mask & 2) {  // Chip - Relay 2
             ESP_LOGV("${TAG_HW_DISPLAY}", "  relay2_local:    %s", YESNO(id(hardware_settings).relay2_local));
             ESP_LOGV("${TAG_HW_DISPLAY}", "  relay2_fallback: %s", YESNO(id(hardware_settings).relay2_fallback));
-            disp1->set_component_font_color(hmi::home::CHIP_RELAY2.name, relay_2->state ? id(home_relay2_icon_color) : 0);
+            disp1->set_component_font_color(hmi::home::CHIP_RELAY2.name, theme_color(relay_2->state ? id(home_relay2_icon_color) : 0));
           }
 
   - id: !extend stop_all

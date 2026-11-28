@@ -39,6 +39,14 @@ api:
         - lambda: |-
             ESP_LOGV("${TAG_API}", "Action: command");
             ESP_LOGV("${TAG_API}", "  cmd: %s", cmd.c_str());
+            // Glass themes (EU): send the themed weather picture
+            if (display_mode == 1 and cmd.rfind("home.weather.pic=", 0) == 0) {
+              const uint8_t themed = theme_weather_picture(atoi(cmd.c_str() + 17));
+              if (themed > 0) {
+                disp1->send_command_printf("home.weather.pic=%" PRIu8, themed);
+                return;
+              }
+            }
             disp1->send_command(cmd.c_str());
 
     # Changes the foreground color of a specified component on the display.
@@ -240,7 +248,7 @@ api:
             // Set icon and color
             disp1->set_component_text(target_id, icon.c_str());
             if (icon_color.size() == 3) {
-              disp1->set_component_font_color(target_id, rgbTo565(icon_color));
+              disp1->set_component_font_color(target_id, page_color(component.page, rgbTo565(icon_color)));
             }
 
 esphome:
@@ -262,11 +270,11 @@ script:
           ESP_LOGV("${TAG_API}", "  component: %s", component.c_str());
           ESP_LOGV("${TAG_API}", "  color: %" PRIu16, color);
           if (page.empty()) {
-            disp1->set_component_font_color(component.c_str(), color);
+            disp1->set_component_font_color(component.c_str(), home_color(component.c_str(), color));
             return;
           }
           if (page != "mem") {
-            disp1->send_command_printf("%s.%s.pco=%" PRIu16, page.c_str(), component.c_str(), color);
+            disp1->send_command_printf("%s.%s.pco=%" PRIu16, page.c_str(), component.c_str(), page_color(page, color));
             return;
           }
 

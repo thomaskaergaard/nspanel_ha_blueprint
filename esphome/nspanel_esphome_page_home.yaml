@@ -66,11 +66,11 @@ script:
           if (page == "mem") {
             if (component == "date_color") {
               id(home_date_color) = color;
-              disp1->set_component_font_color(hmi::home::DATE.name, color);
+              disp1->set_component_font_color(hmi::home::DATE.name, theme_color(color));
               return;
             } else if (component == "time_color") {
               id(home_time_color) = color;
-              disp1->set_component_font_color(hmi::home::TIME.name, color);
+              disp1->set_component_font_color(hmi::home::TIME.name, theme_color(color));
               return;
             }
           }
@@ -122,7 +122,7 @@ script:
 
           // Bluetooth icon
           #if defined(USE_ESP32_BLE_SERVER) || defined(USE_ESP32_BLE_CLIENT) || defined(USE_BLUETOOTH_PROXY)
-          disp1->set_component_font_color(hmi::home::BT_ICON.name, Colors::BLUE_BLUETOOTH);
+          disp1->set_component_font_color(hmi::home::BT_ICON.name, theme_color(Colors::BLUE_BLUETOOTH));
           feed_wdt_delay(${DELAY_SHORT});
           #endif
 
@@ -187,7 +187,7 @@ script:
           }
 
           // Set color (works for both current and non-current page)
-          disp1->set_component_font_color(target_id, show ? color : Colors::BLACK);
+          disp1->set_component_font_color(target_id, theme_color(show ? color : Colors::BLACK));
 
   - id: !extend stop_all
     then:

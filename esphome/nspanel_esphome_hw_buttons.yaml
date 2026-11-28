@@ -183,7 +183,7 @@ script:
             if (${'true' if buttons_bar_text_follow_color else 'false'} and
                 button_bar_left_color != button_bar_text_left_last_color_sent) {
               button_bar_text_left_last_color_sent = button_bar_left_color;
-              disp1->set_component_font_color(hmi::home::LEFT_BT_TEXT.name, button_bar_left_color);
+              disp1->set_component_font_color(hmi::home::LEFT_BT_TEXT.name, theme_color(button_bar_left_color));
             }
             switch (display_mode) {
               case 1:  // EU model
@@ -210,7 +210,7 @@ script:
             if (${'true' if buttons_bar_text_follow_color else 'false'} and
                 button_bar_right_color != button_bar_text_right_last_color_sent) {
               button_bar_text_right_last_color_sent = button_bar_right_color;
-              disp1->set_component_font_color(hmi::home::RIGHT_BT_TEXT.name, button_bar_right_color);
+              disp1->set_component_font_color(hmi::home::RIGHT_BT_TEXT.name, theme_color(button_bar_right_color));
             }
             switch (display_mode) {
               case 1:  // EU model

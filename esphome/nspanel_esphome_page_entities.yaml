@@ -26,7 +26,7 @@ script:
       - lambda: |-
           if (page == "mem") {
             if (component == "entities_pages_icon_color") {  // Entities pages button
-              disp1->set_component_font_color(hmi::home::BT_ENTITIES.name, color);
+              disp1->set_component_font_color(hmi::home::BT_ENTITIES.name, theme_color(color));
               return;
             }
           }
