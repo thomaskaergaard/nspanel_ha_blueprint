@@ -38,14 +38,18 @@ Page settings
                 sys1=65535
             }
             settings.pic=sys2
-            for(sys0=3;sys0<=16;sys0++)
-            {
-                if(sys0!=5&&sys0!=6&&sys0!=9&&sys0!=10&&sys0!=12&&sys0!=13&&sys0!=14&&sys0!=15)
-                {
-                    b[sys0].picc=sys2
-                    b[sys0].pco=sys1
-                }
-            }
+            b[3].picc=sys2
+            b[3].pco=sys1
+            b[4].picc=sys2
+            b[4].pco=sys1
+            b[7].picc=sys2
+            b[7].pco=sys1
+            b[8].picc=sys2
+            b[8].pco=sys1
+            b[11].picc=sys2
+            b[11].pco=sys1
+            b[16].picc=sys2
+            b[16].pco=sys1
             b[11].picc2=sys2
             lbl_brightness.xcen=0
             lbl_bright.ycen=1

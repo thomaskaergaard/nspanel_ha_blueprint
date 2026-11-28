@@ -30,11 +30,10 @@ Page qrcode
                 sys1=65535
             }
             qrcode.pic=sys2
-            for(sys0=3;sys0<=4;sys0++)
-            {
-                b[sys0].picc=sys2
-                b[sys0].pco=sys1
-            }
+            b[3].picc=sys2
+            b[3].pco=sys1
+            b[4].picc=sys2
+            b[4].pco=sys1
             b[4].picc2=sys2
             if(swipex2==1)
             {

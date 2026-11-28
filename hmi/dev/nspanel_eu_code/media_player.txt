@@ -34,13 +34,20 @@ Page media_player
                 sys1=65535
             }
             media_player.pic=sys2
-            for(sys0=1;sys0<=17;sys0++)
+            for(sys0=1;sys0<=3;sys0++)
             {
-                if(sys0!=4&&sys0!=9)
-                {
-                    b[sys0].picc=sys2
-                    b[sys0].pco=sys1
-                }
+                b[sys0].picc=sys2
+                b[sys0].pco=sys1
+            }
+            for(sys0=5;sys0<=8;sys0++)
+            {
+                b[sys0].picc=sys2
+                b[sys0].pco=sys1
+            }
+            for(sys0=10;sys0<=17;sys0++)
+            {
+                b[sys0].picc=sys2
+                b[sys0].pco=sys1
             }
             b[3].picc2=sys2
             if(swipex2==1)
@@ -50,9 +57,9 @@ Page media_player
                 time_current.pco=23343
                 time_total.pco=23343
                 vol_text.pco=23343
-                time_progress.bco=123
+                time_progress.bco=52891
                 time_progress.pco=56384
-                vol_slider.bco=123
+                vol_slider.bco=52891
                 vol_slider.bco1=56384
                 vol_slider.pco=6438
             }else
@@ -62,9 +69,9 @@ Page media_player
                 time_current.pco=38133
                 time_total.pco=38133
                 vol_text.pco=38133
-                time_progress.bco=121
+                time_progress.bco=10598
                 time_progress.pco=65035
-                vol_slider.bco=121
+                vol_slider.bco=10598
                 vol_slider.bco1=65035
                 vol_slider.pco=65535
             }

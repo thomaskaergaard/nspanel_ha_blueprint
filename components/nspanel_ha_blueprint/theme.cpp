@@ -1,4 +1,4 @@
-// theme.cpp - Glass themes of the EU home page (dark / light)
+// theme.cpp - Glass themes of the EU pages (dark / light)
 
 #include "theme.h"
 #include "pages.h"
@@ -35,17 +35,48 @@ namespace nspanel_ha_blueprint {
         return static_cast<uint16_t>(((r >> 3) << 11) | ((g >> 2) << 5) | (b >> 3));
     }
 
-    bool theme_targets_home(const char *target) {
+    bool theme_page(const char *page) {
+        if (page == nullptr) return false;
+        static const char *const THEMED[] = {"home", "notification", "qrcode", "settings", "utilities", "climate",
+                                             "cover", "fan", "media_player", "confirm", "keyb_num"};
+        for (const char *name : THEMED) {
+            if (strcmp(page, name) == 0) return true;
+        }
+        // buttonpage01-08, entitypage01-04, weather01-05
+        return strncmp(page, "buttonpage", 10) == 0 || strncmp(page, "entitypage", 10) == 0 ||
+               strncmp(page, "weather", 7) == 0;
+    }
+
+    bool theme_targets_themed(const char *target) {
         if (target == nullptr) return false;
-        if (strncmp(target, "home.", 5) == 0) return true;
-        if (strchr(target, '.') != nullptr) return false;
-        return current_page_id < PAGE_COUNT && strcmp(page_names[current_page_id], "home") == 0;
+        const char *dot = strchr(target, '.');
+        if (dot != nullptr) {
+            char page[16];
+            const size_t len = static_cast<size_t>(dot - target);
+            if (len >= sizeof(page)) return false;
+            memcpy(page, target, len);
+            page[len] = '\0';
+            return theme_page(page);
+        }
+        return current_page_id < PAGE_COUNT && theme_page(page_names[current_page_id]);
     }
 
     uint8_t theme_weather_picture(int picture) {
         if (display_mode != 1 || picture < 1 || picture > theme::WEATHER_COUNT) return 0;
         const uint8_t t = (home_theme == theme::LIGHT) ? theme::LIGHT : theme::DARK;
         return theme::WEATHER_BASE[t] + picture - 1;
+    }
+
+    uint8_t theme_weather_page_picture(int picture) {
+        if (display_mode != 1 || picture < 1 || picture > theme::WEATHER_COUNT) return 0;
+        const uint8_t t = (home_theme == theme::LIGHT) ? theme::LIGHT : theme::DARK;
+        return theme::WEATHER_PAGE_BASE[t] + picture - 1;
+    }
+
+    uint8_t theme_button_picture(bool on) {
+        if (display_mode != 1) return theme::BUTTON_PICTURE_CLASSIC[on ? 1 : 0];
+        const uint8_t t = (home_theme == theme::LIGHT) ? theme::LIGHT : theme::DARK;
+        return theme::PAGE_PICTURE[t] + (on ? 2 : 1);
     }
 
 }  // namespace nspanel_ha_blueprint

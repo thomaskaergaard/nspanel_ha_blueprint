@@ -38,62 +38,89 @@ Page utilities
                 sys1=65535
             }
             utilities.pic=sys2
-            for(sys0=1;sys0<=41;sys0++)
+            for(sys0=1;sys0<=7;sys0++)
             {
-                if(sys0!=8&&sys0!=17&&sys0!=22&&sys0!=27&&sys0!=32&&sys0!=37)
-                {
-                    b[sys0].picc=sys2
-                    b[sys0].pco=sys1
-                }
+                b[sys0].picc=sys2
+                b[sys0].pco=sys1
+            }
+            for(sys0=9;sys0<=16;sys0++)
+            {
+                b[sys0].picc=sys2
+                b[sys0].pco=sys1
+            }
+            for(sys0=18;sys0<=21;sys0++)
+            {
+                b[sys0].picc=sys2
+                b[sys0].pco=sys1
+            }
+            for(sys0=23;sys0<=26;sys0++)
+            {
+                b[sys0].picc=sys2
+                b[sys0].pco=sys1
+            }
+            for(sys0=28;sys0<=31;sys0++)
+            {
+                b[sys0].picc=sys2
+                b[sys0].pco=sys1
+            }
+            for(sys0=33;sys0<=36;sys0++)
+            {
+                b[sys0].picc=sys2
+                b[sys0].pco=sys1
+            }
+            for(sys0=38;sys0<=41;sys0++)
+            {
+                b[sys0].picc=sys2
+                b[sys0].pco=sys1
             }
             b[1].picc2=sys2
             if(swipex2==1)
             {
                 button_back.pco=23343
-                home_line.bco=123
-                home_line.bco1=123
+                home_line.bco=52891
+                home_line.bco1=52891
                 home_line.pco=23343
-                group01_line.bco=123
-                group01_line.bco1=123
+                group01_line.bco=52891
+                group01_line.bco1=52891
                 group01_line.pco=23343
-                group02_line.bco=123
-                group02_line.bco1=123
+                group02_line.bco=52891
+                group02_line.bco1=52891
                 group02_line.pco=23343
-                group03_line.bco=123
-                group03_line.bco1=123
+                group03_line.bco=52891
+                group03_line.bco1=52891
                 group03_line.pco=23343
-                group04_line.bco=123
-                group04_line.bco1=123
+                group04_line.bco=52891
+                group04_line.bco1=52891
                 group04_line.pco=23343
-                group05_line.bco=123
-                group05_line.bco1=123
+                group05_line.bco=52891
+                group05_line.bco1=52891
                 group05_line.pco=23343
-                group06_line.bco=123
-                group06_line.bco1=123
+                group06_line.bco=52891
+                group06_line.bco1=52891
                 group06_line.pco=23343
             }else
             {
                 button_back.pco=38133
-                home_line.bco=121
-                home_line.bco1=121
+                home_line.bco=10598
+                home_line.bco1=10598
                 home_line.pco=38133
-                group01_line.bco=121
-                group01_line.bco1=121
+                group01_line.bco=10598
+                group01_line.bco1=10598
                 group01_line.pco=38133
-                group02_line.bco=121
-                group02_line.bco1=121
+                group02_line.bco=10598
+                group02_line.bco1=10598
                 group02_line.pco=38133
-                group03_line.bco=121
-                group03_line.bco1=121
+                group03_line.bco=10598
+                group03_line.bco1=10598
                 group03_line.pco=38133
-                group04_line.bco=121
-                group04_line.bco1=121
+                group04_line.bco=10598
+                group04_line.bco1=10598
                 group04_line.pco=38133
-                group05_line.bco=121
-                group05_line.bco1=121
+                group05_line.bco=10598
+                group05_line.bco1=10598
                 group05_line.pco=38133
-                group06_line.bco=121
-                group06_line.bco1=121
+                group06_line.bco=10598
+                group06_line.bco1=10598
                 group06_line.pco=38133
             }
             sendme

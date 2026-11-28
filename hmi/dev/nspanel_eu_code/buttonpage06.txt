@@ -87,16 +87,22 @@ Page buttonpage06
             {
                 page_label.bco=55004
                 page_label.pco=6438
-                page_index.bco=55004
+                page_index.bco=63422
                 page_index.pco=23343
+                button_back.bco=55004
+                button_back.bco2=55004
                 button_back.pco=23343
+                button_back.pco2=6438
             }else
             {
                 page_label.bco=33
                 page_label.pco=65535
-                page_index.bco=33
+                page_index.bco=4259
                 page_index.pco=38133
+                button_back.bco=33
+                button_back.bco2=33
                 button_back.pco=38133
+                button_back.pco2=65535
             }
             sendme
 
@@ -136,7 +142,7 @@ Text page_label
         Opacity             : 127
         x coordinate        : 16
         y coordinate        : 4
-        Width               : 270
+        Width               : 360
         Height              : 36
         Effect              : load
         Effect Priority     : 0
@@ -163,10 +169,10 @@ Text page_index
         Dragging            : 0
         Send Component ID   : on press and release
         Opacity             : 127
-        x coordinate        : 296
-        y coordinate        : 12
-        Width               : 84
-        Height              : 24
+        x coordinate        : 190
+        y coordinate        : 288
+        Width               : 100
+        Height              : 22
         Effect              : load
         Effect Priority     : 0
         Effect Time         : 300
@@ -732,9 +738,9 @@ Text button01icon
         Dragging                : 0
         Send Component ID       : disabled
         Opacity                 : 127
-        x coordinate            : 21
+        x coordinate            : 19
         y coordinate            : 60
-        Width                   : 42
+        Width                   : 40
         Height                  : 36
         Effect                  : load
         Effect Priority         : 0
@@ -759,9 +765,9 @@ Text button02icon
         Dragging                : 0
         Send Component ID       : disabled
         Opacity                 : 127
-        x coordinate            : 107
+        x coordinate            : 105
         y coordinate            : 60
-        Width                   : 42
+        Width                   : 40
         Height                  : 36
         Effect                  : load
         Effect Priority         : 0
@@ -786,9 +792,9 @@ Text button03icon
         Dragging                : 0
         Send Component ID       : disabled
         Opacity                 : 127
-        x coordinate            : 193
+        x coordinate            : 191
         y coordinate            : 60
-        Width                   : 42
+        Width                   : 40
         Height                  : 36
         Effect                  : load
         Effect Priority         : 0
@@ -813,9 +819,9 @@ Text button04icon
         Dragging                : 0
         Send Component ID       : disabled
         Opacity                 : 127
-        x coordinate            : 279
+        x coordinate            : 277
         y coordinate            : 60
-        Width                   : 42
+        Width                   : 40
         Height                  : 36
         Effect                  : load
         Effect Priority         : 0
@@ -840,9 +846,9 @@ Text button05icon
         Dragging                : 0
         Send Component ID       : disabled
         Opacity                 : 127
-        x coordinate            : 365
+        x coordinate            : 363
         y coordinate            : 60
-        Width                   : 42
+        Width                   : 40
         Height                  : 36
         Effect                  : load
         Effect Priority         : 0
@@ -867,9 +873,9 @@ Text button06icon
         Dragging                : 0
         Send Component ID       : disabled
         Opacity                 : 127
-        x coordinate            : 21
+        x coordinate            : 19
         y coordinate            : 164
-        Width                   : 42
+        Width                   : 40
         Height                  : 36
         Effect                  : load
         Effect Priority         : 0
@@ -894,9 +900,9 @@ Text button07icon
         Dragging                : 0
         Send Component ID       : disabled
         Opacity                 : 127
-        x coordinate            : 107
+        x coordinate            : 105
         y coordinate            : 164
-        Width                   : 42
+        Width                   : 40
         Height                  : 36
         Effect                  : load
         Effect Priority         : 0
@@ -921,9 +927,9 @@ Text button08icon
         Dragging                : 0
         Send Component ID       : disabled
         Opacity                 : 127
-        x coordinate            : 193
+        x coordinate            : 191
         y coordinate            : 164
-        Width                   : 42
+        Width                   : 40
         Height                  : 36
         Effect                  : load
         Effect Priority         : 0
@@ -948,9 +954,9 @@ Text button09icon
         Dragging                : 0
         Send Component ID       : disabled
         Opacity                 : 127
-        x coordinate            : 279
+        x coordinate            : 277
         y coordinate            : 164
-        Width                   : 42
+        Width                   : 40
         Height                  : 36
         Effect                  : load
         Effect Priority         : 0
@@ -975,9 +981,9 @@ Text button10icon
         Dragging                : 0
         Send Component ID       : disabled
         Opacity                 : 127
-        x coordinate            : 365
+        x coordinate            : 363
         y coordinate            : 164
-        Width                   : 42
+        Width                   : 40
         Height                  : 36
         Effect                  : load
         Effect Priority         : 0
@@ -1002,9 +1008,9 @@ Text button01bri
         Dragging                : 0
         Send Component ID       : disabled
         Opacity                 : 127
-        x coordinate            : 61
+        x coordinate            : 58
         y coordinate            : 67
-        Width                   : 34
+        Width                   : 38
         Height                  : 22
         Effect                  : load
         Effect Priority         : 0
@@ -1029,9 +1035,9 @@ Text button02bri
         Dragging                : 0
         Send Component ID       : disabled
         Opacity                 : 127
-        x coordinate            : 147
+        x coordinate            : 144
         y coordinate            : 67
-        Width                   : 34
+        Width                   : 38
         Height                  : 22
         Effect                  : load
         Effect Priority         : 0
@@ -1056,9 +1062,9 @@ Text button03bri
         Dragging                : 0
         Send Component ID       : disabled
         Opacity                 : 127
-        x coordinate            : 233
+        x coordinate            : 230
         y coordinate            : 67
-        Width                   : 34
+        Width                   : 38
         Height                  : 22
         Effect                  : load
         Effect Priority         : 0
@@ -1083,9 +1089,9 @@ Text button04bri
         Dragging                : 0
         Send Component ID       : disabled
         Opacity                 : 127
-        x coordinate            : 319
+        x coordinate            : 316
         y coordinate            : 67
-        Width                   : 34
+        Width                   : 38
         Height                  : 22
         Effect                  : load
         Effect Priority         : 0
@@ -1110,9 +1116,9 @@ Text button05bri
         Dragging                : 0
         Send Component ID       : disabled
         Opacity                 : 127
-        x coordinate            : 405
+        x coordinate            : 402
         y coordinate            : 67
-        Width                   : 34
+        Width                   : 38
         Height                  : 22
         Effect                  : load
         Effect Priority         : 0
@@ -1137,9 +1143,9 @@ Text button06bri
         Dragging                : 0
         Send Component ID       : disabled
         Opacity                 : 127
-        x coordinate            : 61
+        x coordinate            : 58
         y coordinate            : 171
-        Width                   : 34
+        Width                   : 38
         Height                  : 22
         Effect                  : load
         Effect Priority         : 0
@@ -1164,9 +1170,9 @@ Text button07bri
         Dragging                : 0
         Send Component ID       : disabled
         Opacity                 : 127
-        x coordinate            : 147
+        x coordinate            : 144
         y coordinate            : 171
-        Width                   : 34
+        Width                   : 38
         Height                  : 22
         Effect                  : load
         Effect Priority         : 0
@@ -1191,9 +1197,9 @@ Text button08bri
         Dragging                : 0
         Send Component ID       : disabled
         Opacity                 : 127
-        x coordinate            : 233
+        x coordinate            : 230
         y coordinate            : 171
-        Width                   : 34
+        Width                   : 38
         Height                  : 22
         Effect                  : load
         Effect Priority         : 0
@@ -1218,9 +1224,9 @@ Text button09bri
         Dragging                : 0
         Send Component ID       : disabled
         Opacity                 : 127
-        x coordinate            : 319
+        x coordinate            : 316
         y coordinate            : 171
-        Width                   : 34
+        Width                   : 38
         Height                  : 22
         Effect                  : load
         Effect Priority         : 0
@@ -1245,9 +1251,9 @@ Text button10bri
         Dragging                : 0
         Send Component ID       : disabled
         Opacity                 : 127
-        x coordinate            : 405
+        x coordinate            : 402
         y coordinate            : 171
-        Width                   : 34
+        Width                   : 38
         Height                  : 22
         Effect                  : load
         Effect Priority         : 0

@@ -28,10 +28,10 @@ INVISIBLE_CURSOR = 18                    # 1x1 picture used as "no cursor" by th
 
 # --- Colours (all exact in RGB565, so solid components match the pictures) -----------------
 RGB = {
-    "dark": dict(BG=(0, 4, 8), CARD=(16, 20, 24), TEXT=(255, 255, 255), MUTED=(148, 156, 168),
+    "dark": dict(BG=(0, 4, 8), CARD=(16, 20, 24), TEXT=(255, 255, 255), MUTED=(148, 156, 168), DIS=(56, 60, 68),
                  ACCENT=(255, 194, 90), POP=(24, 28, 40), KEY=(40, 44, 52), TRACK=(40, 44, 52)),
-    "light": dict(BG=(214, 219, 231), CARD=(247, 247, 247), TEXT=(24, 36, 49), MUTED=(90, 100, 123),
-                  ACCENT=(222, 138, 0), POP=(255, 255, 255), KEY=(231, 235, 239), TRACK=(206, 211, 222)),
+    "light": dict(BG=(214, 219, 231), CARD=(247, 247, 247), TEXT=(24, 36, 49), MUTED=(90, 100, 123), DIS=(196, 201, 212),
+                  ACCENT=(222, 138, 0), POP=(222, 228, 238), KEY=(255, 255, 255), TRACK=(206, 211, 222)),
 }
 
 
@@ -51,12 +51,12 @@ EXACT = {t: {k: expand565(v) for k, v in d.items()} for t, d in C565.items()}
 
 # --- Geometry ----------------------------------------------------------------------------------
 CARD_RECT = (8, 44, 442, 270)       # x, y, w, h (ends at y 314)
-HEADER_FLAT = (0, 0, 384, 44)       # kept free of glow: solid labels sit here
+HEADER_FLAT = (0, 0, 480, 44)       # flat: solid labels and buttons sit here
 BACK = (385, 2, 70, 40)
-LABEL = (16, 4, 270, 36)
+LABEL = (16, 4, 360, 36)
 ICON = (12, 6, 36, 34)
 ICON_LABEL = (50, 4, 300, 36)
-PAGE_INDEX = (296, 12, 84, 24)
+PAGE_INDEX = (190, 288, 100, 22)  # bottom of the card, below the slider band
 
 TILE_W, TILE_H = 80, 100
 TILE_X = [17 + 86 * k for k in range(5)]
@@ -80,11 +80,11 @@ def _buttonpage():
         n = f"button{i:02d}"
         lay[n + "pic"] = (x, y, w, h)
         lay[n] = (x, y, w, h)
-        lay[n + "icon"] = (x + 4, y + 8, 42, 36)
-        lay[n + "bri"] = (x + 44, y + 15, 34, 22)
+        lay[n + "icon"] = (x + 2, y + 8, 40, 36)
+        lay[n + "bri"] = (x + 41, y + 15, 38, 22)
         lay[n + "text"] = (x + 2, y + 58, w - 4, 36)
-    st = {"page_label": dict(bco="BG", pco="TEXT"), "page_index": dict(bco="BG", pco="MUTED"),
-          "button_back": dict(pco="MUTED")}
+    st = {"page_label": dict(bco="BG", pco="TEXT"), "page_index": dict(bco="CARD", pco="MUTED"),
+          "button_back": dict(bco="BG", bco2="BG", pco="MUTED", pco2="TEXT")}
     # Every crop component uses OFF: outside the tiles it is identical to PAGE
     return dict(layout=lay, set=st, crop="OFF")
 
@@ -92,7 +92,7 @@ def _buttonpage():
 def _entitypage():
     lay = {"page_label": LABEL, "page_index": PAGE_INDEX, "button_back": BACK}
     for i in range(8):
-        y = 51 + 32 * i
+        y = 50 + 29 * i
         n = f"value{i + 1:02d}"
         lay[n + "_icon"] = (18, y, 28, 28)
         lay[n + "_label"] = (52, y, 254, 28)
@@ -189,7 +189,7 @@ PAGES["cover"] = dict(
     set={"button_back": dict(pco="MUTED"), "battery_icon": dict(pco="MUTED"),
          "cover_value": dict(pco="MUTED"),
          "cover_open": dict(pco2="ACCENT"), "cover_stop": dict(pco2="ACCENT"), "cover_close": dict(pco2="ACCENT"),
-         "coverslider": dict(pic="FILL", pic1="TRACK")})
+         "coverslider": dict(pic="VFILL", pic1="VTRACK")})
 
 PAGES["fan"] = dict(
     layout={"icon_state": ICON, "page_label": ICON_LABEL, "button_back": BACK,
@@ -197,8 +197,12 @@ PAGES["fan"] = dict(
             "button_up": (318, 64, 100, 66), "button_down": (318, 212, 100, 66),
             "bt_oscillate": (44, 64, 90, 66), "power_button": (44, 212, 90, 66)},
     set={"button_back": dict(pco="MUTED"), "fan_value": dict(pco="MUTED"),
-         "bt_oscillate": dict(bco="CARD"),
-         "fanslider": dict(pic="TRACK", pic1="FILL")})
+         "bt_oscillate": dict(bco="CARD", pco="TEXT"),
+         "fanslider": dict(pic="VTRACK", pic1="VFILL")},
+    # The page's own code paints the up/down buttons enabled/disabled: use the theme colours
+    # (sys1 = text colour from the theme code, swipey2 = disabled colour; swipey2 is unused otherwise)
+    replace=[("pco=59164", "pco=sys1"), ("pco=10597", "pco=swipey2")],
+    globals={"swipey2": "DIS"})
 
 PAGES["media_player"] = dict(
     layout={"icon_state": ICON, "page_label": ICON_LABEL, "button_back": BACK,
@@ -233,7 +237,7 @@ PAGES["keyb_num"] = dict(
          "bclose": dict(bco="POP", bco2="POP", pco="MUTED", pco2="TEXT"),
          "bview": dict(bco="POP", bco2="POP", pco="MUTED", pco2="TEXT")})
 
-PICTURE_TOKENS = {"PAGE", "OFF", "ON", "FILL", "TRACK"}
+PICTURE_TOKENS = {"PAGE", "OFF", "ON", "VFILL", "VTRACK"}
 
 
 # --- Text export handling ---------------------------------------------------------------------
@@ -296,8 +300,6 @@ def _value(token, theme, base_reg="sys2"):
         return base_reg + "+1"
     if token == "ON":
         return base_reg + "+2"
-    if token == "TRACK" and theme is None:
-        raise ValueError
     return str(C565[theme][token])
 
 
@@ -334,21 +336,25 @@ def theme_code(name):
         crop_reg = "sys2+1" if spec.get("crop") == "OFF" else "sys2"
         buttons = {int(attr_value(lines, objs, o["name"], "ID")) for o in order
                    if o["type"] in ("Button",) and attr_value(lines, objs, o["name"], "Fill") == "crop image"}
+        # Consecutive ids share a loop; short runs get their own lines
+        runs = []
+        for i in ids:
+            if runs and i == runs[-1][-1] + 1:
+                runs[-1].append(i)
+            else:
+                runs.append([i])
+        for run in runs:
+            if len(run) >= 3:
+                add(0, f"for(sys0={run[0]};sys0<={run[-1]};sys0++)")
+                add(0, "{")
+                add(1, f"b[sys0].picc={crop_reg}")
+                add(1, "b[sys0].pco=sys1")
+                add(0, "}")
+            else:
+                for i in run:
+                    add(0, f"b[{i}].picc={crop_reg}")
+                    add(0, f"b[{i}].pco=sys1")
         if ids:
-            lo, hi = ids[0], ids[-1]
-            holes = [i for i in range(lo, hi + 1) if i not in ids]
-            add(0, f"for(sys0={lo};sys0<={hi};sys0++)")
-            add(0, "{")
-            level = 1
-            if holes:
-                add(1, "if(" + "&&".join(f"sys0!={h}" for h in holes) + ")")
-                add(1, "{")
-                level = 2
-            add(level, f"b[sys0].picc={crop_reg}")
-            add(level, "b[sys0].pco=sys1")
-            if holes:
-                add(1, "}")
-            add(0, "}")
             for bid in sorted(buttons):
                 if bid in ids:
                     add(0, f"b[{bid}].picc2={crop_reg}")
@@ -363,13 +369,16 @@ def theme_code(name):
                 add(0, f"{comp}.{key}={_value(token, None)}")
             elif isinstance(token, int):
                 add(0, f"{comp}.{key}={token}")
-            elif token in ("FILL", "TRACK"):
+            elif token in ("VFILL", "VTRACK"):
                 for t in themed:
-                    pid = VSLIDER[t][0 if token == "TRACK" else 1]
+                    pid = VSLIDER[t][0 if token == "VTRACK" else 1]
                     themed[t].append(f"{comp}.{key}={pid}")
             else:
                 for t in themed:
                     themed[t].append(f"{comp}.{key}={C565[t][token]}")
+    for var, token in spec.get("globals", {}).items():
+        for t in themed:
+            themed[t].append(f"{var}={C565[t][token]}")
     if spec.get("weather"):
         # Weather pictures 1-15 from the blueprint become the themed set (the firmware maps new ones)
         for t in themed:
@@ -413,6 +422,9 @@ def apply(name):
             continue
         for k, v in zip(("x coordinate", "y coordinate", "Width", "Height"), new):
             set_attr(lines, objs, o["name"], k, v)
+
+    for old, new in spec.get("replace", []):
+        lines = [l.replace(old, new) if l.startswith("            ") else l for l in lines]
 
     # Theme code: replace an earlier copy, then insert before the final `sendme` of Preinitialize
     page = order[0]

@@ -59,14 +59,24 @@ Page climate
                 sys1=65535
             }
             climate.pic=sys2
-            for(sys0=3;sys0<=42;sys0++)
+            b[3].picc=sys2
+            b[3].pco=sys1
+            b[6].picc=sys2
+            b[6].pco=sys1
+            for(sys0=8;sys0<=23;sys0++)
             {
-                if(sys0!=4&&sys0!=5&&sys0!=7&&sys0!=24&&sys0!=25&&sys0!=26&&sys0!=27&&sys0!=28&&sys0!=29&&sys0!=33&&sys0!=34&&sys0!=35&&sys0!=36&&sys0!=38&&sys0!=39&&sys0!=40&&sys0!=41)
-                {
-                    b[sys0].picc=sys2
-                    b[sys0].pco=sys1
-                }
+                b[sys0].picc=sys2
+                b[sys0].pco=sys1
             }
+            for(sys0=30;sys0<=32;sys0++)
+            {
+                b[sys0].picc=sys2
+                b[sys0].pco=sys1
+            }
+            b[37].picc=sys2
+            b[37].pco=sys1
+            b[42].picc=sys2
+            b[42].pco=sys1
             b[37].picc2=sys2
             climateslider.picc=sys2+1
             climateslider.picc1=sys2+2

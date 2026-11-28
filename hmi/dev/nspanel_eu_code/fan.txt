@@ -35,14 +35,20 @@ Page fan
                 sys1=65535
             }
             fan.pic=sys2
-            for(sys0=1;sys0<=14;sys0++)
-            {
-                if(sys0!=3&&sys0!=4&&sys0!=5&&sys0!=7&&sys0!=8&&sys0!=11&&sys0!=13)
-                {
-                    b[sys0].picc=sys2
-                    b[sys0].pco=sys1
-                }
-            }
+            b[1].picc=sys2
+            b[1].pco=sys1
+            b[2].picc=sys2
+            b[2].pco=sys1
+            b[6].picc=sys2
+            b[6].pco=sys1
+            b[9].picc=sys2
+            b[9].pco=sys1
+            b[10].picc=sys2
+            b[10].pco=sys1
+            b[12].picc=sys2
+            b[12].pco=sys1
+            b[14].picc=sys2
+            b[14].pco=sys1
             b[9].picc2=sys2
             b[10].picc2=sys2
             b[12].picc2=sys2
@@ -51,15 +57,19 @@ Page fan
                 button_back.pco=23343
                 fan_value.pco=23343
                 bt_oscillate.bco=63422
+                bt_oscillate.pco=6438
                 fanslider.pic=123
                 fanslider.pic1=124
+                swipey2=50778
             }else
             {
                 button_back.pco=38133
                 fan_value.pco=38133
                 bt_oscillate.bco=4259
+                bt_oscillate.pco=65535
                 fanslider.pic=121
                 fanslider.pic1=122
+                swipey2=14824
             }
             sendme
         
@@ -253,17 +263,17 @@ Slider fanslider
             fan_value.txt=va0.txt+"%"
             if(fanslider.val>fanslider.minval)
             {
-                button_down.pco=59164
+                button_down.pco=sys1
             }else
             {
-                button_down.pco=10597
+                button_down.pco=swipey2
             }
             if(fanslider.val<fanslider.maxval)
             {
-                button_up.pco=59164
+                button_up.pco=sys1
             }else
             {
-                button_up.pco=10597
+                button_up.pco=swipey2
             }
             timer0.en=1
         
@@ -273,17 +283,17 @@ Slider fanslider
             fan_value.txt=va0.txt+"%"
             if(fanslider.val>fanslider.minval)
             {
-                button_down.pco=59164
+                button_down.pco=sys1
             }else
             {
-                button_down.pco=10597
+                button_down.pco=swipey2
             }
             if(fanslider.val<fanslider.maxval)
             {
-                button_up.pco=59164
+                button_up.pco=sys1
             }else
             {
-                button_up.pco=10597
+                button_up.pco=swipey2
             }
         
 Button button_up
@@ -325,17 +335,17 @@ Button button_up
             }
             if(fanslider.val>fanslider.minval)
             {
-                button_down.pco=59164
+                button_down.pco=sys1
             }else
             {
-                button_down.pco=10597
+                button_down.pco=swipey2
             }
             if(fanslider.val<fanslider.maxval)
             {
-                button_up.pco=59164
+                button_up.pco=sys1
             }else
             {
-                button_up.pco=10597
+                button_up.pco=swipey2
             }
         
         Touch Release Event
@@ -380,17 +390,17 @@ Button button_down
             }
             if(fanslider.val>fanslider.minval)
             {
-                button_down.pco=59164
+                button_down.pco=sys1
             }else
             {
-                button_down.pco=10597
+                button_down.pco=swipey2
             }
             if(fanslider.val<fanslider.maxval)
             {
-                button_up.pco=59164
+                button_up.pco=sys1
             }else
             {
-                button_up.pco=10597
+                button_up.pco=swipey2
             }
         
         Touch Release Event

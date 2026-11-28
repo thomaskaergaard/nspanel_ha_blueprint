@@ -298,58 +298,58 @@ script:
           ESP_LOGV("${TAG_ADDON_CLIMATE}", "Update buttons bar");
 
           disp1->hide_component("button01");
-          disp1->set_component_font_color("climate.button01", static_cast<uint16_t>(Colors::GRAY_DARK));
+          disp1->set_component_font_color("climate.button01", glass_color("climate.button01", static_cast<uint16_t>(Colors::GRAY_DARK)));
 
           #ifdef NSPANEL_HA_BLUEPRINT_ADDON_CLIMATE_DUAL
           disp1->show_component("button02");
-          disp1->set_component_font_color("climate.button02", static_cast<uint16_t>(
-            (thermostat_embedded->mode==climate::CLIMATE_MODE_HEAT_COOL) ? Colors::WHITE : Colors::GRAY_LIGHT));
+          disp1->set_component_font_color("climate.button02", glass_color("climate.button02", static_cast<uint16_t>(
+            (thermostat_embedded->mode==climate::CLIMATE_MODE_HEAT_COOL) ? Colors::WHITE : Colors::GRAY_LIGHT)));
           #else
           disp1->hide_component("button02");
-          disp1->set_component_font_color("climate.button02", static_cast<uint16_t>(
-            (thermostat_embedded->mode==climate::CLIMATE_MODE_HEAT_COOL) ? Colors::WHITE : Colors::GRAY_DARK));
+          disp1->set_component_font_color("climate.button02", glass_color("climate.button02", static_cast<uint16_t>(
+            (thermostat_embedded->mode==climate::CLIMATE_MODE_HEAT_COOL) ? Colors::WHITE : Colors::GRAY_DARK)));
           #endif  // NSPANEL_HA_BLUEPRINT_ADDON_CLIMATE_DUAL
           feed_wdt_delay(${DELAY_SHORT});
           if (current_page_id != ${PAGE_CLIMATE_ID}) return;
 
           #if defined(NSPANEL_HA_BLUEPRINT_ADDON_CLIMATE_HEAT) || defined(NSPANEL_HA_BLUEPRINT_ADDON_CLIMATE_DUAL)
           disp1->show_component("button03");  // Heat
-          disp1->set_component_font_color("climate.button03", static_cast<uint16_t>(
-            (thermostat_embedded->mode==climate::CLIMATE_MODE_HEAT) ? Colors::DEEP_ORANGE : Colors::GRAY_LIGHT));
+          disp1->set_component_font_color("climate.button03", glass_color("climate.button03", static_cast<uint16_t>(
+            (thermostat_embedded->mode==climate::CLIMATE_MODE_HEAT) ? Colors::DEEP_ORANGE : Colors::GRAY_LIGHT)));
           #else
           disp1->hide_component("button03");  // Heat
-          disp1->set_component_font_color("climate.button03", static_cast<uint16_t>(
-            (thermostat_embedded->mode==climate::CLIMATE_MODE_HEAT) ? Colors::DEEP_ORANGE : Colors::GRAY_DARK));
+          disp1->set_component_font_color("climate.button03", glass_color("climate.button03", static_cast<uint16_t>(
+            (thermostat_embedded->mode==climate::CLIMATE_MODE_HEAT) ? Colors::DEEP_ORANGE : Colors::GRAY_DARK)));
           #endif  // NSPANEL_HA_BLUEPRINT_ADDON_CLIMATE_HEAT || NSPANEL_HA_BLUEPRINT_ADDON_CLIMATE_DUAL
           feed_wdt_delay(${DELAY_SHORT});
           if (current_page_id != ${PAGE_CLIMATE_ID}) return;
 
           #if defined(NSPANEL_HA_BLUEPRINT_ADDON_CLIMATE_COOL) || defined(NSPANEL_HA_BLUEPRINT_ADDON_CLIMATE_DUAL)
           disp1->show_component("button04");  // Cool
-          disp1->set_component_font_color("climate.button04", static_cast<uint16_t>(
-            (thermostat_embedded->mode==climate::CLIMATE_MODE_COOL) ? Colors::BLUE : Colors::GRAY_LIGHT));
+          disp1->set_component_font_color("climate.button04", glass_color("climate.button04", static_cast<uint16_t>(
+            (thermostat_embedded->mode==climate::CLIMATE_MODE_COOL) ? Colors::BLUE : Colors::GRAY_LIGHT)));
           #else
           disp1->hide_component("button04");  // Cool
-          disp1->set_component_font_color("climate.button04", static_cast<uint16_t>(
-            (thermostat_embedded->mode==climate::CLIMATE_MODE_COOL) ? Colors::BLUE : Colors::GRAY_DARK));
+          disp1->set_component_font_color("climate.button04", glass_color("climate.button04", static_cast<uint16_t>(
+            (thermostat_embedded->mode==climate::CLIMATE_MODE_COOL) ? Colors::BLUE : Colors::GRAY_DARK)));
           #endif  // NSPANEL_HA_BLUEPRINT_ADDON_CLIMATE_COOL || NSPANEL_HA_BLUEPRINT_ADDON_CLIMATE_DUAL
           feed_wdt_delay(${DELAY_SHORT});
           if (current_page_id != ${PAGE_CLIMATE_ID}) return;
 
           disp1->hide_component("button05");
-          disp1->set_component_font_color("climate.button05", static_cast<uint16_t>(Colors::GRAY_DARK));
+          disp1->set_component_font_color("climate.button05", glass_color("climate.button05", static_cast<uint16_t>(Colors::GRAY_DARK)));
           feed_wdt_delay(${DELAY_SHORT});
           if (current_page_id != ${PAGE_CLIMATE_ID}) return;
 
           disp1->hide_component("button06");
-          disp1->set_component_font_color("climate.button06", static_cast<uint16_t>(Colors::GRAY_DARK));
+          disp1->set_component_font_color("climate.button06", glass_color("climate.button06", static_cast<uint16_t>(Colors::GRAY_DARK)));
           feed_wdt_delay(${DELAY_SHORT});
           if (current_page_id != ${PAGE_CLIMATE_ID}) return;
 
           disp1->show_component("button07");  // Off
-          disp1->set_component_font_color("climate.button07", static_cast<uint16_t>(
+          disp1->set_component_font_color("climate.button07", glass_color("climate.button07", static_cast<uint16_t>(
                                                                   (thermostat_embedded->mode==climate::CLIMATE_MODE_OFF)
-                                                                  ? Colors::BLUE_INDIGO : Colors::GRAY));
+                                                                  ? Colors::BLUE_INDIGO : Colors::GRAY)));
 
   - id: !extend page_home
     then:

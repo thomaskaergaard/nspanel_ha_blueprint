@@ -87,7 +87,7 @@ Text value01_label
         Send Component ID       : on press and release
         Opacity                 : 127
         x coordinate            : 52
-        y coordinate            : 51
+        y coordinate            : 50
         Width                   : 254
         Height                  : 28
         Effect                  : load
@@ -114,7 +114,7 @@ Text value05_label
         Send Component ID       : on press and release
         Opacity                 : 127
         x coordinate            : 52
-        y coordinate            : 179
+        y coordinate            : 166
         Width                   : 254
         Height                  : 28
         Effect                  : load
@@ -141,7 +141,7 @@ Text value04_label
         Send Component ID       : on press and release
         Opacity                 : 127
         x coordinate            : 52
-        y coordinate            : 147
+        y coordinate            : 137
         Width                   : 254
         Height                  : 28
         Effect                  : load
@@ -168,7 +168,7 @@ Text value02_label
         Send Component ID       : on press and release
         Opacity                 : 127
         x coordinate            : 52
-        y coordinate            : 83
+        y coordinate            : 79
         Width                   : 254
         Height                  : 28
         Effect                  : load
@@ -195,7 +195,7 @@ Text value03_label
         Send Component ID       : on press and release
         Opacity                 : 127
         x coordinate            : 52
-        y coordinate            : 115
+        y coordinate            : 108
         Width                   : 254
         Height                  : 28
         Effect                  : load
@@ -223,7 +223,7 @@ Text page_label
         Opacity                 : 127
         x coordinate            : 16
         y coordinate            : 4
-        Width                   : 270
+        Width                   : 360
         Height                  : 36
         Effect                  : load
         Effect Priority         : 0
@@ -249,7 +249,7 @@ Text value06_label
         Send Component ID       : on press and release
         Opacity                 : 127
         x coordinate            : 52
-        y coordinate            : 211
+        y coordinate            : 195
         Width                   : 254
         Height                  : 28
         Effect                  : load
@@ -276,7 +276,7 @@ Text value07_label
         Send Component ID       : on press and release
         Opacity                 : 127
         x coordinate            : 52
-        y coordinate            : 243
+        y coordinate            : 224
         Width                   : 254
         Height                  : 28
         Effect                  : load
@@ -303,7 +303,7 @@ Text value08_label
         Send Component ID       : on press and release
         Opacity                 : 127
         x coordinate            : 52
-        y coordinate            : 275
+        y coordinate            : 253
         Width                   : 254
         Height                  : 28
         Effect                  : load
@@ -330,7 +330,7 @@ Text value01_icon
         Send Component ID       : on press and release
         Opacity                 : 127
         x coordinate            : 18
-        y coordinate            : 51
+        y coordinate            : 50
         Width                   : 28
         Height                  : 28
         Effect                  : load
@@ -357,7 +357,7 @@ Text value02_icon
         Send Component ID       : on press and release
         Opacity                 : 127
         x coordinate            : 18
-        y coordinate            : 83
+        y coordinate            : 79
         Width                   : 28
         Height                  : 28
         Effect                  : load
@@ -384,7 +384,7 @@ Text value03_icon
         Send Component ID       : on press and release
         Opacity                 : 127
         x coordinate            : 18
-        y coordinate            : 115
+        y coordinate            : 108
         Width                   : 28
         Height                  : 28
         Effect                  : load
@@ -411,7 +411,7 @@ Text value04_icon
         Send Component ID       : on press and release
         Opacity                 : 127
         x coordinate            : 18
-        y coordinate            : 147
+        y coordinate            : 137
         Width                   : 28
         Height                  : 28
         Effect                  : load
@@ -438,7 +438,7 @@ Text value05_icon
         Send Component ID       : on press and release
         Opacity                 : 127
         x coordinate            : 18
-        y coordinate            : 179
+        y coordinate            : 166
         Width                   : 28
         Height                  : 28
         Effect                  : load
@@ -465,7 +465,7 @@ Text value06_icon
         Send Component ID       : on press and release
         Opacity                 : 127
         x coordinate            : 18
-        y coordinate            : 211
+        y coordinate            : 195
         Width                   : 28
         Height                  : 28
         Effect                  : load
@@ -492,7 +492,7 @@ Text value07_icon
         Send Component ID       : on press and release
         Opacity                 : 127
         x coordinate            : 18
-        y coordinate            : 243
+        y coordinate            : 224
         Width                   : 28
         Height                  : 28
         Effect                  : load
@@ -519,7 +519,7 @@ Text value08_icon
         Send Component ID       : on press and release
         Opacity                 : 127
         x coordinate            : 18
-        y coordinate            : 275
+        y coordinate            : 253
         Width                   : 28
         Height                  : 28
         Effect                  : load
@@ -546,7 +546,7 @@ Text value01
         Send Component ID       : on press and release
         Opacity                 : 127
         x coordinate            : 308
-        y coordinate            : 51
+        y coordinate            : 50
         Width                   : 136
         Height                  : 28
         Effect                  : load
@@ -573,7 +573,7 @@ Text value02
         Send Component ID       : on press and release
         Opacity                 : 127
         x coordinate            : 308
-        y coordinate            : 83
+        y coordinate            : 79
         Width                   : 136
         Height                  : 28
         Effect                  : load
@@ -600,7 +600,7 @@ Text value03
         Send Component ID       : on press and release
         Opacity                 : 127
         x coordinate            : 308
-        y coordinate            : 115
+        y coordinate            : 108
         Width                   : 136
         Height                  : 28
         Effect                  : load
@@ -627,7 +627,7 @@ Text value04
         Send Component ID       : on press and release
         Opacity                 : 127
         x coordinate            : 308
-        y coordinate            : 147
+        y coordinate            : 137
         Width                   : 136
         Height                  : 28
         Effect                  : load
@@ -654,7 +654,7 @@ Text value05
         Send Component ID       : on press and release
         Opacity                 : 127
         x coordinate            : 308
-        y coordinate            : 179
+        y coordinate            : 166
         Width                   : 136
         Height                  : 28
         Effect                  : load
@@ -681,7 +681,7 @@ Text value06
         Send Component ID       : on press and release
         Opacity                 : 127
         x coordinate            : 308
-        y coordinate            : 211
+        y coordinate            : 195
         Width                   : 136
         Height                  : 28
         Effect                  : load
@@ -708,7 +708,7 @@ Text value07
         Send Component ID       : on press and release
         Opacity                 : 127
         x coordinate            : 308
-        y coordinate            : 243
+        y coordinate            : 224
         Width                   : 136
         Height                  : 28
         Effect                  : load
@@ -735,7 +735,7 @@ Text value08
         Send Component ID       : on press and release
         Opacity                 : 127
         x coordinate            : 308
-        y coordinate            : 275
+        y coordinate            : 253
         Width                   : 136
         Height                  : 28
         Effect                  : load
@@ -761,10 +761,10 @@ Text page_index
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 296
-        y coordinate            : 12
-        Width                   : 84
-        Height                  : 24
+        x coordinate            : 190
+        y coordinate            : 288
+        Width                   : 100
+        Height                  : 22
         Effect                  : load
         Effect Priority         : 0
         Effect Time             : 300

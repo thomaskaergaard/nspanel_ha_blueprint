@@ -34,13 +34,14 @@ Page notification
                 sys1=65535
             }
             notification.pic=sys2
-            for(sys0=1;sys0<=8;sys0++)
+            b[1].picc=sys2
+            b[1].pco=sys1
+            b[2].picc=sys2
+            b[2].pco=sys1
+            for(sys0=6;sys0<=8;sys0++)
             {
-                if(sys0!=3&&sys0!=4&&sys0!=5)
-                {
-                    b[sys0].picc=sys2
-                    b[sys0].pco=sys1
-                }
+                b[sys0].picc=sys2
+                b[sys0].pco=sys1
             }
             b[6].picc2=sys2
             b[7].picc2=sys2

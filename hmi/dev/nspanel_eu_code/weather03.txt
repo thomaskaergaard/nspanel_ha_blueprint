@@ -449,10 +449,10 @@ Text page_index
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 296
-        y coordinate            : 12
-        Width                   : 84
-        Height                  : 24
+        x coordinate            : 190
+        y coordinate            : 288
+        Width                   : 100
+        Height                  : 22
         Effect                  : load
         Effect Priority         : 0
         Effect Time             : 300

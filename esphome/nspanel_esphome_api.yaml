@@ -47,6 +47,15 @@ api:
                 return;
               }
             }
+            // ... and on the weather pages: "weather0N.weather_icon.pic=<1-15>"
+            if (display_mode == 1 and strlen(cmd.c_str()) > 27 and strncmp(cmd.c_str(), "weather0", 8) == 0 and
+                strncmp(cmd.c_str() + 9, ".weather_icon.pic=", 18) == 0) {
+              const uint8_t themed = theme_weather_page_picture(atoi(cmd.c_str() + 27));
+              if (themed > 0) {
+                disp1->send_command_printf("%.9s.weather_icon.pic=%" PRIu8, cmd.c_str(), themed);
+                return;
+              }
+            }
             disp1->send_command(cmd.c_str());
 
     # Changes the foreground color of a specified component on the display.
@@ -270,7 +279,7 @@ script:
           ESP_LOGV("${TAG_API}", "  component: %s", component.c_str());
           ESP_LOGV("${TAG_API}", "  color: %" PRIu16, color);
           if (page.empty()) {
-            disp1->set_component_font_color(component.c_str(), home_color(component.c_str(), color));
+            disp1->set_component_font_color(component.c_str(), glass_color(component.c_str(), color));
             return;
           }
           if (page != "mem") {

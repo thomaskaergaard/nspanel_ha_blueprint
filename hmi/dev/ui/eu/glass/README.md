@@ -1,4 +1,4 @@
-# Glass theme pictures (EU home page)
+# Glass themes (EU)
 
 `render.py` draws the home page backgrounds and weather icons of the glass themes from
 `bg.html` with Playwright (Chromium) and writes them to `../pics`:
@@ -9,6 +9,12 @@
 | 51 | home background, light theme |
 | 52-66 | weather icons 1-15, dark theme (40x40, cropped from picture 50 at x 20, y 148) |
 | 67-81 | weather icons 1-15, light theme (cropped from picture 51) |
+| 83 / 84 | home background without the six tiles and the menu squares, dark / light |
+
+The home page uses 83/84 as its background (`home.pic=sys2+33`) while every home
+component still crops 50/51. A tile or menu square therefore shows only while its
+button is visible: the blueprint hides unused custom buttons (`vis 0`) and the firmware
+hides the notification, QR code and utilities buttons.
 
 `bg.html` needs the Material Design Icons webfont in `mdi/package/fonts/`
 (`npm pack @mdi/font` and unpack it here). Weather icon order follows
@@ -17,3 +23,42 @@
 The status bar is a solid colour (dark 24,28,40 / light 246,247,249): the firmware
 paints "hidden" home icons in that colour instead of black.
 Theme selection: see `esphome/nspanel_esphome_page_home_theme.yaml`.
+
+## Other pages
+
+`pages.py` describes the glass design of the other EU pages: the position of every
+component, the colours and the theme code each page runs at the end of its
+Preinitialize event (it reads `swipex2` like the home page). `render_pages.py` draws the
+shared pictures and `preview.py` renders what the panel shows, with sample content:
+
+```bash
+python render_pages.py            # pictures 85-124 in ../pics
+python pages.py --apply           # positions + theme code into hmi/dev/nspanel_eu_code/*.txt
+python ../../../../../tools/nextion_hmi_sync.py --variant nspanel_eu
+python preview.py /tmp/previews   # PNGs per page and theme (needs the Ubuntu webfont, see preview.py)
+```
+
+| Picture | Content |
+|---|---|
+| 85 / 88 | page background (dark / light): flat header, one card from y 44 to 314 |
+| 86 / 89 | 85 / 88 plus the ten button tiles (off) and two slider grooves |
+| 87 / 90 | 85 / 88 plus the ten button tiles (on) and the two slider fills |
+| 91-105 / 106-120 | 100x100 weather pictures 1-15 on the card colour (weather pages) |
+| 121 / 122, 123 / 124 | 85x235 vertical slider track / fill (cover, fan), dark / light |
+
+So the light picture is always the dark one + 3 (85-87 / 88-90), and the firmware picks
+the tile pictures with `theme_button_picture()`. The slider band (y 260-313) of 86/89
+and 87/90 is shared by the settings and climate sliders: they crop the groove from the
+"off" picture and the fill from the "on" picture. Header labels and the card interior are
+exact RGB565 colours, so solid colour components (labels, popups, page dots on the
+button pages) blend in. The colours are in `pages.RGB`.
+
+Themed pages: button pages, entity pages, weather pages, notification, qrcode,
+settings, utilities, climate, cover, fan, media_player, confirm and keyb_num. The
+firmware maps colours sent to these pages (`theme_page()` in theme.cpp). Not themed:
+boot, debug, home_smpl, screensaver, floorplan, light and alarm (their solid
+components and pictures with black corners need their own light versions).
+
+Most pages had no room for the theme code: the Edit HMI structure workflow's
+`grow_pages` input (`PAGE:BYTES ...`) makes Nextion Editor append comment lines to a
+page, which the sync tool then replaces with the code.

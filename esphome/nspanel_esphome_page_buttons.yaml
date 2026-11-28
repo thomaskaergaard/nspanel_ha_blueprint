@@ -53,14 +53,18 @@ api:
               return;
             }
 
-            disp1->set_component_picc((id + "pic").c_str(), state ? 47 : 46);
-            disp1->set_component_picc((id + "bri").c_str(), state ? 47 : 46);
-            disp1->set_component_picc((id + "text").c_str(), state ? 47 : 46);
-            disp1->set_component_picc((id + "icon").c_str(), state ? 47 : 46);
+            // Glass themes (EU): themed tile pictures; light text on the translucent "on" tiles too
+            const uint8_t button_picc = theme_button_picture(state);
+            const bool glass = (display_mode == 1);
+            const uint16_t text_color = page_color(page.c_str(), (state and not glass) ? ${COLOR_BLUE_INDIGO} : ${COLOR_WHITE});
+            disp1->set_component_picc((id + "pic").c_str(), button_picc);
+            disp1->set_component_picc((id + "bri").c_str(), button_picc);
+            disp1->set_component_picc((id + "text").c_str(), button_picc);
+            disp1->set_component_picc((id + "icon").c_str(), button_picc);
             disp1->set_component_font((id + "icon").c_str(), icon_font);
-            disp1->set_component_foreground_color((id + "bri").c_str(), state ? ${COLOR_BLUE_INDIGO} : ${COLOR_WHITE});
-            disp1->set_component_foreground_color((id + "text").c_str(), state ? ${COLOR_BLUE_INDIGO} : 65535);
-            disp1->set_component_font_color((id + "icon").c_str(), rgbTo565(icon_color));
+            disp1->set_component_foreground_color((id + "bri").c_str(), text_color);
+            disp1->set_component_foreground_color((id + "text").c_str(), text_color);
+            disp1->set_component_font_color((id + "icon").c_str(), page_color(page.c_str(), rgbTo565(icon_color)));
             disp1->set_component_text((id + "icon").c_str(), icon.c_str());
             feed_wdt_delay(${DELAY_SHORT});
 

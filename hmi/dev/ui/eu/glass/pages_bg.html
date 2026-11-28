@@ -13,7 +13,7 @@ const P=JSON.parse(decodeURIComponent(new URLSearchParams(location.search).get('
 const c=a=>`rgb(${a[0]},${a[1]},${a[2]})`;
 const D=P.theme==='dark';
 const T=D?{glow:'#1c2448',glowO:.55,cardB:'rgba(255,255,255,.13)',sh:'0 8px 24px rgba(0,0,0,.45)',
-          tileOff:'rgba(255,255,255,.07)',tileOffB:'rgba(255,255,255,.14)',tileOn:'#fff3dc',tileOnB:'#ffc45c'}
+          tileOff:'rgba(255,255,255,.07)',tileOffB:'rgba(255,255,255,.14)',tileOn:'rgba(255,190,90,.30)',tileOnB:'rgba(255,210,140,.55)'}
         :{glow:'#ffffff',glowO:.85,cardB:'rgba(110,122,150,.35)',sh:'0 6px 18px rgba(40,50,80,.16)',
           tileOff:'#ffffff',tileOffB:'rgba(95,110,140,.45)',tileOn:'#ffe7b8',tileOnB:'#e0962a'};
 const K=P.colors, s=document.getElementById('s');
@@ -22,7 +22,6 @@ let h='';
 const box=(x,y,w,hh,r,bg,b,extra='')=>`<div class="r" style="left:${x}px;top:${y}px;width:${w}px;height:${hh}px;border-radius:${r}px;background:${bg};${b?`border:1px solid ${b};`:''}${extra}"></div>`;
 if(P.kind==='page'){
   s.style.background=c(K.BG);
-  h+=`<div class="blob" style="background:${T.glow};width:170px;height:170px;left:440px;top:-105px;opacity:${T.glowO}"></div>`;
   const [x,y,w,hh]=P.card;
   h+=box(x,y,w,hh,18,c(K.CARD),T.cardB,`box-shadow:${T.sh}`);
   for(const t of P.tiles) h+=box(t[0]+1,t[1]+1,t[2]-2,t[3]-2,14,P.on?T.tileOn:T.tileOff,P.on?T.tileOnB:T.tileOffB);
