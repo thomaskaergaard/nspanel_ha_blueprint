@@ -90,7 +90,7 @@ Text time
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 22
+        x coordinate            : 20
         y coordinate            : 50
         Width                   : 160
         Height                  : 62
@@ -124,9 +124,9 @@ Text indr_temp
         Dragging                : 0
         Send Component ID       : on release
         Opacity                 : 127
-        x coordinate            : 166
+        x coordinate            : 160
         y coordinate            : 150
-        Width                   : 66
+        Width                   : 62
         Height                  : 36
         Effect                  : load
         Effect Priority         : 0
@@ -151,9 +151,9 @@ Text outdoor_temp
         Dragging                : 0
         Send Component ID       : on release
         Opacity                 : 127
-        x coordinate            : 64
+        x coordinate            : 62
         y coordinate            : 150
-        Width                   : 76
+        Width                   : 74
         Height                  : 36
         Effect                  : load
         Effect Priority         : 0
@@ -178,9 +178,9 @@ Text date
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 22
+        x coordinate            : 20
         y coordinate            : 114
-        Width                   : 208
+        Width                   : 198
         Height                  : 30
         Effect                  : load
         Effect Priority         : 0
@@ -212,9 +212,9 @@ Text value01
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 48
+        x coordinate            : 46
         y coordinate            : 212
-        Width                   : 182
+        Width                   : 174
         Height                  : 25
         Effect                  : load
         Effect Priority         : 0
@@ -563,7 +563,7 @@ Text value01_icon
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 20
+        x coordinate            : 18
         y coordinate            : 210
         Width                   : 25
         Height                  : 25
@@ -590,7 +590,7 @@ Text value04
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 238
+        x coordinate            : 252
         y coordinate            : 9
         Width                   : 100
         Height                  : 25
@@ -617,7 +617,7 @@ Text value04_icon
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 340
+        x coordinate            : 354
         y coordinate            : 6
         Width                   : 30
         Height                  : 30
@@ -644,7 +644,7 @@ Text value02_icon
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 20
+        x coordinate            : 18
         y coordinate            : 238
         Width                   : 25
         Height                  : 25
@@ -671,9 +671,9 @@ Text value02
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 48
+        x coordinate            : 46
         y coordinate            : 240
-        Width                   : 182
+        Width                   : 174
         Height                  : 25
         Effect                  : load
         Effect Priority         : 0
@@ -698,7 +698,7 @@ Text wifi_icon
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 434
+        x coordinate            : 414
         y coordinate            : 6
         Width                   : 30
         Height                  : 30
@@ -732,9 +732,9 @@ Text indr_temp_icon
         Dragging                : 0
         Send Component ID       : on release
         Opacity                 : 127
-        x coordinate            : 140
+        x coordinate            : 136
         y coordinate            : 150
-        Width                   : 26
+        Width                   : 24
         Height                  : 36
         Effect                  : load
         Effect Priority         : 0
@@ -759,7 +759,7 @@ Text bt_notific
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 297
+        x coordinate            : 280
         y coordinate            : 216
         Width                   : 40
         Height                  : 40
@@ -793,7 +793,7 @@ Text bt_qrcode
         Dragging                : 0
         Send Component ID       : on release
         Opacity                 : 127
-        x coordinate            : 339
+        x coordinate            : 322
         y coordinate            : 216
         Width                   : 40
         Height                  : 40
@@ -820,7 +820,7 @@ Text bt_entities
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 381
+        x coordinate            : 364
         y coordinate            : 216
         Width                   : 40
         Height                  : 40
@@ -869,7 +869,7 @@ Text button07
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 423
+        x coordinate            : 406
         y coordinate            : 216
         Width                   : 40
         Height                  : 40
@@ -906,7 +906,7 @@ Text meridiem
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 184
+        x coordinate            : 180
         y coordinate            : 86
         Width                   : 40
         Height                  : 20
@@ -940,7 +940,7 @@ Text button01
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 252
+        x coordinate            : 240
         y coordinate            : 52
         Width                   : 62
         Height                  : 58
@@ -977,7 +977,7 @@ Text button02
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 323
+        x coordinate            : 310
         y coordinate            : 52
         Width                   : 62
         Height                  : 58
@@ -1014,7 +1014,7 @@ Text button03
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 394
+        x coordinate            : 380
         y coordinate            : 52
         Width                   : 62
         Height                  : 58
@@ -1051,7 +1051,7 @@ Text button04
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 252
+        x coordinate            : 240
         y coordinate            : 126
         Width                   : 62
         Height                  : 58
@@ -1088,7 +1088,7 @@ Text button05
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 323
+        x coordinate            : 310
         y coordinate            : 126
         Width                   : 62
         Height                  : 58
@@ -1125,7 +1125,7 @@ Text button06
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 394
+        x coordinate            : 380
         y coordinate            : 126
         Width                   : 62
         Height                  : 58
@@ -1162,7 +1162,7 @@ Text bt_utilities
         Dragging                : 0
         Send Component ID       : on release
         Opacity                 : 127
-        x coordinate            : 255
+        x coordinate            : 238
         y coordinate            : 216
         Width                   : 40
         Height                  : 40
@@ -1189,7 +1189,7 @@ Text value03_icon
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 20
+        x coordinate            : 18
         y coordinate            : 266
         Width                   : 25
         Height                  : 4
@@ -1216,9 +1216,9 @@ Text value03
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 48
+        x coordinate            : 46
         y coordinate            : 266
-        Width                   : 182
+        Width                   : 174
         Height                  : 4
         Effect                  : load
         Effect Priority         : 0
@@ -1243,7 +1243,7 @@ Text bt_icon
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 404
+        x coordinate            : 384
         y coordinate            : 6
         Width                   : 30
         Height                  : 30
