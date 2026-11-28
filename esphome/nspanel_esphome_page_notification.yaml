@@ -42,7 +42,7 @@ api:
             #ifdef NSPANEL_HA_BLUEPRINT_HW_BUZZER
             notification_play_sound->execute();
             #endif
-            disp1->set_component_font_color(hmi::home::BT_NOTIFIC.name, notification_icon_color_unread);
+            disp1->set_component_font_color(hmi::home::BT_NOTIFIC.name, theme_color(notification_icon_color_unread));
             if (current_page_id == hmi::home::PAGE.id) {
               disp1->show_component("bt_notific");
             }

@@ -327,7 +327,7 @@ script:
       component_id: string
       color: uint16_t
     then:
-      - lambda: disp1->set_component_font_color(component_id.c_str(), color);
+      - lambda: disp1->set_component_font_color(component_id.c_str(), home_color(component_id.c_str(), color));
 
   - id: !extend stop_all
     then:

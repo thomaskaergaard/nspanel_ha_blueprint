@@ -19,7 +19,7 @@ namespace nspanel_ha_blueprint {
 
         /// Status bar colour per theme. Home icons are "hidden" by painting them in this
         /// colour instead of black, as the glass background isn't black.
-        constexpr uint16_t HIDDEN[2] = {6373, 63423};  // rgb(24,28,40), rgb(246,247,249)
+        constexpr uint16_t HIDDEN[2] = {4259, 63422};  // rgb(16,20,24), rgb(247,247,247): exact in RGB565
 
         /// Default text colour per theme.
         constexpr uint16_t TEXT[2] = {65535, 6438};  // white, rgb(29,36,51)

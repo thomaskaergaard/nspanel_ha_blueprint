@@ -124,9 +124,9 @@ Text indr_temp
         Dragging                : 0
         Send Component ID       : on release
         Opacity                 : 127
-        x coordinate            : 160
+        x coordinate            : 146
         y coordinate            : 150
-        Width                   : 62
+        Width                   : 76
         Height                  : 36
         Effect                  : load
         Effect Priority         : 0
@@ -151,9 +151,9 @@ Text outdoor_temp
         Dragging                : 0
         Send Component ID       : on release
         Opacity                 : 127
-        x coordinate            : 62
+        x coordinate            : 60
         y coordinate            : 150
-        Width                   : 74
+        Width                   : 66
         Height                  : 36
         Effect                  : load
         Effect Priority         : 0
@@ -732,9 +732,9 @@ Text indr_temp_icon
         Dragging                : 0
         Send Component ID       : on release
         Opacity                 : 127
-        x coordinate            : 136
+        x coordinate            : 126
         y coordinate            : 150
-        Width                   : 24
+        Width                   : 20
         Height                  : 36
         Effect                  : load
         Effect Priority         : 0

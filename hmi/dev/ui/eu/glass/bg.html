@@ -11,12 +11,12 @@ html,body{width:480px;height:320px;overflow:hidden}
 </style></head><body><div class="s" id="s"></div>
 <script>
 const q=new URLSearchParams(location.search), th=q.get('t')||'dark', wi=q.get('w'), wc=q.get('c');
-const T={dark:{bg:'#06080f',blobs:[['#2e3a8c',260,-80,-60],['#1b5a8a',220,300,170]],bo:.25,
-   card:'rgba(255,255,255,.06)',cardB:'rgba(255,255,255,.18)',hi:'rgba(255,255,255,.22)',sh:'0 8px 24px rgba(0,0,0,.35)',
-   tile:'rgba(255,255,255,.07)',tileB:'rgba(255,255,255,.14)',pill:'rgba(255,255,255,.08)',bar:'rgb(24,28,40)'},
- light:{bg:'#dfe3ec',blobs:[['#ffffff',260,-80,-60],['#b9c8e8',220,300,170]],bo:.6,
-   card:'rgba(255,255,255,.38)',cardB:'rgba(255,255,255,.8)',hi:'rgba(255,255,255,.9)',sh:'0 8px 22px rgba(60,40,90,.18)',
-   tile:'rgba(255,255,255,.95)',tileB:'rgba(120,135,165,.35)',pill:'rgba(255,255,255,.62)',bar:'rgb(246,247,249)'}}[th];
+const T={dark:{bg:'#050609',blobs:[['#1c2448',260,-80,-60],['#123047',220,300,170]],bo:.3,
+   card:'rgba(255,255,255,.045)',cardB:'rgba(255,255,255,.14)',hi:'rgba(255,255,255,.16)',sh:'0 8px 24px rgba(0,0,0,.45)',
+   tile:'rgba(255,255,255,.06)',tileB:'rgba(255,255,255,.12)',pill:'rgba(255,255,255,.06)',bar:'rgb(16,20,24)'},
+ light:{bg:'#d3d8e2',blobs:[['#ffffff',260,-80,-60],['#aebddb',220,300,170]],bo:.55,
+   card:'rgba(255,255,255,.32)',cardB:'rgba(255,255,255,.85)',hi:'rgba(255,255,255,.9)',sh:'0 8px 22px rgba(40,50,80,.2)',
+   tile:'rgba(255,255,255,.97)',tileB:'rgba(95,110,140,.45)',pill:'rgba(255,255,255,.6)',bar:'rgb(247,247,247)'}}[th];
 // The right ~25 px of the EU panel are behind the bezel: keep content left of x 450.
 const s=document.getElementById('s'); s.style.background=T.bg;
 let h=T.blobs.map(([c,r,x,y])=>`<div class="blob" style="background:${c};width:${r}px;height:${r}px;left:${x}px;top:${y}px;opacity:${T.bo}"></div>`).join('');
