@@ -24,6 +24,10 @@ on:
         description: "Space separated picture ids to replace from hmi/dev/ui/<model>/pics (empty = none)"
         required: false
         default: ""
+      grow_pages:
+        description: "Space separated PAGE:BYTES, room to add for code in each page (empty = none)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -55,6 +59,7 @@ jobs:
           COPY_PAGE: ${{ github.event.inputs.copy_page }}
           ADD_PICTURES: ${{ github.event.inputs.add_pictures }}
           REPLACE_PICTURES: ${{ github.event.inputs.replace_pictures }}
+          GROW_PAGES: ${{ github.event.inputs.grow_pages }}
         run: |
           $ErrorActionPreference = "Stop"
           foreach ($variant in ($env:VARIANTS -split ' ' | Where-Object { $_ })) {
@@ -63,6 +68,7 @@ jobs:
             if ($env:COPY_PAGE) { $argv += @("--copy-page", $env:COPY_PAGE) }
             foreach ($png in ($env:ADD_PICTURES -split ' ' | Where-Object { $_ })) { $argv += @("--add-picture", $png) }
             foreach ($id in ($env:REPLACE_PICTURES -split ' ' | Where-Object { $_ })) { $argv += @("--replace-picture", $id) }
+            foreach ($g in ($env:GROW_PAGES -split ' ' | Where-Object { $_ })) { $argv += @("--grow-page", $g) }
             python @argv
             if ($LASTEXITCODE) { throw "editing $variant failed" }
             python tools/nextion_compile_tft.py "hmi/$variant.HMI" --editor-dir nextion-editor --out-dir out --debug-dir debug
@@ -77,7 +83,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add hmi/*.HMI
           git commit -m "Edit .HMI structure with Nextion Editor: ${{ github.event.inputs.variants }}" \
-            -m "copy page: '${{ github.event.inputs.copy_page }}', add pictures: '${{ github.event.inputs.add_pictures }}', replace pictures: '${{ github.event.inputs.replace_pictures }}'"
+            -m "copy page: '${{ github.event.inputs.copy_page }}', add pictures: '${{ github.event.inputs.add_pictures }}', replace pictures: '${{ github.event.inputs.replace_pictures }}', grow pages: '${{ github.event.inputs.grow_pages }}'"
           git push
 
       - uses: actions/upload-artifact@v4

@@ -24,6 +24,42 @@ Page notification
             {
                 page home_page_id
             }
+            if(swipex2==1)
+            {
+                sys2=88
+                sys1=6438
+            }else
+            {
+                sys2=85
+                sys1=65535
+            }
+            notification.pic=sys2
+            for(sys0=1;sys0<=8;sys0++)
+            {
+                if(sys0!=3&&sys0!=4&&sys0!=5)
+                {
+                    b[sys0].picc=sys2
+                    b[sys0].pco=sys1
+                }
+            }
+            b[6].picc2=sys2
+            b[7].picc2=sys2
+            b[8].picc2=sys2
+            if(swipex2==1)
+            {
+                button_back.pco=23343
+                bt_accept.pco=56384
+                bt_accept.pco2=6438
+                bt_clear.pco=23343
+                bt_clear.pco2=6438
+            }else
+            {
+                button_back.pco=38133
+                bt_accept.pco=65035
+                bt_accept.pco2=65535
+                bt_clear.pco=38133
+                bt_clear.pco2=65535
+            }
             sendme
         
 Variable (string) lastclick
@@ -40,10 +76,10 @@ Text notifi_text01
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 17
-        y coordinate            : 60
-        Width                   : 398
-        Height                  : 150
+        x coordinate            : 20
+        y coordinate            : 54
+        Width                   : 418
+        Height                  : 172
         Effect                  : load
         Effect Priority         : 0
         Effect Time             : 300
@@ -67,10 +103,10 @@ Text notifi_label
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 17
-        y coordinate            : 7
-        Width                   : 300
-        Height                  : 42
+        x coordinate            : 16
+        y coordinate            : 4
+        Width                   : 360
+        Height                  : 36
         Effect                  : load
         Effect Priority         : 0
         Effect Time             : 300
@@ -95,8 +131,8 @@ Button button_back
         Send Component ID                   : on press and release
         Opacity                             : 127
         x coordinate                        : 385
-        y coordinate                        : 0
-        Width                               : 95
+        y coordinate                        : 2
+        Width                               : 70
         Height                              : 40
         Effect                              : load
         Effect Priority                     : 0
@@ -126,10 +162,10 @@ Button bt_accept
         Dragging                            : 0
         Send Component ID                   : on press and release
         Opacity                             : 127
-        x coordinate                        : 72
-        y coordinate                        : 222
-        Width                               : 100
-        Height                              : 68
+        x coordinate                        : 104
+        y coordinate                        : 236
+        Width                               : 110
+        Height                              : 66
         Effect                              : load
         Effect Priority                     : 0
         Effect Time                         : 300
@@ -154,10 +190,10 @@ Button bt_clear
         Dragging                            : 0
         Send Component ID                   : on press and release
         Opacity                             : 127
-        x coordinate                        : 245
-        y coordinate                        : 222
-        Width                               : 100
-        Height                              : 68
+        x coordinate                        : 244
+        y coordinate                        : 236
+        Width                               : 110
+        Height                              : 66
         Effect                              : load
         Effect Priority                     : 0
         Effect Time                         : 300

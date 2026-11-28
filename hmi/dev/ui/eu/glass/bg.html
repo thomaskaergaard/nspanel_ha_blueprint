@@ -10,7 +10,7 @@ html,body{width:480px;height:320px;overflow:hidden}
 #w{position:absolute;left:20px;top:148px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;font-family:mdi;font-size:34px;line-height:1}
 </style></head><body><div class="s" id="s"></div>
 <script>
-const q=new URLSearchParams(location.search), th=q.get('t')||'dark', wi=q.get('w'), wc=q.get('c');
+const q=new URLSearchParams(location.search), th=q.get('t')||'dark', wi=q.get('w'), wc=q.get('c'), plain=q.get('plain');
 const T={dark:{bg:'#050609',blobs:[['#1c2448',260,-80,-60],['#123047',220,300,170]],bo:.3,
    card:'rgba(255,255,255,.045)',cardB:'rgba(255,255,255,.14)',hi:'rgba(255,255,255,.16)',sh:'0 8px 24px rgba(0,0,0,.45)',
    tile:'rgba(255,255,255,.06)',tileB:'rgba(255,255,255,.12)',pill:'rgba(255,255,255,.06)',bar:'rgb(16,20,24)'},
@@ -26,8 +26,9 @@ h+=card(8,44,216,148);                     // clock card
 h+=card(232,44,218,148);                   // tiles card
 h+=card(8,200,216,72);                     // info card
 h+=card(232,200,218,72);                   // nav card
-for(let k=0;k<6;k++) h+=`<div class="t" style="left:${240+70*(k%3)}px;top:${52+74*Math.floor(k/3)}px;width:62px;height:58px;background:${T.tile};border:1px solid ${T.tileB}"></div>`;
-for(let k=0;k<5;k++) h+=`<div class="n" style="left:${238+42*k}px;top:216px;width:40px;height:40px;background:${T.tile};border:1px solid ${T.tileB}"></div>`;
+// plain=1: the same background without the tiles and menu squares (home.pic; tiles are cropped from 50/51)
+if(!plain) for(let k=0;k<6;k++) h+=`<div class="t" style="left:${240+70*(k%3)}px;top:${52+74*Math.floor(k/3)}px;width:62px;height:58px;background:${T.tile};border:1px solid ${T.tileB}"></div>`;
+if(!plain) for(let k=0;k<5;k++) h+=`<div class="n" style="left:${238+42*k}px;top:216px;width:40px;height:40px;background:${T.tile};border:1px solid ${T.tileB}"></div>`;
 h+=card(27,279,160,24,12,T.pill)+card(268,279,160,24,12,T.pill); // hw button pills
 if(wi) h+=`<div id="w" style="color:${wc}">&#x${wi};</div>`;
 s.innerHTML=h;

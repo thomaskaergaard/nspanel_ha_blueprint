@@ -20,6 +20,29 @@ Page qrcode
     Events
         Preinitialize Event
             dim=brightness
+            if(swipex2==1)
+            {
+                sys2=88
+                sys1=6438
+            }else
+            {
+                sys2=85
+                sys1=65535
+            }
+            qrcode.pic=sys2
+            for(sys0=3;sys0<=4;sys0++)
+            {
+                b[sys0].picc=sys2
+                b[sys0].pco=sys1
+            }
+            b[4].picc2=sys2
+            if(swipex2==1)
+            {
+                button_back.pco=23343
+            }else
+            {
+                button_back.pco=38133
+            }
             sendme
         
 Text qrcode_label
@@ -29,10 +52,10 @@ Text qrcode_label
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 10
-        y coordinate            : 0
-        Width                   : 300
-        Height                  : 30
+        x coordinate            : 16
+        y coordinate            : 4
+        Width                   : 360
+        Height                  : 36
         Effect                  : load
         Effect Priority         : 0
         Effect Time             : 300
@@ -57,8 +80,8 @@ Button button_back
         Send Component ID                   : on press and release
         Opacity                             : 127
         x coordinate                        : 385
-        y coordinate                        : 0
-        Width                               : 95
+        y coordinate                        : 2
+        Width                               : 70
         Height                              : 40
         Effect                              : load
         Effect Priority                     : 0

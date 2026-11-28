@@ -24,6 +24,71 @@ Page weather03
             {
                 page home_page_id
             }
+            if(swipex2==1)
+            {
+                sys2=88
+                sys1=6438
+            }else
+            {
+                sys2=85
+                sys1=65535
+            }
+            weather03.pic=sys2
+            for(sys0=4;sys0<=18;sys0++)
+            {
+                b[sys0].picc=sys2
+                b[sys0].pco=sys1
+            }
+            b[18].picc2=sys2
+            day.xcen=0
+            date.xcen=0
+            temperature.xcen=0
+            temperature.font=4
+            value01.xcen=0
+            value01.ycen=1
+            value02.xcen=0
+            value02.ycen=1
+            value03.xcen=0
+            value03.ycen=1
+            value04.xcen=0
+            value04.ycen=1
+            value05.xcen=0
+            value05.ycen=1
+            if(swipex2==1)
+            {
+                button_back.pco=23343
+                page_index.pco=23343
+                date.pco=23343
+                value01_icon.pco=23343
+                value02_icon.pco=23343
+                value03_icon.pco=23343
+                value04_icon.pco=23343
+                value05_icon.pco=23343
+                if(weather_icon.pic<91)
+                {
+                    weather_icon.pic+=105
+                }else if(weather_icon.pic>=91&&weather_icon.pic<106)
+                {
+                    weather_icon.pic+=15
+                }
+            }else
+            {
+                button_back.pco=38133
+                page_index.pco=38133
+                date.pco=38133
+                value01_icon.pco=38133
+                value02_icon.pco=38133
+                value03_icon.pco=38133
+                value04_icon.pco=38133
+                value05_icon.pco=38133
+                if(weather_icon.pic<91)
+                {
+                    weather_icon.pic+=90
+                }else if(weather_icon.pic>=106&&weather_icon.pic<121)
+                {
+                    weather_icon.pic-=15
+                }
+            }
             sendme
         
 Text day
@@ -33,10 +98,10 @@ Text day
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 218
-        y coordinate            : 55
-        Width                   : 200
-        Height                  : 40
+        x coordinate            : 136
+        y coordinate            : 52
+        Width                   : 306
+        Height                  : 36
         Effect                  : load
         Effect Priority         : 0
         Effect Time             : 300
@@ -60,9 +125,9 @@ Text date
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 188
-        y coordinate            : 97
-        Width                   : 230
+        x coordinate            : 136
+        y coordinate            : 88
+        Width                   : 306
         Height                  : 30
         Effect                  : load
         Effect Priority         : 0
@@ -87,10 +152,10 @@ Text temperature
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 40
-        y coordinate            : 148
-        Width                   : 120
-        Height                  : 23
+        x coordinate            : 136
+        y coordinate            : 120
+        Width                   : 306
+        Height                  : 40
         Effect                  : load
         Effect Priority         : 0
         Effect Time             : 300
@@ -114,9 +179,9 @@ Text value01
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 170
-        y coordinate            : 152
-        Width                   : 220
+        x coordinate            : 52
+        y coordinate            : 170
+        Width                   : 172
         Height                  : 30
         Effect                  : load
         Effect Priority         : 0
@@ -141,9 +206,9 @@ Text value05
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 170
-        y coordinate            : 272
-        Width                   : 220
+        x coordinate            : 52
+        y coordinate            : 242
+        Width                   : 172
         Height                  : 30
         Effect                  : load
         Effect Priority         : 0
@@ -168,9 +233,9 @@ Text value04
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 170
-        y coordinate            : 242
-        Width                   : 220
+        x coordinate            : 268
+        y coordinate            : 206
+        Width                   : 172
         Height                  : 30
         Effect                  : load
         Effect Priority         : 0
@@ -195,9 +260,9 @@ Text value02
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 170
-        y coordinate            : 182
-        Width                   : 220
+        x coordinate            : 268
+        y coordinate            : 170
+        Width                   : 172
         Height                  : 30
         Effect                  : load
         Effect Priority         : 0
@@ -222,9 +287,9 @@ Text value03
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 170
-        y coordinate            : 212
-        Width                   : 220
+        x coordinate            : 52
+        y coordinate            : 206
+        Width                   : 172
         Height                  : 30
         Effect                  : load
         Effect Priority         : 0
@@ -249,10 +314,10 @@ Text value01_icon
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 400
-        y coordinate            : 150
-        Width                   : 25
-        Height                  : 25
+        x coordinate            : 20
+        y coordinate            : 172
+        Width                   : 26
+        Height                  : 26
         Effect                  : load
         Effect Priority         : 0
         Effect Time             : 300
@@ -276,10 +341,10 @@ Text value02_icon
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 400
-        y coordinate            : 180
-        Width                   : 25
-        Height                  : 25
+        x coordinate            : 236
+        y coordinate            : 172
+        Width                   : 26
+        Height                  : 26
         Effect                  : load
         Effect Priority         : 0
         Effect Time             : 300
@@ -303,10 +368,10 @@ Text value03_icon
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 400
-        y coordinate            : 210
-        Width                   : 25
-        Height                  : 25
+        x coordinate            : 20
+        y coordinate            : 208
+        Width                   : 26
+        Height                  : 26
         Effect                  : load
         Effect Priority         : 0
         Effect Time             : 300
@@ -330,10 +395,10 @@ Text value04_icon
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 400
-        y coordinate            : 240
-        Width                   : 25
-        Height                  : 25
+        x coordinate            : 236
+        y coordinate            : 208
+        Width                   : 26
+        Height                  : 26
         Effect                  : load
         Effect Priority         : 0
         Effect Time             : 300
@@ -357,10 +422,10 @@ Text value05_icon
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 400
-        y coordinate            : 270
-        Width                   : 25
-        Height                  : 25
+        x coordinate            : 20
+        y coordinate            : 244
+        Width                   : 26
+        Height                  : 26
         Effect                  : load
         Effect Priority         : 0
         Effect Time             : 300
@@ -384,10 +449,10 @@ Text page_index
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 190
-        y coordinate            : 300
-        Width                   : 100
-        Height                  : 20
+        x coordinate            : 296
+        y coordinate            : 12
+        Width                   : 84
+        Height                  : 24
         Effect                  : load
         Effect Priority         : 0
         Effect Time             : 300
@@ -411,8 +476,8 @@ Picture weather_icon
         Dragging         : 0
         Send Component ID: on press and release
         Opacity          : 127
-        x coordinate     : 50
-        y coordinate     : 41
+        x coordinate     : 20
+        y coordinate     : 54
         Width            : 100
         Height           : 100
         Effect           : load
@@ -428,8 +493,8 @@ Button button_back
         Send Component ID                   : on press and release
         Opacity                             : 127
         x coordinate                        : 385
-        y coordinate                        : 0
-        Width                               : 95
+        y coordinate                        : 2
+        Width                               : 70
         Height                              : 40
         Effect                              : load
         Effect Priority                     : 0

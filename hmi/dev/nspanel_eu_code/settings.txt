@@ -28,6 +28,71 @@ Page settings
             dim_text.txt+="%"
             vis lbl_sleep,0
             vis bt_sleep,0
+            if(swipex2==1)
+            {
+                sys2=88
+                sys1=6438
+            }else
+            {
+                sys2=85
+                sys1=65535
+            }
+            settings.pic=sys2
+            for(sys0=3;sys0<=16;sys0++)
+            {
+                if(sys0!=5&&sys0!=6&&sys0!=9&&sys0!=10&&sys0!=12&&sys0!=13&&sys0!=14&&sys0!=15)
+                {
+                    b[sys0].picc=sys2
+                    b[sys0].pco=sys1
+                }
+            }
+            b[11].picc2=sys2
+            lbl_brightness.xcen=0
+            lbl_bright.ycen=1
+            lbl_dim.ycen=1
+            bright_text.xcen=2
+            bright_text.ycen=1
+            dim_text.xcen=2
+            dim_text.ycen=1
+            brightslider.picc=sys2+1
+            brightslider.picc1=sys2+2
+            brightslider.pic2=18
+            dimslider.picc=sys2+1
+            dimslider.picc1=sys2+2
+            dimslider.pic2=18
+            if(swipex2==1)
+            {
+                button_back.pco=23343
+                lbl_reboot.bco=63422
+                lbl_reboot.pco=6438
+                lbl_sleep.bco=63422
+                lbl_sleep.pco=6438
+                bt_reboot.bco=63422
+                bt_reboot.bco2=63422
+                bt_reboot.pco=23343
+                bt_reboot.pco2=56384
+                bt_sleep.bco=63422
+                bt_sleep.bco2=63422
+                bt_sleep.pco=23343
+                bt_sleep.pco2=56384
+                lbl_brightness.pco=23343
+            }else
+            {
+                button_back.pco=38133
+                lbl_reboot.bco=4259
+                lbl_reboot.pco=65535
+                lbl_sleep.bco=4259
+                lbl_sleep.pco=65535
+                bt_reboot.bco=4259
+                bt_reboot.bco2=4259
+                bt_reboot.pco=38133
+                bt_reboot.pco2=65035
+                bt_sleep.bco=4259
+                bt_sleep.bco2=4259
+                bt_sleep.pco=38133
+                bt_sleep.pco2=65035
+                lbl_brightness.pco=38133
+            }
             sendme
         
         Touch Press Event
@@ -50,10 +115,10 @@ Text bright_text
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 391
-        y coordinate            : 141
-        Width                   : 60
-        Height                  : 40
+        x coordinate            : 398
+        y coordinate            : 260
+        Width                   : 46
+        Height                  : 26
         Effect                  : load
         Effect Priority         : 0
         Effect Time             : 300
@@ -77,10 +142,10 @@ Text dim_text
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 391
-        y coordinate            : 217
-        Width                   : 60
-        Height                  : 40
+        x coordinate            : 398
+        y coordinate            : 287
+        Width                   : 46
+        Height                  : 26
         Effect                  : load
         Effect Priority         : 0
         Effect Time             : 300
@@ -104,10 +169,10 @@ Text lbl_reboot
         Dragging            : 0
         Send Component ID   : on press and release
         Opacity             : 127
-        x coordinate        : 15
-        y coordinate        : 38
-        Width               : 225
-        Height              : 45
+        x coordinate        : 20
+        y coordinate        : 56
+        Width               : 340
+        Height              : 44
         Effect              : load
         Effect Priority     : 0
         Effect Time         : 300
@@ -140,10 +205,10 @@ Text lbl_sleep
         Dragging            : 0
         Send Component ID   : on press and release
         Opacity             : 127
-        x coordinate        : 15
-        y coordinate        : 87
-        Width               : 225
-        Height              : 45
+        x coordinate        : 20
+        y coordinate        : 104
+        Width               : 340
+        Height              : 44
         Effect              : load
         Effect Priority     : 0
         Effect Time         : 300
@@ -170,9 +235,9 @@ Text lbl_bright
         Send Component ID       : on press and release
         Opacity                 : 127
         x coordinate            : 20
-        y coordinate            : 180
-        Width                   : 88
-        Height                  : 45
+        y coordinate            : 260
+        Width                   : 54
+        Height                  : 26
         Effect                  : load
         Effect Priority         : 0
         Effect Time             : 300
@@ -196,10 +261,10 @@ Text lbl_dim
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 21
-        y coordinate            : 242
-        Width                   : 88
-        Height                  : 45
+        x coordinate            : 20
+        y coordinate            : 287
+        Width                   : 54
+        Height                  : 26
         Effect                  : load
         Effect Priority         : 0
         Effect Time             : 300
@@ -223,9 +288,9 @@ Text lbl_brightness
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 84
-        y coordinate            : 146
-        Width                   : 286
+        x coordinate            : 20
+        y coordinate            : 222
+        Width                   : 300
         Height                  : 30
         Effect                  : load
         Effect Priority         : 0
@@ -250,10 +315,10 @@ Slider brightslider
         Dragging                       : 0
         Send Component ID              : on press and release
         Opacity                        : 127
-        x coordinate                   : 140
-        y coordinate                   : 183
-        Width                          : 255
-        Height                         : 41
+        x coordinate                   : 76
+        y coordinate                   : 260
+        Width                          : 320
+        Height                         : 26
         Effect                         : load
         Effect Priority                : 0
         Effect Time                    : 300
@@ -281,10 +346,10 @@ Slider dimslider
         Dragging                       : 0
         Send Component ID              : on press and release
         Opacity                        : 127
-        x coordinate                   : 140
-        y coordinate                   : 243
-        Width                          : 255
-        Height                         : 41
+        x coordinate                   : 76
+        y coordinate                   : 287
+        Width                          : 320
+        Height                         : 26
         Effect                         : load
         Effect Priority                : 0
         Effect Time                    : 300
@@ -313,8 +378,8 @@ Button button_back
         Send Component ID                   : on press and release
         Opacity                             : 127
         x coordinate                        : 385
-        y coordinate                        : 0
-        Width                               : 95
+        y coordinate                        : 2
+        Width                               : 70
         Height                              : 40
         Effect                              : load
         Effect Priority                     : 0
@@ -344,10 +409,10 @@ Dual-state Button bt_reboot
         Dragging                  : 0
         Send Component ID         : on press and release
         Opacity                   : 127
-        x coordinate              : 240
-        y coordinate              : 38
-        Width                     : 65
-        Height                    : 45
+        x coordinate              : 370
+        y coordinate              : 56
+        Width                     : 70
+        Height                    : 44
         Effect                    : load
         Effect Priority           : 0
         Effect Time               : 300
@@ -375,10 +440,10 @@ Dual-state Button bt_sleep
         Dragging                  : 0
         Send Component ID         : on press and release
         Opacity                   : 127
-        x coordinate              : 240
-        y coordinate              : 87
-        Width                     : 65
-        Height                    : 45
+        x coordinate              : 370
+        y coordinate              : 104
+        Width                     : 70
+        Height                    : 44
         Effect                    : load
         Effect Priority           : 0
         Effect Time               : 300
@@ -406,10 +471,10 @@ Hotspot bt_bright_down
         Dragging         : 0
         Send Component ID: on press and release
         Opacity          : 127
-        x coordinate     : 78
-        y coordinate     : 170
-        Width            : 60
-        Height           : 60
+        x coordinate     : 20
+        y coordinate     : 260
+        Width            : 54
+        Height           : 26
         Effect           : load
         Effect Priority  : 0
         Effect Time      : 300
@@ -436,9 +501,9 @@ Hotspot bt_bright_up
         Send Component ID: on press and release
         Opacity          : 127
         x coordinate     : 398
-        y coordinate     : 170
-        Width            : 60
-        Height           : 60
+        y coordinate     : 260
+        Width            : 46
+        Height           : 26
         Effect           : load
         Effect Priority  : 0
         Effect Time      : 300
@@ -464,10 +529,10 @@ Hotspot bt_dim_down
         Dragging         : 0
         Send Component ID: on press and release
         Opacity          : 127
-        x coordinate     : 78
-        y coordinate     : 234
-        Width            : 60
-        Height           : 60
+        x coordinate     : 20
+        y coordinate     : 287
+        Width            : 54
+        Height           : 26
         Effect           : load
         Effect Priority  : 0
         Effect Time      : 300
@@ -493,10 +558,10 @@ Hotspot bt_dim_up
         Dragging         : 0
         Send Component ID: on press and release
         Opacity          : 127
-        x coordinate     : 399
-        y coordinate     : 234
-        Width            : 60
-        Height           : 60
+        x coordinate     : 398
+        y coordinate     : 287
+        Width            : 46
+        Height           : 26
         Effect           : load
         Effect Priority  : 0
         Effect Time      : 300

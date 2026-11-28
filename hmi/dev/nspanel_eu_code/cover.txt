@@ -24,6 +24,49 @@ Page cover
             {
                 page home_page_id
             }
+            if(swipex2==1)
+            {
+                sys2=88
+                sys1=6438
+            }else
+            {
+                sys2=85
+                sys1=65535
+            }
+            cover.pic=sys2
+            for(sys0=1;sys0<=12;sys0++)
+            {
+                if(sys0!=6&&sys0!=7&&sys0!=11)
+                {
+                    b[sys0].picc=sys2
+                    b[sys0].pco=sys1
+                }
+            }
+            b[4].picc2=sys2
+            b[5].picc2=sys2
+            b[8].picc2=sys2
+            b[12].picc2=sys2
+            if(swipex2==1)
+            {
+                button_back.pco=23343
+                battery_icon.pco=23343
+                cover_value.pco=23343
+                cover_open.pco2=56384
+                cover_stop.pco2=56384
+                cover_close.pco2=56384
+                coverslider.pic=124
+                coverslider.pic1=123
+            }else
+            {
+                button_back.pco=38133
+                battery_icon.pco=38133
+                cover_value.pco=38133
+                cover_open.pco2=65035
+                cover_stop.pco2=65035
+                cover_close.pco2=65035
+                coverslider.pic=122
+                coverslider.pic1=121
+            }
             sendme
         
 Variable (string) va1
@@ -47,9 +90,9 @@ Text battery_value
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 326
-        y coordinate            : 69
-        Width                   : 60
+        x coordinate            : 76
+        y coordinate            : 132
+        Width                   : 80
         Height                  : 30
         Effect                  : load
         Effect Priority         : 0
@@ -74,10 +117,10 @@ Text cover_value
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 183
-        y coordinate            : 43
-        Width                   : 83
-        Height                  : 20
+        x coordinate            : 176
+        y coordinate            : 288
+        Width                   : 105
+        Height                  : 24
         Effect                  : load
         Effect Priority         : 0
         Effect Time             : 300
@@ -101,10 +144,10 @@ Text page_label
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 48
-        y coordinate            : 8
+        x coordinate            : 50
+        y coordinate            : 4
         Width                   : 300
-        Height                  : 30
+        Height                  : 36
         Effect                  : load
         Effect Priority         : 0
         Effect Time             : 300
@@ -129,9 +172,9 @@ Text icon_state
         Send Component ID       : on press and release
         Opacity                 : 127
         x coordinate            : 12
-        y coordinate            : 8
-        Width                   : 35
-        Height                  : 35
+        y coordinate            : 6
+        Width                   : 36
+        Height                  : 34
         Effect                  : load
         Effect Priority         : 0
         Effect Time             : 300
@@ -155,8 +198,8 @@ Text battery_icon
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 291
-        y coordinate            : 66
+        x coordinate            : 40
+        y coordinate            : 130
         Width                   : 35
         Height                  : 35
         Effect                  : load
@@ -182,10 +225,10 @@ Slider coverslider
         Dragging               : 0
         Send Component ID      : on press and release
         Opacity                : 127
-        x coordinate           : 183
-        y coordinate           : 67
-        Width                  : 83
-        Height                 : 233
+        x coordinate           : 186
+        y coordinate           : 52
+        Width                  : 85
+        Height                 : 235
         Effect                 : load
         Effect Priority        : 0
         Effect Time            : 300
@@ -222,10 +265,10 @@ Button cover_open
         Dragging                            : 0
         Send Component ID                   : on press and release
         Opacity                             : 127
-        x coordinate                        : 295
-        y coordinate                        : 169
-        Width                               : 65
-        Height                              : 55
+        x coordinate                        : 318
+        y coordinate                        : 64
+        Width                               : 100
+        Height                              : 66
         Effect                              : load
         Effect Priority                     : 0
         Effect Time                         : 300
@@ -259,10 +302,10 @@ Button cover_close
         Dragging                            : 0
         Send Component ID                   : on press and release
         Opacity                             : 127
-        x coordinate                        : 295
-        y coordinate                        : 245
-        Width                               : 65
-        Height                              : 55
+        x coordinate                        : 318
+        y coordinate                        : 212
+        Width                               : 100
+        Height                              : 66
         Effect                              : load
         Effect Priority                     : 0
         Effect Time                         : 300
@@ -296,10 +339,10 @@ Button cover_stop
         Dragging                            : 0
         Send Component ID                   : on press and release
         Opacity                             : 127
-        x coordinate                        : 98
-        y coordinate                        : 245
-        Width                               : 65
-        Height                              : 55
+        x coordinate                        : 318
+        y coordinate                        : 138
+        Width                               : 100
+        Height                              : 66
         Effect                              : load
         Effect Priority                     : 0
         Effect Time                         : 300
@@ -334,8 +377,8 @@ Button button_back
         Send Component ID                   : on press and release
         Opacity                             : 127
         x coordinate                        : 385
-        y coordinate                        : 0
-        Width                               : 95
+        y coordinate                        : 2
+        Width                               : 70
         Height                              : 40
         Effect                              : load
         Effect Priority                     : 0

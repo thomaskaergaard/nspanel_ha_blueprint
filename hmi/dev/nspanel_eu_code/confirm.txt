@@ -23,6 +23,45 @@ Page confirm
             {
                 page home_page_id
             }
+            if(swipex2==1)
+            {
+                t0.bco=65535
+                title.bco=65535
+                title.pco=6438
+                body.bco=65535
+                body.pco=6438
+                bclose.bco=65535
+                bclose.bco2=65535
+                bclose.pco=23343
+                bclose.pco2=6438
+                bt_accept.bco=65535
+                bt_accept.bco2=65535
+                bt_accept.pco=56384
+                bt_accept.pco2=6438
+                bt_clear.bco=65535
+                bt_clear.bco2=65535
+                bt_clear.pco=23343
+                bt_clear.pco2=6438
+            }else
+            {
+                t0.bco=6373
+                title.bco=6373
+                title.pco=65535
+                body.bco=6373
+                body.pco=65535
+                bclose.bco=6373
+                bclose.bco2=6373
+                bclose.pco=38133
+                bclose.pco2=65535
+                bt_accept.bco=6373
+                bt_accept.bco2=6373
+                bt_accept.pco=65035
+                bt_accept.pco2=65535
+                bt_clear.bco=6373
+                bt_clear.bco2=6373
+                bt_clear.pco=38133
+                bt_clear.pco2=65535
+            }
             sendme
         
 Variable (int32) page_id

@@ -28,6 +28,74 @@ Page utilities
             vis title_icon,1
             vis title,1
             vis button_back,1
+            if(swipex2==1)
+            {
+                sys2=88
+                sys1=6438
+            }else
+            {
+                sys2=85
+                sys1=65535
+            }
+            utilities.pic=sys2
+            for(sys0=1;sys0<=41;sys0++)
+            {
+                if(sys0!=8&&sys0!=17&&sys0!=22&&sys0!=27&&sys0!=32&&sys0!=37)
+                {
+                    b[sys0].picc=sys2
+                    b[sys0].pco=sys1
+                }
+            }
+            b[1].picc2=sys2
+            if(swipex2==1)
+            {
+                button_back.pco=23343
+                home_line.bco=123
+                home_line.bco1=123
+                home_line.pco=23343
+                group01_line.bco=123
+                group01_line.bco1=123
+                group01_line.pco=23343
+                group02_line.bco=123
+                group02_line.bco1=123
+                group02_line.pco=23343
+                group03_line.bco=123
+                group03_line.bco1=123
+                group03_line.pco=23343
+                group04_line.bco=123
+                group04_line.bco1=123
+                group04_line.pco=23343
+                group05_line.bco=123
+                group05_line.bco1=123
+                group05_line.pco=23343
+                group06_line.bco=123
+                group06_line.bco1=123
+                group06_line.pco=23343
+            }else
+            {
+                button_back.pco=38133
+                home_line.bco=121
+                home_line.bco1=121
+                home_line.pco=38133
+                group01_line.bco=121
+                group01_line.bco1=121
+                group01_line.pco=38133
+                group02_line.bco=121
+                group02_line.bco1=121
+                group02_line.pco=38133
+                group03_line.bco=121
+                group03_line.bco1=121
+                group03_line.pco=38133
+                group04_line.bco=121
+                group04_line.bco1=121
+                group04_line.pco=38133
+                group05_line.bco=121
+                group05_line.bco1=121
+                group05_line.pco=38133
+                group06_line.bco=121
+                group06_line.bco1=121
+                group06_line.pco=38133
+            }
             sendme
         
 Variable (int32) home_line_d
@@ -80,9 +148,9 @@ Text title_icon
         Send Component ID       : on press and release
         Opacity                 : 127
         x coordinate            : 12
-        y coordinate            : 8
-        Width                   : 35
-        Height                  : 35
+        y coordinate            : 6
+        Width                   : 36
+        Height                  : 34
         Effect                  : load
         Effect Priority         : 0
         Effect Time             : 300
@@ -106,10 +174,10 @@ Text title
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 48
-        y coordinate            : 8
+        x coordinate            : 50
+        y coordinate            : 4
         Width                   : 300
-        Height                  : 30
+        Height                  : 36
         Effect                  : load
         Effect Priority         : 0
         Effect Time             : 300
@@ -133,9 +201,9 @@ Text home_icon
         Dragging                : 0
         Send Component ID       : disabled
         Opacity                 : 127
-        x coordinate            : 339
-        y coordinate            : 145
-        Width                   : 41
+        x coordinate            : 338
+        y coordinate            : 153
+        Width                   : 40
         Height                  : 45
         Effect                  : load
         Effect Priority         : 0
@@ -160,9 +228,9 @@ Text home_label
         Dragging                : 0
         Send Component ID       : disabled
         Opacity                 : 127
-        x coordinate            : 380
-        y coordinate            : 140
-        Width                   : 70
+        x coordinate            : 378
+        y coordinate            : 148
+        Width                   : 68
         Height                  : 20
         Effect                  : load
         Effect Priority         : 0
@@ -187,9 +255,9 @@ Text home
         Dragging                : 0
         Send Component ID       : disabled
         Opacity                 : 127
-        x coordinate            : 380
-        y coordinate            : 160
-        Width                   : 70
+        x coordinate            : 378
+        y coordinate            : 168
+        Width                   : 68
         Height                  : 20
         Effect                  : load
         Effect Priority         : 0
@@ -214,9 +282,9 @@ Text homeb
         Dragging                : 0
         Send Component ID       : disabled
         Opacity                 : 127
-        x coordinate            : 380
-        y coordinate            : 180
-        Width                   : 70
+        x coordinate            : 378
+        y coordinate            : 188
+        Width                   : 68
         Height                  : 20
         Effect                  : load
         Effect Priority         : 0
@@ -241,9 +309,9 @@ Text grid_icon
         Dragging                : 0
         Send Component ID       : disabled
         Opacity                 : 127
-        x coordinate            : 74
-        y coordinate            : 145
-        Width                   : 41
+        x coordinate            : 82
+        y coordinate            : 153
+        Width                   : 40
         Height                  : 45
         Effect                  : load
         Effect Priority         : 0
@@ -268,9 +336,9 @@ Text grid_label
         Dragging                : 0
         Send Component ID       : disabled
         Opacity                 : 127
-        x coordinate            : 4
-        y coordinate            : 140
-        Width                   : 70
+        x coordinate            : 14
+        y coordinate            : 148
+        Width                   : 68
         Height                  : 20
         Effect                  : load
         Effect Priority         : 0
@@ -295,9 +363,9 @@ Text grid
         Dragging                : 0
         Send Component ID       : disabled
         Opacity                 : 127
-        x coordinate            : 4
-        y coordinate            : 160
-        Width                   : 70
+        x coordinate            : 14
+        y coordinate            : 168
+        Width                   : 68
         Height                  : 20
         Effect                  : load
         Effect Priority         : 0
@@ -322,9 +390,9 @@ Text gridb
         Dragging                : 0
         Send Component ID       : disabled
         Opacity                 : 127
-        x coordinate            : 4
-        y coordinate            : 180
-        Width                   : 70
+        x coordinate            : 14
+        y coordinate            : 188
+        Width                   : 68
         Height                  : 20
         Effect                  : load
         Effect Priority         : 0
@@ -349,9 +417,9 @@ Text group01_icon
         Dragging                : 0
         Send Component ID       : disabled
         Opacity                 : 127
-        x coordinate            : 74
-        y coordinate            : 55
-        Width                   : 41
+        x coordinate            : 82
+        y coordinate            : 63
+        Width                   : 40
         Height                  : 45
         Effect                  : load
         Effect Priority         : 0
@@ -376,9 +444,9 @@ Text group01_label
         Dragging                : 0
         Send Component ID       : disabled
         Opacity                 : 127
-        x coordinate            : 63
-        y coordinate            : 40
-        Width                   : 70
+        x coordinate            : 71
+        y coordinate            : 48
+        Width                   : 68
         Height                  : 20
         Effect                  : load
         Effect Priority         : 0
@@ -403,9 +471,9 @@ Text group01
         Dragging                : 0
         Send Component ID       : disabled
         Opacity                 : 127
-        x coordinate            : 4
-        y coordinate            : 60
-        Width                   : 70
+        x coordinate            : 14
+        y coordinate            : 68
+        Width                   : 68
         Height                  : 20
         Effect                  : load
         Effect Priority         : 0
@@ -430,9 +498,9 @@ Text group01b
         Dragging                : 0
         Send Component ID       : disabled
         Opacity                 : 127
-        x coordinate            : 4
-        y coordinate            : 80
-        Width                   : 70
+        x coordinate            : 14
+        y coordinate            : 88
+        Width                   : 68
         Height                  : 20
         Effect                  : load
         Effect Priority         : 0
@@ -457,9 +525,9 @@ Text group02_icon
         Dragging                : 0
         Send Component ID       : disabled
         Opacity                 : 127
-        x coordinate            : 74
-        y coordinate            : 235
-        Width                   : 41
+        x coordinate            : 82
+        y coordinate            : 243
+        Width                   : 40
         Height                  : 45
         Effect                  : load
         Effect Priority         : 0
@@ -484,9 +552,9 @@ Text group02_label
         Dragging                : 0
         Send Component ID       : disabled
         Opacity                 : 127
-        x coordinate            : 63
-        y coordinate            : 280
-        Width                   : 70
+        x coordinate            : 71
+        y coordinate            : 288
+        Width                   : 68
         Height                  : 20
         Effect                  : load
         Effect Priority         : 0
@@ -511,9 +579,9 @@ Text group02
         Dragging                : 0
         Send Component ID       : disabled
         Opacity                 : 127
-        x coordinate            : 4
-        y coordinate            : 240
-        Width                   : 70
+        x coordinate            : 14
+        y coordinate            : 248
+        Width                   : 68
         Height                  : 20
         Effect                  : load
         Effect Priority         : 0
@@ -538,9 +606,9 @@ Text group02b
         Dragging                : 0
         Send Component ID       : disabled
         Opacity                 : 127
-        x coordinate            : 4
-        y coordinate            : 260
-        Width                   : 70
+        x coordinate            : 14
+        y coordinate            : 268
+        Width                   : 68
         Height                  : 20
         Effect                  : load
         Effect Priority         : 0
@@ -565,9 +633,9 @@ Text group03_icon
         Dragging                : 0
         Send Component ID       : disabled
         Opacity                 : 127
-        x coordinate            : 205
-        y coordinate            : 55
-        Width                   : 41
+        x coordinate            : 209
+        y coordinate            : 63
+        Width                   : 40
         Height                  : 45
         Effect                  : load
         Effect Priority         : 0
@@ -592,9 +660,9 @@ Text group03_label
         Dragging                : 0
         Send Component ID       : disabled
         Opacity                 : 127
-        x coordinate            : 194
-        y coordinate            : 40
-        Width                   : 70
+        x coordinate            : 198
+        y coordinate            : 48
+        Width                   : 68
         Height                  : 20
         Effect                  : load
         Effect Priority         : 0
@@ -619,9 +687,9 @@ Text group03
         Dragging                : 0
         Send Component ID       : disabled
         Opacity                 : 127
-        x coordinate            : 230
-        y coordinate            : 118
-        Width                   : 70
+        x coordinate            : 233
+        y coordinate            : 126
+        Width                   : 68
         Height                  : 20
         Effect                  : load
         Effect Priority         : 0
@@ -646,9 +714,9 @@ Text group03b
         Dragging                : 0
         Send Component ID       : disabled
         Opacity                 : 127
-        x coordinate            : 230
-        y coordinate            : 138
-        Width                   : 70
+        x coordinate            : 233
+        y coordinate            : 146
+        Width                   : 68
         Height                  : 20
         Effect                  : load
         Effect Priority         : 0
@@ -673,9 +741,9 @@ Text group04_icon
         Dragging                : 0
         Send Component ID       : disabled
         Opacity                 : 127
-        x coordinate            : 205
-        y coordinate            : 235
-        Width                   : 41
+        x coordinate            : 209
+        y coordinate            : 243
+        Width                   : 40
         Height                  : 45
         Effect                  : load
         Effect Priority         : 0
@@ -700,9 +768,9 @@ Text group04_label
         Dragging                : 0
         Send Component ID       : disabled
         Opacity                 : 127
-        x coordinate            : 194
-        y coordinate            : 280
-        Width                   : 70
+        x coordinate            : 198
+        y coordinate            : 288
+        Width                   : 68
         Height                  : 20
         Effect                  : load
         Effect Priority         : 0
@@ -727,9 +795,9 @@ Text group04
         Dragging                : 0
         Send Component ID       : disabled
         Opacity                 : 127
-        x coordinate            : 230
-        y coordinate            : 205
-        Width                   : 70
+        x coordinate            : 233
+        y coordinate            : 213
+        Width                   : 68
         Height                  : 20
         Effect                  : load
         Effect Priority         : 0
@@ -754,9 +822,9 @@ Text group04b
         Dragging                : 0
         Send Component ID       : disabled
         Opacity                 : 127
-        x coordinate            : 230
-        y coordinate            : 185
-        Width                   : 70
+        x coordinate            : 233
+        y coordinate            : 193
+        Width                   : 68
         Height                  : 20
         Effect                  : load
         Effect Priority         : 0
@@ -781,9 +849,9 @@ Text group05_icon
         Dragging                : 0
         Send Component ID       : disabled
         Opacity                 : 127
-        x coordinate            : 339
-        y coordinate            : 55
-        Width                   : 41
+        x coordinate            : 338
+        y coordinate            : 63
+        Width                   : 40
         Height                  : 45
         Effect                  : load
         Effect Priority         : 0
@@ -809,8 +877,8 @@ Text group05_label
         Send Component ID       : disabled
         Opacity                 : 127
         x coordinate            : 329
-        y coordinate            : 40
-        Width                   : 70
+        y coordinate            : 48
+        Width                   : 68
         Height                  : 20
         Effect                  : load
         Effect Priority         : 0
@@ -835,9 +903,9 @@ Text group05
         Dragging                : 0
         Send Component ID       : disabled
         Opacity                 : 127
-        x coordinate            : 380
-        y coordinate            : 60
-        Width                   : 70
+        x coordinate            : 378
+        y coordinate            : 68
+        Width                   : 68
         Height                  : 20
         Effect                  : load
         Effect Priority         : 0
@@ -862,9 +930,9 @@ Text group05b
         Dragging                : 0
         Send Component ID       : disabled
         Opacity                 : 127
-        x coordinate            : 380
-        y coordinate            : 80
-        Width                   : 70
+        x coordinate            : 378
+        y coordinate            : 88
+        Width                   : 68
         Height                  : 20
         Effect                  : load
         Effect Priority         : 0
@@ -889,9 +957,9 @@ Text group06_icon
         Dragging                : 0
         Send Component ID       : disabled
         Opacity                 : 127
-        x coordinate            : 339
-        y coordinate            : 235
-        Width                   : 41
+        x coordinate            : 338
+        y coordinate            : 243
+        Width                   : 40
         Height                  : 45
         Effect                  : load
         Effect Priority         : 0
@@ -917,8 +985,8 @@ Text group06_label
         Send Component ID       : disabled
         Opacity                 : 127
         x coordinate            : 329
-        y coordinate            : 280
-        Width                   : 70
+        y coordinate            : 288
+        Width                   : 68
         Height                  : 20
         Effect                  : load
         Effect Priority         : 0
@@ -943,9 +1011,9 @@ Text group06
         Dragging                : 0
         Send Component ID       : disabled
         Opacity                 : 127
-        x coordinate            : 380
-        y coordinate            : 240
-        Width                   : 70
+        x coordinate            : 378
+        y coordinate            : 248
+        Width                   : 68
         Height                  : 20
         Effect                  : load
         Effect Priority         : 0
@@ -970,9 +1038,9 @@ Text group06b
         Dragging                : 0
         Send Component ID       : disabled
         Opacity                 : 127
-        x coordinate            : 380
-        y coordinate            : 260
-        Width                   : 70
+        x coordinate            : 378
+        y coordinate            : 268
+        Width                   : 68
         Height                  : 20
         Effect                  : load
         Effect Priority         : 0
@@ -997,9 +1065,9 @@ Slider home_line
         Dragging          : 0
         Send Component ID : disabled
         Opacity           : 127
-        x coordinate      : 120
-        y coordinate      : 171
-        Width             : 210
+        x coordinate      : 126
+        y coordinate      : 179
+        Width             : 203
         Height            : 4
         Effect            : load
         Effect Priority   : 0
@@ -1022,8 +1090,8 @@ Slider group01_line
         Dragging          : 0
         Send Component ID : disabled
         Opacity           : 127
-        x coordinate      : 92
-        y coordinate      : 106
+        x coordinate      : 99
+        y coordinate      : 114
         Width             : 4
         Height            : 40
         Effect            : load
@@ -1047,8 +1115,8 @@ Slider group02_line
         Dragging          : 0
         Send Component ID : disabled
         Opacity           : 127
-        x coordinate      : 92
-        y coordinate      : 194
+        x coordinate      : 99
+        y coordinate      : 202
         Width             : 4
         Height            : 40
         Effect            : load
@@ -1072,8 +1140,8 @@ Slider group03_line
         Dragging          : 0
         Send Component ID : disabled
         Opacity           : 127
-        x coordinate      : 223
-        y coordinate      : 105
+        x coordinate      : 226
+        y coordinate      : 113
         Width             : 4
         Height            : 66
         Effect            : load
@@ -1097,8 +1165,8 @@ Slider group04_line
         Dragging          : 0
         Send Component ID : disabled
         Opacity           : 127
-        x coordinate      : 223
-        y coordinate      : 174
+        x coordinate      : 226
+        y coordinate      : 182
         Width             : 4
         Height            : 61
         Effect            : load
@@ -1122,8 +1190,8 @@ Slider group05_line
         Dragging          : 0
         Send Component ID : disabled
         Opacity           : 127
-        x coordinate      : 360
-        y coordinate      : 105
+        x coordinate      : 359
+        y coordinate      : 113
         Width             : 4
         Height            : 40
         Effect            : load
@@ -1147,8 +1215,8 @@ Slider group06_line
         Dragging          : 0
         Send Component ID : disabled
         Opacity           : 127
-        x coordinate      : 360
-        y coordinate      : 195
+        x coordinate      : 359
+        y coordinate      : 203
         Width             : 4
         Height            : 40
         Effect            : load
@@ -1173,8 +1241,8 @@ Button button_back
         Send Component ID                   : on press and release
         Opacity                             : 127
         x coordinate                        : 385
-        y coordinate                        : 0
-        Width                               : 95
+        y coordinate                        : 2
+        Width                               : 70
         Height                              : 40
         Effect                              : load
         Effect Priority                     : 0

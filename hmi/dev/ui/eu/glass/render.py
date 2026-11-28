@@ -23,6 +23,10 @@ with sync_playwright() as pw:
         bg = str(HERE.parent/'pics'/f'{50 if t=="dark" else 51}.png')
         p.screenshot(path=bg)
         fill_bar(bg, t)
+        p.goto(f'file://{HERE}/bg.html?t={t}&plain=1'); p.evaluate('document.fonts.ready'); p.wait_for_timeout(300)
+        plain = str(HERE.parent/'pics'/f'{83 if t=="dark" else 84}.png')
+        p.screenshot(path=plain)
+        fill_bar(plain, t)
         for i,(name,cp) in enumerate(W,1):
             c=col[t][kind[i-1]].replace('#','%23')
             p.goto(f'file://{HERE}/bg.html?t={t}&w={cp}&c={c}'); p.evaluate('document.fonts.ready'); p.wait_for_timeout(150)

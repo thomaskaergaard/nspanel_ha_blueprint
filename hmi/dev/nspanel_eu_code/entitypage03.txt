@@ -44,6 +44,39 @@ Page entitypage03
             {
                 vis page_index,0
             }
+            if(swipex2==1)
+            {
+                sys2=88
+                sys1=6438
+            }else
+            {
+                sys2=85
+                sys1=65535
+            }
+            entitypage03.pic=sys2
+            for(sys0=3;sys0<=29;sys0++)
+            {
+                b[sys0].picc=sys2
+                b[sys0].pco=sys1
+            }
+            b[29].picc2=sys2
+            value01.xcen=2
+            value02.xcen=2
+            value03.xcen=2
+            value04.xcen=2
+            value05.xcen=2
+            value06.xcen=2
+            value07.xcen=2
+            value08.xcen=2
+            if(swipex2==1)
+            {
+                button_back.pco=23343
+                page_index.pco=23343
+            }else
+            {
+                button_back.pco=38133
+                page_index.pco=38133
+            }
             sendme
         
 Text value01_label
@@ -53,9 +86,9 @@ Text value01_label
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 50
-        y coordinate            : 55
-        Width                   : 270
+        x coordinate            : 52
+        y coordinate            : 51
+        Width                   : 254
         Height                  : 28
         Effect                  : load
         Effect Priority         : 0
@@ -80,9 +113,9 @@ Text value05_label
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 50
-        y coordinate            : 178
-        Width                   : 270
+        x coordinate            : 52
+        y coordinate            : 179
+        Width                   : 254
         Height                  : 28
         Effect                  : load
         Effect Priority         : 0
@@ -107,9 +140,9 @@ Text value04_label
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 50
-        y coordinate            : 148
-        Width                   : 270
+        x coordinate            : 52
+        y coordinate            : 147
+        Width                   : 254
         Height                  : 28
         Effect                  : load
         Effect Priority         : 0
@@ -134,9 +167,9 @@ Text value02_label
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 50
-        y coordinate            : 87
-        Width                   : 270
+        x coordinate            : 52
+        y coordinate            : 83
+        Width                   : 254
         Height                  : 28
         Effect                  : load
         Effect Priority         : 0
@@ -161,9 +194,9 @@ Text value03_label
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 50
-        y coordinate            : 118
-        Width                   : 270
+        x coordinate            : 52
+        y coordinate            : 115
+        Width                   : 254
         Height                  : 28
         Effect                  : load
         Effect Priority         : 0
@@ -188,10 +221,10 @@ Text page_label
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 10
-        y coordinate            : 0
-        Width                   : 300
-        Height                  : 30
+        x coordinate            : 16
+        y coordinate            : 4
+        Width                   : 270
+        Height                  : 36
         Effect                  : load
         Effect Priority         : 0
         Effect Time             : 300
@@ -215,9 +248,9 @@ Text value06_label
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 50
-        y coordinate            : 208
-        Width                   : 270
+        x coordinate            : 52
+        y coordinate            : 211
+        Width                   : 254
         Height                  : 28
         Effect                  : load
         Effect Priority         : 0
@@ -242,9 +275,9 @@ Text value07_label
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 50
-        y coordinate            : 238
-        Width                   : 270
+        x coordinate            : 52
+        y coordinate            : 243
+        Width                   : 254
         Height                  : 28
         Effect                  : load
         Effect Priority         : 0
@@ -269,9 +302,9 @@ Text value08_label
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 50
-        y coordinate            : 268
-        Width                   : 270
+        x coordinate            : 52
+        y coordinate            : 275
+        Width                   : 254
         Height                  : 28
         Effect                  : load
         Effect Priority         : 0
@@ -296,8 +329,8 @@ Text value01_icon
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 15
-        y coordinate            : 53
+        x coordinate            : 18
+        y coordinate            : 51
         Width                   : 28
         Height                  : 28
         Effect                  : load
@@ -323,8 +356,8 @@ Text value02_icon
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 15
-        y coordinate            : 86
+        x coordinate            : 18
+        y coordinate            : 83
         Width                   : 28
         Height                  : 28
         Effect                  : load
@@ -350,8 +383,8 @@ Text value03_icon
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 15
-        y coordinate            : 116
+        x coordinate            : 18
+        y coordinate            : 115
         Width                   : 28
         Height                  : 28
         Effect                  : load
@@ -377,8 +410,8 @@ Text value04_icon
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 15
-        y coordinate            : 146
+        x coordinate            : 18
+        y coordinate            : 147
         Width                   : 28
         Height                  : 28
         Effect                  : load
@@ -404,8 +437,8 @@ Text value05_icon
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 15
-        y coordinate            : 176
+        x coordinate            : 18
+        y coordinate            : 179
         Width                   : 28
         Height                  : 28
         Effect                  : load
@@ -431,8 +464,8 @@ Text value06_icon
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 15
-        y coordinate            : 206
+        x coordinate            : 18
+        y coordinate            : 211
         Width                   : 28
         Height                  : 28
         Effect                  : load
@@ -458,8 +491,8 @@ Text value07_icon
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 15
-        y coordinate            : 236
+        x coordinate            : 18
+        y coordinate            : 243
         Width                   : 28
         Height                  : 28
         Effect                  : load
@@ -485,8 +518,8 @@ Text value08_icon
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 15
-        y coordinate            : 266
+        x coordinate            : 18
+        y coordinate            : 275
         Width                   : 28
         Height                  : 28
         Effect                  : load
@@ -512,9 +545,9 @@ Text value01
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 330
-        y coordinate            : 55
-        Width                   : 120
+        x coordinate            : 308
+        y coordinate            : 51
+        Width                   : 136
         Height                  : 28
         Effect                  : load
         Effect Priority         : 0
@@ -539,9 +572,9 @@ Text value02
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 330
-        y coordinate            : 88
-        Width                   : 120
+        x coordinate            : 308
+        y coordinate            : 83
+        Width                   : 136
         Height                  : 28
         Effect                  : load
         Effect Priority         : 0
@@ -566,9 +599,9 @@ Text value03
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 330
-        y coordinate            : 118
-        Width                   : 120
+        x coordinate            : 308
+        y coordinate            : 115
+        Width                   : 136
         Height                  : 28
         Effect                  : load
         Effect Priority         : 0
@@ -593,9 +626,9 @@ Text value04
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 330
-        y coordinate            : 148
-        Width                   : 120
+        x coordinate            : 308
+        y coordinate            : 147
+        Width                   : 136
         Height                  : 28
         Effect                  : load
         Effect Priority         : 0
@@ -620,9 +653,9 @@ Text value05
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 330
-        y coordinate            : 178
-        Width                   : 120
+        x coordinate            : 308
+        y coordinate            : 179
+        Width                   : 136
         Height                  : 28
         Effect                  : load
         Effect Priority         : 0
@@ -647,9 +680,9 @@ Text value06
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 330
-        y coordinate            : 208
-        Width                   : 120
+        x coordinate            : 308
+        y coordinate            : 211
+        Width                   : 136
         Height                  : 28
         Effect                  : load
         Effect Priority         : 0
@@ -674,9 +707,9 @@ Text value07
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 330
-        y coordinate            : 238
-        Width                   : 120
+        x coordinate            : 308
+        y coordinate            : 243
+        Width                   : 136
         Height                  : 28
         Effect                  : load
         Effect Priority         : 0
@@ -701,9 +734,9 @@ Text value08
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 330
-        y coordinate            : 267
-        Width                   : 120
+        x coordinate            : 308
+        y coordinate            : 275
+        Width                   : 136
         Height                  : 28
         Effect                  : load
         Effect Priority         : 0
@@ -728,10 +761,10 @@ Text page_index
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 190
-        y coordinate            : 300
-        Width                   : 100
-        Height                  : 20
+        x coordinate            : 296
+        y coordinate            : 12
+        Width                   : 84
+        Height                  : 24
         Effect                  : load
         Effect Priority         : 0
         Effect Time             : 300
@@ -756,8 +789,8 @@ Button button_back
         Send Component ID                   : on press and release
         Opacity                             : 127
         x coordinate                        : 385
-        y coordinate                        : 0
-        Width                               : 95
+        y coordinate                        : 2
+        Width                               : 70
         Height                              : 40
         Effect                              : load
         Effect Priority                     : 0

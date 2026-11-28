@@ -25,6 +25,42 @@ Page fan
                 page home_page_id
             }
             vis bt_oscillate,0
+            if(swipex2==1)
+            {
+                sys2=88
+                sys1=6438
+            }else
+            {
+                sys2=85
+                sys1=65535
+            }
+            fan.pic=sys2
+            for(sys0=1;sys0<=14;sys0++)
+            {
+                if(sys0!=3&&sys0!=4&&sys0!=5&&sys0!=7&&sys0!=8&&sys0!=11&&sys0!=13)
+                {
+                    b[sys0].picc=sys2
+                    b[sys0].pco=sys1
+                }
+            }
+            b[9].picc2=sys2
+            b[10].picc2=sys2
+            b[12].picc2=sys2
+            if(swipex2==1)
+            {
+                button_back.pco=23343
+                fan_value.pco=23343
+                bt_oscillate.bco=63422
+                fanslider.pic=123
+                fanslider.pic1=124
+            }else
+            {
+                button_back.pco=38133
+                fan_value.pco=38133
+                bt_oscillate.bco=4259
+                fanslider.pic=121
+                fanslider.pic1=122
+            }
             sendme
         
 Variable (string) fansetting
@@ -48,10 +84,10 @@ Text fan_value
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 183
-        y coordinate            : 43
-        Width                   : 83
-        Height                  : 20
+        x coordinate            : 176
+        y coordinate            : 288
+        Width                   : 105
+        Height                  : 24
         Effect                  : load
         Effect Priority         : 0
         Effect Time             : 300
@@ -75,10 +111,10 @@ Text page_label
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 48
-        y coordinate            : 8
+        x coordinate            : 50
+        y coordinate            : 4
         Width                   : 300
-        Height                  : 30
+        Height                  : 36
         Effect                  : load
         Effect Priority         : 0
         Effect Time             : 300
@@ -103,9 +139,9 @@ Text icon_state
         Send Component ID       : on press and release
         Opacity                 : 127
         x coordinate            : 12
-        y coordinate            : 8
-        Width                   : 35
-        Height                  : 35
+        y coordinate            : 6
+        Width                   : 36
+        Height                  : 34
         Effect                  : load
         Effect Priority         : 0
         Effect Time             : 300
@@ -129,10 +165,10 @@ Text bt_oscillate
         Dragging            : 0
         Send Component ID   : on press and release
         Opacity             : 127
-        x coordinate        : 27
-        y coordinate        : 67
-        Width               : 60
-        Height              : 60
+        x coordinate        : 44
+        y coordinate        : 64
+        Width               : 90
+        Height              : 66
         Effect              : load
         Effect Priority     : 0
         Effect Time         : 300
@@ -162,10 +198,10 @@ Text power_button
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 27
-        y coordinate            : 255
-        Width                   : 60
-        Height                  : 60
+        x coordinate            : 44
+        y coordinate            : 212
+        Width                   : 90
+        Height                  : 66
         Effect                  : load
         Effect Priority         : 0
         Effect Time             : 300
@@ -193,8 +229,8 @@ Slider fanslider
         Dragging               : 0
         Send Component ID      : on press and release
         Opacity                : 127
-        x coordinate           : 183
-        y coordinate           : 67
+        x coordinate           : 186
+        y coordinate           : 52
         Width                  : 85
         Height                 : 235
         Effect                 : load
@@ -257,10 +293,10 @@ Button button_up
         Dragging                            : 0
         Send Component ID                   : on press and release
         Opacity                             : 127
-        x coordinate                        : 315
-        y coordinate                        : 66
-        Width                               : 60
-        Height                              : 50
+        x coordinate                        : 318
+        y coordinate                        : 64
+        Width                               : 100
+        Height                              : 66
         Effect                              : load
         Effect Priority                     : 0
         Effect Time                         : 300
@@ -312,10 +348,10 @@ Button button_down
         Dragging                            : 0
         Send Component ID                   : on press and release
         Opacity                             : 127
-        x coordinate                        : 315
-        y coordinate                        : 252
-        Width                               : 60
-        Height                              : 50
+        x coordinate                        : 318
+        y coordinate                        : 212
+        Width                               : 100
+        Height                              : 66
         Effect                              : load
         Effect Priority                     : 0
         Effect Time                         : 300
@@ -368,8 +404,8 @@ Button button_back
         Send Component ID                   : on press and release
         Opacity                             : 127
         x coordinate                        : 385
-        y coordinate                        : 0
-        Width                               : 95
+        y coordinate                        : 2
+        Width                               : 70
         Height                              : 40
         Effect                              : load
         Effect Priority                     : 0

@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:mdi;src:url(mdi/package/fonts/materialdesignicons-webfont.woff2)}
+*{box-sizing:border-box;margin:0}
+html,body{width:480px;height:320px;overflow:hidden;background:transparent}
+.s{position:relative;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(40px)}
+.r{position:absolute}
+.w{position:absolute;display:flex;align-items:center;justify-content:center;font-family:mdi;line-height:1}
+</style></head><body><div class="s" id="s"></div>
+<script>
+// Drawn by render_pages.py: ?spec=<json> with the theme, the kind of picture and the geometry.
+const P=JSON.parse(decodeURIComponent(new URLSearchParams(location.search).get('spec')));
+const c=a=>`rgb(${a[0]},${a[1]},${a[2]})`;
+const D=P.theme==='dark';
+const T=D?{glow:'#1c2448',glowO:.55,cardB:'rgba(255,255,255,.13)',sh:'0 8px 24px rgba(0,0,0,.45)',
+          tileOff:'rgba(255,255,255,.07)',tileOffB:'rgba(255,255,255,.14)',tileOn:'#fff3dc',tileOnB:'#ffc45c'}
+        :{glow:'#ffffff',glowO:.85,cardB:'rgba(110,122,150,.35)',sh:'0 6px 18px rgba(40,50,80,.16)',
+          tileOff:'#ffffff',tileOffB:'rgba(95,110,140,.45)',tileOn:'#ffe7b8',tileOnB:'#e0962a'};
+const K=P.colors, s=document.getElementById('s');
+s.style.width=P.w+'px'; s.style.height=P.h+'px';
+let h='';
+const box=(x,y,w,hh,r,bg,b,extra='')=>`<div class="r" style="left:${x}px;top:${y}px;width:${w}px;height:${hh}px;border-radius:${r}px;background:${bg};${b?`border:1px solid ${b};`:''}${extra}"></div>`;
+if(P.kind==='page'){
+  s.style.background=c(K.BG);
+  h+=`<div class="blob" style="background:${T.glow};width:170px;height:170px;left:440px;top:-105px;opacity:${T.glowO}"></div>`;
+  const [x,y,w,hh]=P.card;
+  h+=box(x,y,w,hh,18,c(K.CARD),T.cardB,`box-shadow:${T.sh}`);
+  for(const t of P.tiles) h+=box(t[0]+1,t[1]+1,t[2]-2,t[3]-2,14,P.on?T.tileOn:T.tileOff,P.on?T.tileOnB:T.tileOffB);
+  for(const g of P.grooves){
+    const [gx,gy,gw,gh]=g, gt=gy+(gh-P.groove)/2;
+    h+=box(gx+4,gt,gw-8,P.groove,P.groove/2,c(K.TRACK));
+    if(P.on) h+=box(gx+4,gt,gw-8,P.groove,P.groove/2,c(K.ACCENT));
+  }
+}else if(P.kind==='weather'){
+  s.style.background=c(K.CARD);
+  h+=`<div class="w" style="left:0;top:0;width:100px;height:100px;font-size:84px;color:${P.color}">&#x${P.glyph};</div>`;
+}else if(P.kind==='vslider'){
+  s.style.background=c(K.CARD);
+  h+=box(2,1,P.w-4,P.h-2,24,P.fill?c(K.ACCENT):c(K.TRACK),P.fill?null:(D?'rgba(255,255,255,.10)':'rgba(95,110,140,.30)'));
+}
+s.innerHTML=h;
+</script></body></html>

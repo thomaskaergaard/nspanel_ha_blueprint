@@ -8,6 +8,9 @@ editor. This script opens a project, applies the requested steps and saves it:
   --copy-page NAME   copy page NAME and move the copy to the end of the page list
   --add-picture PNG  import a picture; it gets the next free picture id
   --replace-picture ID  replace picture ID with hmi/dev/ui/<model>/pics/<ID>.png
+  --grow-page NAME:BYTES  append about BYTES of comment lines to the page's Preinitialize
+                     event, so the page block gets room for more code (the sync tool
+                     replaces the comment with the code from the text export)
 
 Every step leaves a screenshot in --debug-dir. Coordinates assume the 1024x768
 desktop of the GitHub Windows runner and the editor's default window layout.
@@ -34,6 +37,8 @@ PAGE_DOWN_BUTTON = (941, 157)
 PICTURE_ADD_BUTTON = (18, 441)
 PICTURE_REPLACE_BUTTON = (75, 441)
 PICTURE_LIST_FIRST = (95, 520)  # first thumbnail; Down moves the selection one picture
+EVENT_CODE_BOX = (650, 645)  # code box of the Event panel (shows the selected page's Preinitialize)
+GROW_LINE = "//" + "-" * 98  # comment line used to grow a page block
 
 
 def page_names(hmi_path: Path) -> list[str]:
@@ -72,6 +77,38 @@ def copy_page(main, name: str, pages: list[str], debug_dir: Path) -> None:
         mouse.click(coords=PAGE_DOWN_BUTTON)
         time.sleep(0.5)
     shot(debug_dir, "copy_moved_to_end")
+
+
+def set_clipboard(text: str) -> None:
+    import win32clipboard  # pywin32, installed with pywinauto
+
+    win32clipboard.OpenClipboard()
+    try:
+        win32clipboard.EmptyClipboard()
+        win32clipboard.SetClipboardText(text, win32clipboard.CF_UNICODETEXT)
+    finally:
+        win32clipboard.CloseClipboard()
+
+
+def grow_page(main, name: str, size: int, pages: list[str], debug_dir: Path) -> None:
+    """Append comment lines (about `size` bytes in the page block) to the page's Preinitialize event."""
+    main.set_focus()
+    mouse.click(coords=PAGE_LIST_FIRST_ROW)
+    time.sleep(1)
+    for _ in range(pages.index(name)):
+        keyboard.send_keys("{DOWN}")
+        time.sleep(0.2)
+    time.sleep(2)
+    shot(debug_dir, f"grow_selected_{name}")
+    mouse.click(coords=EVENT_CODE_BOX)
+    time.sleep(0.5)
+    keyboard.send_keys("^{END}")
+    time.sleep(0.3)
+    count = max(1, -(-size // (len(GROW_LINE) + 4)))  # every code line is stored with a 4 byte length
+    set_clipboard("\r\n" + "\r\n".join([GROW_LINE] * count))
+    keyboard.send_keys("^v")
+    time.sleep(2)
+    shot(debug_dir, f"grow_pasted_{name}")
 
 
 def wait_file_dialog(pid: int, timeout: float = 20):
@@ -204,6 +241,8 @@ def main() -> int:
     parser.add_argument("--add-picture", type=Path, action="append", default=[])
     parser.add_argument("--replace-picture", type=int, action="append", default=[],
                         help="picture id to replace with hmi/dev/ui/<model>/pics/<id>.png")
+    parser.add_argument("--grow-page", action="append", default=[],
+                        help="NAME:BYTES - add room for about BYTES of code to page NAME")
     args = parser.parse_args()
 
     hmi_path = args.hmi.resolve()
@@ -232,6 +271,9 @@ def main() -> int:
 
     if args.copy_page:
         copy_page(main, args.copy_page, pages, debug_dir)
+    for spec in args.grow_page:
+        name, size = spec.split(":")
+        grow_page(main, name, int(size), pages, debug_dir)
     for png in args.add_picture:
         add_picture(app, main, proc.pid, png, debug_dir)
     for picture_id in args.replace_picture:
