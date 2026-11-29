@@ -11925,11 +11925,12 @@ action:
                                         id: '{{ repeat.item.component }}'
                                         icon: '{{ entity.icon if entity.icon is defined else all_icons.blank }}'
                                         icon_color: >
-                                          {{
-                                            entity.icon_color
-                                            if entity.icon_color is defined and entity.icon_color is list and entity.icon_color | count == 3
-                                            else [0, 0, 0]
-                                          }}
+                                          {% if entity.icon_color is defined and entity.icon_color is list and entity.icon_color | count == 3 %}
+                                            {#- Glass design: inactive home buttons are white, active ones amber -#}
+                                            {{ nextion.color.white if entity.icon_color == nextion.color.off else entity.icon_color }}
+                                          {% else %}
+                                            {{ [0, 0, 0] }}
+                                          {% endif %}
                                         visible: true
                                       continue_on_error: true
                                   else:
