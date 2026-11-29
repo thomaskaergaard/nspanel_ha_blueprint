@@ -14120,12 +14120,20 @@ action:
                                 name: '{{ last_click_button.name if last_click_button.name is defined else None }}'
                           - *variables_light_modes
                           - condition: '{{ entity_id_valid }}'
+                          # Short click toggles (or runs) the entity; a long click opens its details page.
+                          # Climate and alarm have no toggle, so they open the details page on any click.
                           - if: >
                               {{
-                                entity_domain in ["alarm_control_panel", "climate", "media_player"] or
-                                (entity_domain == "cover" and supported_features | bitwise_and(4) > 0) or
-                                (entity_domain == "fan" and (supported_features | bitwise_and(1) > 0 or supported_features | bitwise_and(2) > 0)) or
-                                (entity_domain == "light" and (color_mode_brightness or color_mode_color or color_mode_temp))
+                                entity_domain in ["alarm_control_panel", "climate"] or
+                                (
+                                  nspanel_event.command == "long_click" and
+                                  (
+                                    entity_domain in ["media_player"] or
+                                    (entity_domain == "cover" and supported_features | bitwise_and(4) > 0) or
+                                    (entity_domain == "fan" and (supported_features | bitwise_and(1) > 0 or supported_features | bitwise_and(2) > 0)) or
+                                    (entity_domain == "light" and (color_mode_brightness or color_mode_color or color_mode_temp))
+                                  )
+                                )
                               }}
                             then:
                               - variables:
