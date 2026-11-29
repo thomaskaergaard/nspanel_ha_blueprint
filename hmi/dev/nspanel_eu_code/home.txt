@@ -65,6 +65,16 @@ Page home
             date.xcen=0
             outdoor_temp.xcen=0
             indr_temp.xcen=0
+            outdoor_temp.ycen=1
+            indr_temp.ycen=1
+            indr_temp_icon.ycen=1
+            if(swipex2==1)
+            {
+                bt_icon.pco=63422
+            }else
+            {
+                bt_icon.pco=4259
+            }
             vis value03,0
             vis value03_icon,0
             sendme
