@@ -86,7 +86,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add hmi/*.HMI
           git commit -m "Edit .HMI structure with Nextion Editor: ${{ github.event.inputs.variants }}" \
-            -m "copy page: '${{ github.event.inputs.copy_page }}', add pictures: '${{ github.event.inputs.add_pictures }}', replace pictures: '${{ github.event.inputs.replace_pictures }}', grow pages: '${{ github.event.inputs.grow_pages }}'"
+            -m "copy page: '${{ github.event.inputs.copy_page }}', add pictures: '${{ github.event.inputs.add_pictures }}'" \
+            -m "replace pictures: '${{ github.event.inputs.replace_pictures }}', grow pages: '${{ github.event.inputs.grow_pages }}'"
           git push
 
       - uses: actions/upload-artifact@v4

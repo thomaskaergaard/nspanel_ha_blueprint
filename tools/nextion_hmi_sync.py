@@ -457,7 +457,8 @@ def apply_code_updates(page_name: str, objects: list, source_objects: Dict[str, 
         seen_objects.add(name)
         source_events = source_objects.get(name, {})
         seen_events = set()
-        for mark_index, event, count in list(split_events(items)):
+        # Last event first: changing an event's line count moves the events after it
+        for mark_index, event, count in reversed(list(split_events(items))):
             seen_events.add(event)
             current = [item["raw"] for item in items[mark_index + 1 : mark_index + 1 + count]]
             wanted = [line for line in source_events.get(event, []) if line.strip()]
