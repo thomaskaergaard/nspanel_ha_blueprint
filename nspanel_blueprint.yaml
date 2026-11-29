@@ -10759,7 +10759,9 @@ action:
                     {{ nextion.color.off }}
                   {%- else -%}
                     {%- set entity_rgb_color_attr = state_attr(entity_id, "rgb_color") | default("") -%}
-                    {%- if entity_rgb_color_attr is list and entity_rgb_color_attr | count == 3 -%}
+                    {%- if overlap_icon_color_valid -%}
+                      {{ entity_icon_color }}
+                    {%- elif entity_rgb_color_attr is list and entity_rgb_color_attr | count == 3 -%}
                       {{ entity_rgb_color_attr }}
                     {%- else -%}
                       {{ entity_icon_color }}
@@ -11915,6 +11917,7 @@ action:
                                         entity_id: '{{ repeat.item.entity }}'
                                         overlap:
                                           icon: '{{ repeat.item.icon if repeat.item.icon is defined and repeat.item.icon is string and repeat.item.icon.split("mdi:")[1] in all_icons else None }}'
+                                          icon_color: [255, 193, 7]  # Glass design: active home buttons are amber
                                     - *variable_entity
                                     - action: 'esphome.{{ nspanel_name }}_icon'
                                       data:
