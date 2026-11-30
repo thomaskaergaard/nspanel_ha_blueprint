@@ -28,6 +28,10 @@ on:
         description: "Space separated PAGE:BYTES, room to add for code in each page (empty = none)"
         required: false
         default: ""
+      run_after:
+        description: "Space separated Python scripts to run after the editor saved, before compiling (e.g. a page builder)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -60,6 +64,7 @@ jobs:
           ADD_PICTURES: ${{ github.event.inputs.add_pictures }}
           REPLACE_PICTURES: ${{ github.event.inputs.replace_pictures }}
           GROW_PAGES: ${{ github.event.inputs.grow_pages }}
+          RUN_AFTER: ${{ github.event.inputs.run_after }}
         run: |
           $ErrorActionPreference = "Stop"
           foreach ($variant in ($env:VARIANTS -split ' ' | Where-Object { $_ })) {
@@ -71,6 +76,10 @@ jobs:
             foreach ($g in ($env:GROW_PAGES -split ' ' | Where-Object { $_ })) { $argv += @("--grow-page", $g) }
             python @argv
             if ($LASTEXITCODE) { throw "editing $variant failed" }
+            foreach ($script in ($env:RUN_AFTER -split ' ' | Where-Object { $_ })) {
+              python $script
+              if ($LASTEXITCODE) { throw "$script failed" }
+            }
             python tools/nextion_compile_tft.py "hmi/$variant.HMI" --editor-dir nextion-editor --out-dir out --debug-dir debug
             if ($LASTEXITCODE) { throw "compiling $variant failed" }
           }
@@ -84,10 +93,11 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add hmi/*.HMI
+          git add hmi/*.HMI hmi/dev/*_code/*.txt
           git commit -m "Edit .HMI structure with Nextion Editor: ${{ github.event.inputs.variants }}" \
             -m "copy page: '${{ github.event.inputs.copy_page }}', add pictures: '${{ github.event.inputs.add_pictures }}'" \
-            -m "replace pictures: '${{ github.event.inputs.replace_pictures }}', grow pages: '${{ github.event.inputs.grow_pages }}'"
+            -m "replace pictures: '${{ github.event.inputs.replace_pictures }}', grow pages: '${{ github.event.inputs.grow_pages }}'" \
+            -m "run after: '${{ github.event.inputs.run_after }}'"
           git push
 
       - uses: actions/upload-artifact@v4

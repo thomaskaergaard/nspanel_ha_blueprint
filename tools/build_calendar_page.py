@@ -17,11 +17,13 @@ build_floorplan_page.py does for the floor plan:
     fills day 0
 
 Geometry and colours come from hmi/dev/ui/eu/glass/pages.py (PAGES["calendar"]).
-After this tool, add the theme code and sync it:
+The tool then adds the glass theme code to the text export (pages.apply) and syncs it
+into the .HMI (nextion_hmi_sync), so one run leaves the page ready to compile:
 
     python tools/build_calendar_page.py
-    python hmi/dev/ui/eu/glass/pages.py --apply
-    python tools/nextion_hmi_sync.py --variant nspanel_eu
+
+The Edit HMI structure workflow runs it right after copying the page (`run_after`):
+the raw copy doesn't compile, as its code still names buttonpage01.
 
 The page keeps the copied page's object count (spare variables fill the gap) and
 block size (see nextion_hmi_sync.py).
@@ -306,6 +308,8 @@ def build_variant(variant: str) -> None:
 def main() -> int:
     for variant in VARIANTS:
         build_variant(variant)
+        G.apply(PAGE)  # glass theme code at the end of Preinitialize
+        print(hmi.sync_variant(variant, check_only=False))
     return 0
 
 
