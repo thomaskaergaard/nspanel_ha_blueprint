@@ -16,7 +16,7 @@ def native(s):
     except Exception:
         try: return int(s)
         except Exception: return s
-pkg=yaml.safe_load(open('/tmp/fork-cal/ha/packages/nspanel_kalender.yaml'))
+pkg=yaml.safe_load(open(__import__('pathlib').Path(__file__).resolve().parents[1] / 'packages' / 'nspanel_kalender.yaml'))
 scr=pkg['script']['nspanel_kalender_nspanel_entre']
 def run(day, svar, kalendere=None):
     v=dict(scr['variables']); v['day']=day
