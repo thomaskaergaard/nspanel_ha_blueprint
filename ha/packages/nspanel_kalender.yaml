@@ -1,0 +1,366 @@
+# NSPanel kalender - the calendar page (page 35) of the EU glass TFT.
+#
+# Copy to /config/packages/nspanel_kalender.yaml (packages must be enabled:
+#   homeassistant: packages: !include_dir_named packages) and restart Home Assistant.
+#
+# What it does
+# - Tapping the date on the home page opens the calendar on today (firmware). The page swipes
+#   through today + 4 days, like the weather pages, and tells Home Assistant which day it shows.
+# - The automation "NSPanel kalender" fills the page:
+#     * when the page opens          (esphome.nspanel_ha_blueprint, type page_changed, page calendar)
+#     * when the day is swiped       (esphome.nspanel_ha_blueprint, type button_click, page calendar,
+#                                     event day, component 0-4)
+#     * at midnight, on panels that show the calendar: the page is reloaded, so it shows the new
+#       today (the reload sends page_changed again).
+# - One script per panel (mode restart, so a fast swipe cancels the previous fill) runs the
+#   same sequence: calendar.get_events for the day, then esphome.<panel>_component_text/_color.
+#
+# Calendars: edit the list under "kalendere" (the &kalendere anchor below) - the ONE place.
+#   entity: the calendar entity
+#   navn:   a short name, for you (the panel shows the icon in the calendar's colour)
+#   ikon:   a name from "ikoner" below (add more: Nextion char = U+E000 + MDI code - 0xF0001)
+#   farve:  [r, g, b]; the firmware darkens bright colours in the light theme
+#
+# Panels: one script per panel, named script.nspanel_kalender_<ESPHome name>. For a new
+# panel, copy the nspanel_kalender_stue block (it reuses the anchors) and rename it.
+#
+# The automation id is stable (nspanel_kalender). Put it in the HA automation category "NSPanel".
+
+---
+script:
+  nspanel_kalender_nspanel_entre:
+    alias: NSPanel kalender - Entre
+    description: Fills the calendar page of NSPanel Entre with the events of one day.
+    icon: mdi:calendar-month
+    mode: restart
+    fields: &kalender_fields
+      panel:
+        description: ESPHome name of the panel (esphome.<panel>_component_text)
+        example: nspanel_entre
+        required: true
+        selector:
+          text:
+      day:
+        description: 0 = today ... 4
+        example: 0
+        default: 0
+        selector:
+          number:
+            min: 0
+            max: 4
+    variables: &kalender_variables
+      # >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>> CALENDARS <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+      kalendere:
+        - entity: calendar.affalddk_tornsangervej_7
+          navn: Affald
+          ikon: trash-can-outline
+          farve: [96, 200, 120]
+      # Another calendar, for example:
+      #   - entity: calendar.familie
+      #     navn: Familie
+      #     ikon: account-group
+      #     farve: [92, 170, 255]
+      # >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>><<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+      # Icons the panel's icon font (Material Design Icons) can show, by MDI name
+      ikoner:
+        calendar: ""
+        calendar-outline: ""
+        calendar-check-outline: ""
+        calendar-account: ""
+        calendar-heart: ""
+        calendar-star: ""
+        trash-can-outline: ""
+        trash-can: ""
+        recycle: ""
+        account: ""
+        account-outline: ""
+        account-group: ""
+        human-child: ""
+        human-female: ""
+        human-male: ""
+        baby-face-outline: ""
+        dog: ""
+        school: ""
+        briefcase: ""
+        home: ""
+        soccer: ""
+        run: ""
+        cake-variant: ""
+        gift: ""
+        party-popper: ""
+        car: ""
+        airplane: ""
+        silverware-fork-knife: ""
+        music: ""
+        heart: ""
+        star: ""
+        medical-bag: ""
+        tooth-outline: ""
+        cash: ""
+        leaf: ""
+        basketball: ""
+        swim: ""
+        bike: ""
+        book-open-variant: ""
+        broom: ""
+      # Page layout (tools/build_calendar_page.py): 7 rows; title column 276 px of font 3
+      raekker: 7
+      titel_bredde: 268
+      tekst_farve: [255, 255, 255]   # the firmware maps both colours to the light theme
+      daempet_farve: [148, 156, 168]
+    sequence: &kalender_sequence
+      - variables:
+          dag: "{{ [[day | int(0), 0] | max, 4] | min }}"
+          start: "{{ (today_at() + timedelta(days=dag)).isoformat() }}"
+          slut: "{{ (today_at() + timedelta(days=dag + 1)).isoformat() }}"
+      - action: calendar.get_events
+        target:
+          entity_id: "{{ kalendere | map(attribute='entity') | list }}"
+        data:
+          start_date_time: "{{ start }}"
+          end_date_time: "{{ slut }}"
+        response_variable: svar
+        continue_on_error: true
+      - variables:
+          overskrift: >-
+            {%- set d = today_at() + timedelta(days=dag) -%}
+            {%- set ugedage = ['mandag', 'tirsdag', 'onsdag', 'torsdag', 'fredag', 'lørdag', 'søndag'] -%}
+            {%- set maaneder = ['januar', 'februar', 'marts', 'april', 'maj', 'juni', 'juli', 'august',
+                                'september', 'oktober', 'november', 'december'] -%}
+            {%- set dato = ugedage[d.weekday()] ~ ' ' ~ d.day ~ '. ' ~ maaneder[d.month - 1] -%}
+            {%- if dag == 0 -%}I dag · {{ dato }}
+            {%- elif dag == 1 -%}I morgen · {{ dato }}
+            {%- else -%}{{ dato[0] | upper }}{{ dato[1:] }}
+            {%- endif -%}
+          aftaler: >-
+            {%- set dag_start = today_at() + timedelta(days=dag) -%}
+            {%- set dag_slut = dag_start + timedelta(days=1) -%}
+            {#- Pixel widths of font 3 (Ubuntu 26), from the TFT's font table -#}
+            {%- set bredder = {6: " ',.:;ij·", 7: "!-Il|", 8: "()[]{}", 9: "/\\`fr", 10: '"?st', 11: '*cz',
+                               12: 'JLS_akvxyåä', 13: '$+0123456789<=>EFTZ^eghnu~éèëüÉ', 14: 'CPYbdopqøö',
+                               15: '#&ABKRVXÅÄ', 16: 'DGHUÜ', 17: 'N', 18: 'OQwØÖ', 20: '%Mmæ', 21: 'WÆ',
+                               22: '@'} -%}
+            {%- set ns = namespace(liste=[]) -%}
+            {%- for k in kalendere -%}
+              {%- set res = svar[k.entity] if svar is defined and svar is mapping and k.entity in svar else {} -%}
+              {%- for e in res.get('events', []) -%}
+                {%- set heldag = (e.start | string | length) <= 10 -%}
+                {%- if heldag -%}
+                  {%- set s = dag_start -%}
+                  {%- set tid = 'Hele dagen' -%}
+                {%- else -%}
+                  {%- set s = as_datetime(e.start) | as_local -%}
+                  {%- set t = as_datetime(e.end) | as_local -%}
+                  {%- set foer = s < dag_start -%}
+                  {%- set efter = t > dag_slut -%}
+                  {%- if foer and efter -%}{%- set tid = 'Hele dagen' -%}
+                  {%- elif foer -%}{%- set tid = 'Til ' ~ t.strftime('%H:%M') -%}
+                  {%- elif efter -%}{%- set tid = 'Fra ' ~ s.strftime('%H:%M') -%}
+                  {%- elif s == t -%}{%- set tid = s.strftime('%H:%M') -%}
+                  {%- else -%}{%- set tid = s.strftime('%H:%M') ~ '-' ~ t.strftime('%H:%M') -%}
+                  {%- endif -%}
+                {%- endif -%}
+                {#- Title: one line, no quotes (they end the Nextion string), cut to the column -#}
+                {%- set titel = (e.summary | default('(uden titel)', true) | string)
+                                | replace('"', "'") | replace('\\', '/') | replace('\n', ' ') | replace('\r', ' ')
+                                | replace('–', '-') | replace('—', '-') | replace('…', '...') | trim -%}
+                {%- set m = namespace(w=0, ud='', kort=false) -%}
+                {%- for ch in titel -%}
+                  {%- if not m.kort -%}
+                    {%- set cw = namespace(v=13) -%}
+                    {%- for w, tegn in bredder.items() if ch in tegn -%}{%- set cw.v = w -%}{%- endfor -%}
+                    {%- if m.w + cw.v > titel_bredde -%}
+                      {%- set m.kort = true -%}
+                    {%- else -%}
+                      {%- set m.w = m.w + cw.v -%}
+                      {%- set m.ud = m.ud ~ ch -%}
+                    {%- endif -%}
+                  {%- endif -%}
+                {%- endfor -%}
+                {%- if m.kort -%}
+                  {#- Make room for "..." (3 x 6 px) -#}
+                  {%- set m2 = namespace(ud=m.ud, w=m.w) -%}
+                  {%- for i in range(m.ud | length) -%}
+                    {%- if m2.w + 18 > titel_bredde -%}
+                      {%- set ch = m2.ud[-1:] -%}
+                      {%- set cw = namespace(v=13) -%}
+                      {%- for w, tegn in bredder.items() if ch in tegn -%}{%- set cw.v = w -%}{%- endfor -%}
+                      {%- set m2.w = m2.w - cw.v -%}
+                      {%- set m2.ud = m2.ud[:-1] -%}
+                    {%- endif -%}
+                  {%- endfor -%}
+                  {%- set titel = (m2.ud | trim) ~ '...' -%}
+                {%- endif -%}
+                {%- set ns.liste = ns.liste + [{
+                      'sort': (0 if tid == 'Hele dagen' else 1) ~ s.isoformat(),
+                      'tid': tid, 'titel': titel,
+                      'ikon': ikoner.get(k.ikon | default('calendar'), ikoner['calendar']),
+                      'farve': k.farve | default([255, 255, 255])}] -%}
+              {%- endfor -%}
+            {%- endfor -%}
+            {{ ns.liste | sort(attribute='sort') | list | to_json }}
+          antal: "{{ aftaler | count }}"
+          vis: >-
+            {%- if antal > raekker -%}
+              {{ (aftaler[:raekker - 1] + [{'tid': '', 'titel': '+' ~ (antal - raekker + 1) ~ ' flere',
+                                           'ikon': '', 'farve': daempet_farve, 'flere': true}]) | to_json }}
+            {%- else -%}
+              {{ aftaler | to_json }}
+            {%- endif -%}
+      - action: "esphome.{{ panel }}_component_text"
+        data:
+          page: calendar
+          id: page_label
+          txt: "{{ overskrift }}"
+        continue_on_error: true
+      # The empty state overlaps the rows, and drawing a text repaints its whole box:
+      # with events clear the empty state first, without events draw it after the (blank) rows.
+      - if:
+          - condition: template
+            value_template: "{{ antal > 0 }}"
+        then:
+          - repeat:
+              for_each:
+                - [empty_icon, ""]
+                - [empty, ""]
+              sequence:
+                - action: "esphome.{{ panel }}_component_text"
+                  data:
+                    page: calendar
+                    id: "{{ repeat.item[0] }}"
+                    txt: "{{ repeat.item[1] }}"
+                  continue_on_error: true
+      - repeat:
+          for_each: "{{ range(1, raekker + 1) | list }}"
+          sequence:
+            - variables:
+                a: "{{ vis[repeat.item - 1] if repeat.item <= vis | count else {} }}"
+            - if:
+                - condition: template
+                  value_template: "{{ a.ikon | default('') != '' }}"
+              then:
+                - action: "esphome.{{ panel }}_component_color"
+                  data:
+                    page: calendar
+                    id: "row{{ repeat.item }}_icon"
+                    color: "{{ a.farve }}"
+                  continue_on_error: true
+            - action: "esphome.{{ panel }}_component_text"
+              data:
+                page: calendar
+                id: "row{{ repeat.item }}_icon"
+                txt: "{{ a.ikon | default('') }}"
+              continue_on_error: true
+            - action: "esphome.{{ panel }}_component_text"
+              data:
+                page: calendar
+                id: "row{{ repeat.item }}_time"
+                txt: "{{ a.tid | default('') }}"
+              continue_on_error: true
+            # The last row is muted for "+N flere"
+            - if:
+                - condition: template
+                  value_template: "{{ repeat.item == raekker }}"
+              then:
+                - action: "esphome.{{ panel }}_component_color"
+                  data:
+                    page: calendar
+                    id: "row{{ repeat.item }}"
+                    color: "{{ daempet_farve if a.flere | default(false) else tekst_farve }}"
+                  continue_on_error: true
+            - action: "esphome.{{ panel }}_component_text"
+              data:
+                page: calendar
+                id: "row{{ repeat.item }}"
+                txt: "{{ a.titel | default('') }}"
+              continue_on_error: true
+      - if:
+          - condition: template
+            value_template: "{{ antal == 0 }}"
+        then:
+          - repeat:
+              for_each:
+                - [empty_icon, "\uEC43"]
+                - [empty, Ingen aftaler]
+              sequence:
+                - action: "esphome.{{ panel }}_component_text"
+                  data:
+                    page: calendar
+                    id: "{{ repeat.item[0] }}"
+                    txt: "{{ repeat.item[1] }}"
+                  continue_on_error: true
+
+  nspanel_kalender_nspanel_stue:
+    alias: NSPanel kalender - Stue
+    description: Fills the calendar page of NSPanel Stue with the events of one day.
+    icon: mdi:calendar-month
+    mode: restart
+    fields: *kalender_fields
+    variables: *kalender_variables
+    sequence: *kalender_sequence
+
+automation:
+  - id: nspanel_kalender
+    alias: NSPanel kalender
+    description: >-
+      Fills the calendar page of the NSPanels (opened by tapping the date on the home page)
+      when it opens, when the day is swiped and at midnight. Category: NSPanel.
+      Calendars: script nspanel_kalender_* (ha/packages/nspanel_kalender.yaml in the
+      nspanel_ha_blueprint fork).
+    mode: parallel
+    max: 20
+    triggers:
+      - trigger: event
+        event_type: esphome.nspanel_ha_blueprint
+        event_data:
+          type: page_changed
+          page: calendar
+        id: opened
+      - trigger: event
+        event_type: esphome.nspanel_ha_blueprint
+        event_data:
+          type: button_click
+          page: calendar
+          event: day
+        id: day
+      - trigger: time
+        at: "00:00:05"
+        id: midnight
+    actions:
+      - choose:
+          - conditions:
+              - condition: trigger
+                id: midnight
+            sequence:
+              # Reload the page on panels that show it: it opens on the new today
+              - repeat:
+                  for_each: >-
+                    {{ states.script | map(attribute='entity_id')
+                       | select('match', 'script\.nspanel_kalender_')
+                       | map('replace', 'script.nspanel_kalender_', '') | list }}
+                  sequence:
+                    - if:
+                        - condition: template
+                          value_template: >-
+                            {{ states('sensor.' ~ repeat.item ~ '_current_page') == 'calendar' }}
+                      then:
+                        - action: "esphome.{{ repeat.item }}_command"
+                          data:
+                            cmd: page calendar
+                          continue_on_error: true
+        default:
+          - variables:
+              panel: "{{ trigger.event.data.device_name | default('') | slugify }}"
+              day: >-
+                {{ (trigger.event.data.component | default(0) | int(0))
+                   if trigger.id == 'day' else 0 }}
+          - condition: template
+            value_template: "{{ ('script.nspanel_kalender_' ~ panel) in states.script | map(attribute='entity_id') | list }}"
+          - action: script.turn_on
+            target:
+              entity_id: "script.nspanel_kalender_{{ panel }}"
+            data:
+              variables:
+                panel: "{{ panel }}"
+                day: "{{ day }}"
+...
