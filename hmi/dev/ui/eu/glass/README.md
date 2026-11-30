@@ -53,7 +53,7 @@ and 86/89 is shared by the settings and climate sliders: they crop the groove fr
 exact RGB565 colours, so solid colour components (labels, popups, page dots on the
 button pages) blend in. The colours are in `pages.RGB`.
 
-Themed pages: button pages, entity pages, weather pages, notification, qrcode,
+Themed pages: button pages, entity pages, weather pages, calendar, notification, qrcode,
 settings, utilities, climate, cover, fan, media_player, confirm and keyb_num. The
 firmware maps colours sent to these pages (`theme_page()` in theme.cpp). Not themed:
 boot, debug, home_smpl, screensaver, floorplan, light and alarm (their solid
@@ -62,3 +62,8 @@ components and pictures with black corners need their own light versions).
 Most pages had no room for the theme code: the Edit HMI structure workflow's
 `grow_pages` input (`PAGE:BYTES ...`) makes Nextion Editor append comment lines to a
 page, which the sync tool then replaces with the code.
+
+The calendar page (35) uses the plain page background 84 / 87; its layout is
+`PAGES["calendar"]` and it is built by `tools/build_calendar_page.py` (see
+`docs/hmi_regeneration.md`). `python preview.py OUT calendar calendar:empty calendar:busy`
+renders it with sample days.

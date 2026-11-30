@@ -182,3 +182,27 @@ Rules learned while rebuilding a page:
 - **Mind display RAM.** Every string variable reserves its `Max. Text Size` in RAM, and global
   components also add to the global memory of every page. The compile fails with
   `Memory overflow` above 3584 bytes per page.
+
+## Calendar page (EU)
+
+Page 35, `calendar`, of `nspanel_eu.HMI` shows the events of one day: today and the next 4 days,
+swiped like the weather pages. Nextion Editor created it as a copy of `buttonpage01` (61 objects;
+`copy_page: buttonpage01` in the Edit HMI structure workflow), and `tools/build_calendar_page.py`
+rebuilt the copy in place:
+
+```bash
+python tools/build_calendar_page.py                 # rebuilds the page and calendar.txt
+python hmi/dev/ui/eu/glass/pages.py --apply         # glass theme code (PAGES["calendar"])
+python tools/nextion_hmi_sync.py --variant nspanel_eu
+```
+
+- Header `page_label` (the day), seven rows `rowN_icon` / `rowN_time` / `rowN` (calendar icon, time,
+  title), an empty state `empty_icon` / `empty`, page dots and the back button. Unused objects
+  are spare variables, so the object count stays 61.
+- The number variable `day` (0-4) changes on a swipe and wraps around. The `refresh` timer then
+  redraws the dots, clears the texts and sends `calendar,day,<n>`, which ESPHome forwards as an
+  `esphome.nspanel_ha_blueprint` event (type `button_click`, page `calendar`, event `day`,
+  component `<n>`). Opening the page sends the usual `page_changed` event.
+- Tapping `home.date` opens the page (`esphome/nspanel_esphome_page_calendar.yaml`); a long press
+  still opens the settings.
+- Home Assistant fills the texts: `ha/packages/nspanel_kalender.yaml`.

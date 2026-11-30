@@ -331,6 +331,31 @@ def samples():
                             "bt_qrcode", "bt_entities", "bt_utilities", "value03", "value03_icon", "bt_icon",
                             "value04", "value04_icon", "meridiem"]}
     S["keyb_num"] = {"pin": "•••", "under": "entitypage01"}
+
+    # Calendar (ha/packages/nspanel_kalender.yaml): today, an empty day and a busy day
+    def cal(label, rows, dots, more=0):
+        c = {"page_label": label, "page_index": dots}
+        for i, (ic, col, tid, titel) in enumerate(rows, 1):
+            c[f"row{i}_icon"] = {"txt": I(ic), "color": G.rgb565(col)}
+            c[f"row{i}_time"] = tid
+            c[f"row{i}"] = titel
+        if more:
+            c[f"row{G.CAL_ROWS}"] = {"txt": f"+{more} flere", "color": G.rgb565((148, 156, 168))}
+        if not rows:
+            c["empty_icon"] = {"txt": I("calendar-check-outline")}
+            c["empty"] = "Ingen aftaler"
+        return c
+    waste, family = (96, 200, 120), (92, 170, 255)
+    S["calendar"] = cal("Onsdag 2. december", [("trash-can-outline", waste, "07:00-15:00", "Restaffald")],
+                        "○○●○○")
+    S["calendar:empty"] = cal("I dag · mandag 30. november", [], "●○○○○")
+    S["calendar:busy"] = cal("Torsdag 3. december", [
+        ("account-group", family, "Hele dagen", "Juleferie for børnene"),
+        ("account-group", family, "Til 02:00", "Natarbejde"),
+        ("trash-can-outline", waste, "07:00-15:00", "Restaffald"),
+        ("account-group", family, "08:15-09:00", "Tandlæge med Nohr - h..."),
+        ("account-group", family, "12:00", "Ring til mor"),
+        ("account-group", family, "16:30-17:30", "Fodbold")], "○○○●○", more=3)
     return S
 
 
@@ -343,21 +368,22 @@ def render_all(names):
     with sync_playwright() as pw:
         b = pw.chromium.launch()
         p = b.new_page(viewport={"width": 480, "height": 320}, device_scale_factor=2)
-        for name in names:
+        for key in names:
+            name = key.split(":")[0]  # "calendar:busy" = page calendar with the sample "calendar:busy"
             for theme in ("dark", "light"):
-                sample = dict(S.get(name, {}))
+                sample = dict(S.get(key, {}))
                 if name == "home":
                     sample["weather"] = {"pic": (52 if theme == "dark" else 67) + 10}
                 if name.startswith("weather"):
                     sample["weather_icon"] = {"pic": G.WEATHER[theme] + 10}
                 body = render_page(name, theme, sample)
-                f = OUT / f".{name}_{theme}.html"
+                f = OUT / f".{key.replace(':', '_')}_{theme}.html"
                 f.write_text(PAGE_HTML.format(body=body, mdi=HERE / "mdi/package/fonts/materialdesignicons-webfont.woff2",
                                               ubuntu=UBUNTU))
                 p.goto(f"file://{f}")
                 p.evaluate("document.fonts.ready")
                 p.wait_for_timeout(250)
-                p.screenshot(path=str(OUT / f"{name}_{theme}.png"))
+                p.screenshot(path=str(OUT / f"{key.replace(':', '_')}_{theme}.png"))
                 f.unlink()
         b.close()
 
