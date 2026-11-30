@@ -116,6 +116,31 @@ def _weatherpage():
     return dict(layout=lay, set=st, weather=True)
 
 
+# Calendar (page 35, built by tools/build_calendar_page.py): header = day, one row per event.
+# Solid header label, page dots and back button like the button pages; the rest crops PAGE.
+CAL_ROWS = 7
+CAL_ROW_Y0, CAL_ROW_PITCH, CAL_ROW_H = 50, 33, 32
+CAL_ICON_X, CAL_TIME_X, CAL_TITLE_X = 16, 50, 166
+CAL_ICON_W, CAL_TIME_W, CAL_TITLE_W = 30, 112, 276   # the title ends at x 442 (bezel)
+CAL_EMPTY_ICON = (16, 104, 426, 52)
+CAL_EMPTY = (16, 160, 426, 36)
+
+
+def _calendarpage():
+    lay = {"page_label": LABEL, "page_index": PAGE_INDEX, "button_back": BACK,
+           "empty_icon": CAL_EMPTY_ICON, "empty": CAL_EMPTY}
+    for i in range(1, CAL_ROWS + 1):
+        y = CAL_ROW_Y0 + CAL_ROW_PITCH * (i - 1)
+        lay[f"row{i}_icon"] = (CAL_ICON_X, y, CAL_ICON_W, CAL_ROW_H)
+        lay[f"row{i}_time"] = (CAL_TIME_X, y, CAL_TIME_W, CAL_ROW_H)
+        lay[f"row{i}"] = (CAL_TITLE_X, y, CAL_TITLE_W, CAL_ROW_H)
+    st = {"page_label": dict(bco="BG", pco="TEXT"), "page_index": dict(bco="CARD", pco="MUTED"),
+          "button_back": dict(bco="BG", bco2="BG", pco="MUTED", pco2="TEXT"),
+          "empty": dict(pco="MUTED"), "empty_icon": dict(pco="MUTED")}
+    st.update({f"row{i}_time": dict(pco="MUTED") for i in range(1, CAL_ROWS + 1)})
+    return dict(layout=lay, set=st)
+
+
 PAGES = {}
 for _n in range(1, 9):
     PAGES[f"buttonpage{_n:02d}"] = _buttonpage()
@@ -123,6 +148,8 @@ for _n in range(1, 5):
     PAGES[f"entitypage{_n:02d}"] = _entitypage()
 for _n in range(1, 6):
     PAGES[f"weather{_n:02d}"] = _weatherpage()
+
+PAGES["calendar"] = _calendarpage()
 
 PAGES["notification"] = dict(
     layout={"notifi_label": (16, 4, 360, 36), "button_back": BACK, "notifi_text01": (20, 54, 418, 172),
@@ -481,6 +508,9 @@ if __name__ == "__main__":
     if "--apply" in sys.argv:
         load_original()
         for page in PAGES:
+            if not (CODE_DIR / f"{page}.txt").exists():  # calendar: before build_calendar_page.py ran
+                print("skipped", page, "(no text export yet)")
+                continue
             apply(page)
             print("updated", page)
     elif "--code" in sys.argv:

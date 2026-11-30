@@ -1,0 +1,37 @@
+#####################################################################################################
+##### NSPANEL ESPHOME created by Blackymas - https://github.com/Blackymas/NSPanel_HA_Blueprint  #####
+##### ESPHOME CORE - Page calendar (EU TFT only)                                                #####
+##### PLEASE only make changes if it is necessary and also the required knowledge is available. #####
+##### For normal use with the Blueprint, no changes are necessary.                              #####
+#####################################################################################################
+# Tapping the date on the home page opens the calendar page (page 35 of the EU TFT, built by
+# tools/build_calendar_page.py). The page itself handles the swipes between today and the next
+# 4 days and sends `calendar,day,<n>`; ESPHome forwards that and the page change to Home
+# Assistant as `esphome.nspanel_ha_blueprint` events, and Home Assistant fills the page
+# (see ha/packages/nspanel_kalender.yaml).
+---
+substitutions:
+  PAGE_CALENDAR_ID: 35
+  TAG_PAGE_CALENDAR: nspanel.page.calendar
+
+display:
+  - id: !extend disp1
+    on_touch:
+      then:
+        - lambda: |-
+            if (touch_event) return;  // Only the release counts (a long press opens settings)
+            if (page_id == hmi::home::PAGE.id and                // Page `home`
+                current_page_id == hmi::home::PAGE.id and        // ... still shown
+                component_id == hmi::home::DATE.id and           // Date
+                display_mode == 1 and                            // EU TFT: the only one with the page
+                system_flags.api_ready) {                        // Is API available?
+              ESP_LOGD("${TAG_PAGE_CALENDAR}", "Date tapped: open the calendar");
+              goto_page->execute(${PAGE_CALENDAR_ID});
+              return;
+            }
+
+esphome:
+  platformio_options:
+    build_flags:
+      - -D NSPANEL_HA_BLUEPRINT_PAGE_CALENDAR
+...

@@ -56,7 +56,8 @@ namespace nspanel_ha_blueprint {
         "buttonpage06",
         "buttonpage07",
         "buttonpage08",
-        "floorplan"  // EU only (hmi/dev/floorplan_eu.json); other TFTs have 34 pages
+        "floorplan",  // EU only (hmi/dev/floorplan_eu.json); other TFTs have 34 pages
+        "calendar"    // EU only (tools/build_calendar_page.py), page 35
     };
 
     constexpr size_t PAGE_COUNT = sizeof(page_names) / sizeof(page_names[0]);

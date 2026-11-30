@@ -38,7 +38,8 @@ namespace nspanel_ha_blueprint {
     bool theme_page(const char *page) {
         if (page == nullptr) return false;
         static const char *const THEMED[] = {"home", "notification", "qrcode", "settings", "utilities", "climate",
-                                             "cover", "fan", "media_player", "confirm", "keyb_num"};
+                                             "cover", "fan", "media_player", "confirm", "keyb_num",
+                                             "calendar"};
         for (const char *name : THEMED) {
             if (strcmp(page, name) == 0) return true;
         }
