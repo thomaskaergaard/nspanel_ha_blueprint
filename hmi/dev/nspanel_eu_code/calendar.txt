@@ -1,0 +1,770 @@
+Page calendar
+    Attributes
+        ID           : 0
+        Scope        : local
+        x coordinate : 0
+        y coordinate : 0
+        Width        : 480
+        Height       : 320
+        Fill         : picture
+
+    Events
+        Preinitialize Event
+            dim=brightness
+            if(api==0)
+            {
+                page home_page_id
+            }
+            if(swipex2==1)
+            {
+                sys2=87
+                sys1=6438
+            }else
+            {
+                sys2=84
+                sys1=65535
+            }
+            calendar.pic=sys2
+            for(sys0=7;sys0<=29;sys0++)
+            {
+                b[sys0].picc=sys2
+                b[sys0].pco=sys1
+            }
+            if(swipex2==1)
+            {
+                page_label.bco=55004
+                page_label.pco=6438
+                page_index.bco=63422
+                page_index.pco=23343
+                button_back.bco=55004
+                button_back.bco2=55004
+                button_back.pco=23343
+                button_back.pco2=6438
+                empty.pco=23343
+                empty_icon.pco=23343
+                row1_time.pco=23343
+                row2_time.pco=23343
+                row3_time.pco=23343
+                row4_time.pco=23343
+                row5_time.pco=23343
+                row6_time.pco=23343
+                row7_time.pco=23343
+            }else
+            {
+                page_label.bco=33
+                page_label.pco=65535
+                page_index.bco=4259
+                page_index.pco=38133
+                button_back.bco=33
+                button_back.bco2=33
+                button_back.pco=38133
+                button_back.pco2=65535
+                empty.pco=38133
+                empty_icon.pco=38133
+                row1_time.pco=38133
+                row2_time.pco=38133
+                row3_time.pco=38133
+                row4_time.pco=38133
+                row5_time.pco=38133
+                row6_time.pco=38133
+                row7_time.pco=38133
+            }
+            sendme
+
+
+TouchCap swipe
+    Attributes
+        ID    : 1
+        Scope : local
+
+    Events
+        Touch Press Event
+            swipestore.en=1
+
+        Touch Release Event
+            swipestore.en=0
+            if(tch0==0)
+            {
+                swipec=swipex-tch2
+                // From left to right: the day before
+                if(swipec>swipedx)
+                {
+                    day.val-=1
+                    if(day.val<0)
+                    {
+                        day.val=4
+                    }
+                    refresh.en=1
+                }
+                // Right to left: the next day
+                swipec2=0-swipedx
+                if(swipec<swipec2)
+                {
+                    day.val+=1
+                    if(day.val>4)
+                    {
+                        day.val=0
+                    }
+                    refresh.en=1
+                }
+            }
+
+
+Timer swipestore
+    Attributes
+        ID          : 2
+        Scope       : local
+        Period (ms) : 50
+        Enabled     : no
+
+    Events
+        Timer Event
+            swipex=tch0
+            swipey=tch1
+
+
+Variable (int32) day
+    Attributes
+        ID    : 3
+        Scope : local
+
+Variable (string) evt
+    Attributes
+        ID             : 4
+        Scope          : local
+        Text           :
+        Max. Text Size : 4
+
+Text page_index
+    Attributes
+        ID                   : 5
+        Scope                : local
+        x coordinate         : 190
+        y coordinate         : 288
+        Width                : 100
+        Height               : 22
+        Fill                 : solid color
+        Font ID              : 9
+        Horizontal Alignment : center
+        Vertical Alignment   : center
+        Text                 : \xe2\x97\x8f\xe2\x97\x8b\xe2\x97\x8b\xe2\x97\x8b\xe2\x97\x8b
+        Max. Text Size       : 16
+
+Text page_label
+    Attributes
+        ID                   : 6
+        Scope                : local
+        x coordinate         : 16
+        y coordinate         : 4
+        Width                : 360
+        Height               : 36
+        Fill                 : solid color
+        Font ID              : 3
+        Horizontal Alignment : left
+        Vertical Alignment   : center
+        Text                 :
+        Max. Text Size       : 48
+
+Text empty_icon
+    Attributes
+        ID                   : 7
+        Scope                : local
+        x coordinate         : 16
+        y coordinate         : 104
+        Width                : 426
+        Height               : 52
+        Fill                 : crop image
+        Font ID              : 10
+        Horizontal Alignment : center
+        Vertical Alignment   : center
+        Text                 :
+        Max. Text Size       : 4
+
+Text empty
+    Attributes
+        ID                   : 8
+        Scope                : local
+        x coordinate         : 16
+        y coordinate         : 160
+        Width                : 426
+        Height               : 36
+        Fill                 : crop image
+        Font ID              : 3
+        Horizontal Alignment : center
+        Vertical Alignment   : center
+        Text                 :
+        Max. Text Size       : 40
+
+Text row1_icon
+    Attributes
+        ID                   : 9
+        Scope                : local
+        x coordinate         : 16
+        y coordinate         : 50
+        Width                : 30
+        Height               : 32
+        Fill                 : crop image
+        Font ID              : 7
+        Horizontal Alignment : center
+        Vertical Alignment   : center
+        Text                 :
+        Max. Text Size       : 4
+
+Text row1_time
+    Attributes
+        ID                   : 10
+        Scope                : local
+        x coordinate         : 50
+        y coordinate         : 50
+        Width                : 112
+        Height               : 32
+        Fill                 : crop image
+        Font ID              : 2
+        Horizontal Alignment : left
+        Vertical Alignment   : center
+        Text                 :
+        Max. Text Size       : 16
+
+Text row1
+    Attributes
+        ID                   : 11
+        Scope                : local
+        x coordinate         : 166
+        y coordinate         : 50
+        Width                : 276
+        Height               : 32
+        Fill                 : crop image
+        Font ID              : 3
+        Horizontal Alignment : left
+        Vertical Alignment   : center
+        Text                 :
+        Max. Text Size       : 64
+
+Text row2_icon
+    Attributes
+        ID                   : 12
+        Scope                : local
+        x coordinate         : 16
+        y coordinate         : 83
+        Width                : 30
+        Height               : 32
+        Fill                 : crop image
+        Font ID              : 7
+        Horizontal Alignment : center
+        Vertical Alignment   : center
+        Text                 :
+        Max. Text Size       : 4
+
+Text row2_time
+    Attributes
+        ID                   : 13
+        Scope                : local
+        x coordinate         : 50
+        y coordinate         : 83
+        Width                : 112
+        Height               : 32
+        Fill                 : crop image
+        Font ID              : 2
+        Horizontal Alignment : left
+        Vertical Alignment   : center
+        Text                 :
+        Max. Text Size       : 16
+
+Text row2
+    Attributes
+        ID                   : 14
+        Scope                : local
+        x coordinate         : 166
+        y coordinate         : 83
+        Width                : 276
+        Height               : 32
+        Fill                 : crop image
+        Font ID              : 3
+        Horizontal Alignment : left
+        Vertical Alignment   : center
+        Text                 :
+        Max. Text Size       : 64
+
+Text row3_icon
+    Attributes
+        ID                   : 15
+        Scope                : local
+        x coordinate         : 16
+        y coordinate         : 116
+        Width                : 30
+        Height               : 32
+        Fill                 : crop image
+        Font ID              : 7
+        Horizontal Alignment : center
+        Vertical Alignment   : center
+        Text                 :
+        Max. Text Size       : 4
+
+Text row3_time
+    Attributes
+        ID                   : 16
+        Scope                : local
+        x coordinate         : 50
+        y coordinate         : 116
+        Width                : 112
+        Height               : 32
+        Fill                 : crop image
+        Font ID              : 2
+        Horizontal Alignment : left
+        Vertical Alignment   : center
+        Text                 :
+        Max. Text Size       : 16
+
+Text row3
+    Attributes
+        ID                   : 17
+        Scope                : local
+        x coordinate         : 166
+        y coordinate         : 116
+        Width                : 276
+        Height               : 32
+        Fill                 : crop image
+        Font ID              : 3
+        Horizontal Alignment : left
+        Vertical Alignment   : center
+        Text                 :
+        Max. Text Size       : 64
+
+Text row4_icon
+    Attributes
+        ID                   : 18
+        Scope                : local
+        x coordinate         : 16
+        y coordinate         : 149
+        Width                : 30
+        Height               : 32
+        Fill                 : crop image
+        Font ID              : 7
+        Horizontal Alignment : center
+        Vertical Alignment   : center
+        Text                 :
+        Max. Text Size       : 4
+
+Text row4_time
+    Attributes
+        ID                   : 19
+        Scope                : local
+        x coordinate         : 50
+        y coordinate         : 149
+        Width                : 112
+        Height               : 32
+        Fill                 : crop image
+        Font ID              : 2
+        Horizontal Alignment : left
+        Vertical Alignment   : center
+        Text                 :
+        Max. Text Size       : 16
+
+Text row4
+    Attributes
+        ID                   : 20
+        Scope                : local
+        x coordinate         : 166
+        y coordinate         : 149
+        Width                : 276
+        Height               : 32
+        Fill                 : crop image
+        Font ID              : 3
+        Horizontal Alignment : left
+        Vertical Alignment   : center
+        Text                 :
+        Max. Text Size       : 64
+
+Text row5_icon
+    Attributes
+        ID                   : 21
+        Scope                : local
+        x coordinate         : 16
+        y coordinate         : 182
+        Width                : 30
+        Height               : 32
+        Fill                 : crop image
+        Font ID              : 7
+        Horizontal Alignment : center
+        Vertical Alignment   : center
+        Text                 :
+        Max. Text Size       : 4
+
+Text row5_time
+    Attributes
+        ID                   : 22
+        Scope                : local
+        x coordinate         : 50
+        y coordinate         : 182
+        Width                : 112
+        Height               : 32
+        Fill                 : crop image
+        Font ID              : 2
+        Horizontal Alignment : left
+        Vertical Alignment   : center
+        Text                 :
+        Max. Text Size       : 16
+
+Text row5
+    Attributes
+        ID                   : 23
+        Scope                : local
+        x coordinate         : 166
+        y coordinate         : 182
+        Width                : 276
+        Height               : 32
+        Fill                 : crop image
+        Font ID              : 3
+        Horizontal Alignment : left
+        Vertical Alignment   : center
+        Text                 :
+        Max. Text Size       : 64
+
+Text row6_icon
+    Attributes
+        ID                   : 24
+        Scope                : local
+        x coordinate         : 16
+        y coordinate         : 215
+        Width                : 30
+        Height               : 32
+        Fill                 : crop image
+        Font ID              : 7
+        Horizontal Alignment : center
+        Vertical Alignment   : center
+        Text                 :
+        Max. Text Size       : 4
+
+Text row6_time
+    Attributes
+        ID                   : 25
+        Scope                : local
+        x coordinate         : 50
+        y coordinate         : 215
+        Width                : 112
+        Height               : 32
+        Fill                 : crop image
+        Font ID              : 2
+        Horizontal Alignment : left
+        Vertical Alignment   : center
+        Text                 :
+        Max. Text Size       : 16
+
+Text row6
+    Attributes
+        ID                   : 26
+        Scope                : local
+        x coordinate         : 166
+        y coordinate         : 215
+        Width                : 276
+        Height               : 32
+        Fill                 : crop image
+        Font ID              : 3
+        Horizontal Alignment : left
+        Vertical Alignment   : center
+        Text                 :
+        Max. Text Size       : 64
+
+Text row7_icon
+    Attributes
+        ID                   : 27
+        Scope                : local
+        x coordinate         : 16
+        y coordinate         : 248
+        Width                : 30
+        Height               : 32
+        Fill                 : crop image
+        Font ID              : 7
+        Horizontal Alignment : center
+        Vertical Alignment   : center
+        Text                 :
+        Max. Text Size       : 4
+
+Text row7_time
+    Attributes
+        ID                   : 28
+        Scope                : local
+        x coordinate         : 50
+        y coordinate         : 248
+        Width                : 112
+        Height               : 32
+        Fill                 : crop image
+        Font ID              : 2
+        Horizontal Alignment : left
+        Vertical Alignment   : center
+        Text                 :
+        Max. Text Size       : 16
+
+Text row7
+    Attributes
+        ID                   : 29
+        Scope                : local
+        x coordinate         : 166
+        y coordinate         : 248
+        Width                : 276
+        Height               : 32
+        Fill                 : crop image
+        Font ID              : 3
+        Horizontal Alignment : left
+        Vertical Alignment   : center
+        Text                 :
+        Max. Text Size       : 64
+
+Button button_back
+    Attributes
+        ID                   : 30
+        Scope                : local
+        x coordinate         : 385
+        y coordinate         : 2
+        Width                : 70
+        Height               : 40
+        Fill                 : solid color
+        Font ID              : 8
+        Horizontal Alignment : center
+        Vertical Alignment   : top
+        Text                 : \xee\x85\x98
+        Max. Text Size       : 3
+
+    Events
+        Touch Press Event
+            page home_page_id
+
+
+Timer refresh
+    Attributes
+        ID          : 31
+        Scope       : local
+        Period (ms) : 50
+        Enabled     : no
+
+    Events
+        Timer Event
+            refresh.en=0
+            page_index.txt=""
+            for(sys0=0;sys0<5;sys0++)
+            {
+                if(sys0==day.val)
+                {
+                    page_index.txt+="\xe2\x97\x8f"
+                }else
+                {
+                    page_index.txt+="\xe2\x97\x8b"
+                }
+            }
+            page_label.txt=""
+            for(sys0=7;sys0<=29;sys0++)
+            {
+                b[sys0].txt=""
+            }
+            covx day.val,evt.txt,0,0
+            printh 92
+            prints "localevent",0
+            printh 00
+            prints "calendar,day,",0
+            prints evt.txt,0
+            printh 00
+            printh FF FF FF
+
+
+Variable (string) spare1
+    Attributes
+        ID             : 32
+        Scope          : local
+        Text           :
+        Max. Text Size : 1
+
+Variable (string) spare2
+    Attributes
+        ID             : 33
+        Scope          : local
+        Text           :
+        Max. Text Size : 1
+
+Variable (string) spare3
+    Attributes
+        ID             : 34
+        Scope          : local
+        Text           :
+        Max. Text Size : 1
+
+Variable (string) spare4
+    Attributes
+        ID             : 35
+        Scope          : local
+        Text           :
+        Max. Text Size : 1
+
+Variable (string) spare5
+    Attributes
+        ID             : 36
+        Scope          : local
+        Text           :
+        Max. Text Size : 1
+
+Variable (string) spare6
+    Attributes
+        ID             : 37
+        Scope          : local
+        Text           :
+        Max. Text Size : 1
+
+Variable (string) spare7
+    Attributes
+        ID             : 38
+        Scope          : local
+        Text           :
+        Max. Text Size : 1
+
+Variable (string) spare8
+    Attributes
+        ID             : 39
+        Scope          : local
+        Text           :
+        Max. Text Size : 1
+
+Variable (string) spare9
+    Attributes
+        ID             : 40
+        Scope          : local
+        Text           :
+        Max. Text Size : 1
+
+Variable (string) spare10
+    Attributes
+        ID             : 41
+        Scope          : local
+        Text           :
+        Max. Text Size : 1
+
+Variable (string) spare11
+    Attributes
+        ID             : 42
+        Scope          : local
+        Text           :
+        Max. Text Size : 1
+
+Variable (string) spare12
+    Attributes
+        ID             : 43
+        Scope          : local
+        Text           :
+        Max. Text Size : 1
+
+Variable (string) spare13
+    Attributes
+        ID             : 44
+        Scope          : local
+        Text           :
+        Max. Text Size : 1
+
+Variable (string) spare14
+    Attributes
+        ID             : 45
+        Scope          : local
+        Text           :
+        Max. Text Size : 1
+
+Variable (string) spare15
+    Attributes
+        ID             : 46
+        Scope          : local
+        Text           :
+        Max. Text Size : 1
+
+Variable (string) spare16
+    Attributes
+        ID             : 47
+        Scope          : local
+        Text           :
+        Max. Text Size : 1
+
+Variable (string) spare17
+    Attributes
+        ID             : 48
+        Scope          : local
+        Text           :
+        Max. Text Size : 1
+
+Variable (string) spare18
+    Attributes
+        ID             : 49
+        Scope          : local
+        Text           :
+        Max. Text Size : 1
+
+Variable (string) spare19
+    Attributes
+        ID             : 50
+        Scope          : local
+        Text           :
+        Max. Text Size : 1
+
+Variable (string) spare20
+    Attributes
+        ID             : 51
+        Scope          : local
+        Text           :
+        Max. Text Size : 1
+
+Variable (string) spare21
+    Attributes
+        ID             : 52
+        Scope          : local
+        Text           :
+        Max. Text Size : 1
+
+Variable (string) spare22
+    Attributes
+        ID             : 53
+        Scope          : local
+        Text           :
+        Max. Text Size : 1
+
+Variable (string) spare23
+    Attributes
+        ID             : 54
+        Scope          : local
+        Text           :
+        Max. Text Size : 1
+
+Variable (string) spare24
+    Attributes
+        ID             : 55
+        Scope          : local
+        Text           :
+        Max. Text Size : 1
+
+Variable (string) spare25
+    Attributes
+        ID             : 56
+        Scope          : local
+        Text           :
+        Max. Text Size : 1
+
+Variable (string) spare26
+    Attributes
+        ID             : 57
+        Scope          : local
+        Text           :
+        Max. Text Size : 1
+
+Variable (string) spare27
+    Attributes
+        ID             : 58
+        Scope          : local
+        Text           :
+        Max. Text Size : 1
+
+Variable (string) spare28
+    Attributes
+        ID             : 59
+        Scope          : local
+        Text           :
+        Max. Text Size : 1
+
+Variable (string) spare29
+    Attributes
+        ID             : 60
+        Scope          : local
+        Text           :
+        Max. Text Size : 1
