@@ -47,7 +47,8 @@ EVENT_CODE_BOX = (650, 645)  # code box of the Event panel (shows the selected p
 ATTRIBUTE_COMBO = (910, 446)  # object selector at the top of the Attribute panel ("home(Page)")
 ATTRIBUTE_VALUE_X = 950  # value column of the Attribute grid
 ATTRIBUTE_OBJNAME_ROW_Y = 550  # third row (type, id, objname) of a Text object
-CANVAS_ORIGIN = (273, 137)  # screen position of page pixel (0, 0) in the Display panel (not scrolled)
+CANVAS_ORIGIN = (274, 122)  # screen position of page pixel (0, 0) in the Display panel (home: scrolled ~16 px)
+PASTE_BUTTON = (538, 67)  # main part of the Paste split button
 GROW_LINE = "//" + "-" * 98  # comment line used to grow a page block
 
 
@@ -164,43 +165,36 @@ def selected_object(main) -> str:
 
 
 def select_object(main, page: str, name: str, geometry: dict, debug_dir: Path) -> None:
-    """Select object `name` of the current page: through the Attribute panel's selector, else on the canvas."""
-    combo = attribute_combo(main)
-    if combo is not None:
-        try:
-            items = combo.texts()
-            print(f"attribute selector: {len(items)} entries, current {selected_object(main)!r}")
-            match = next((t for t in items if t.split("(")[0] == name), None)
-            if match is not None:
-                combo.select(match)
-                time.sleep(2)
-        except Exception as exc:
-            print(f"attribute selector failed: {exc!r}")
-    if not selected_object(main).startswith(name + "("):
-        x = CANVAS_ORIGIN[0] + geometry["x"] + geometry["w"] // 2
-        y = CANVAS_ORIGIN[1] + geometry["y"] + geometry["h"] // 2
-        print(f"selecting {name} on the canvas at {x},{y}")
-        mouse.click(coords=(x, y))
-        time.sleep(2)
+    """Select object `name` of the current page by clicking it on the canvas.
+
+    (The Attribute panel's selector is not used: selecting in it sent the keys to the page list.)
+    """
+    x = CANVAS_ORIGIN[0] + geometry["x"] + geometry["w"] // 2
+    y = CANVAS_ORIGIN[1] + geometry["y"] + geometry["h"] // 2
+    print(f"selecting {name} on the canvas at {x},{y}")
+    mouse.click(coords=(x, y))
+    time.sleep(2)
     shot(debug_dir, f"object_selected_{page}_{name}")
     current = selected_object(main)
     print(f"selected: {current!r}")
-    if not current.startswith(name):
-        # Not fatal: the check after the save compares the copies with the source object.
-        print(f"warning: {page}.{name} may not be selected (Attribute panel shows {current!r})")
+    if current.split("(")[0] != name:
+        raise SystemExit(f"could not select {page}.{name} (Attribute panel shows {current!r})")
 
 
-def press_toolbar(main, title: str, keys: str) -> None:
-    """Press a main toolbar button (Copy, Paste) through UI Automation, else its shortcut."""
-    for button in main.descendants(title=title, control_type="Button"):
-        print(f"{title} button: {button.rectangle()}")
+def press_toolbar(main, title: str, coords) -> None:
+    """Press a main toolbar button (Copy, Paste) through UI Automation, else click it."""
+    for button in main.descendants(title=title):
+        rect = button.rectangle()
+        if rect.top > 100:  # the main toolbar only
+            continue
+        print(f"{title}: {button.friendly_class_name()} {rect}")
         try:
             button.invoke()
         except Exception:
-            button.click_input()
+            mouse.click(coords=(rect.left + 15, (rect.top + rect.bottom) // 2))
         return
-    print(f"{title} button not found; pressing {keys}")
-    keyboard.send_keys(keys)
+    print(f"{title} not found via UIA; clicking {coords}")
+    mouse.click(coords=coords)
 
 
 def rename_selected(main, new_name: str, debug_dir: Path) -> None:
@@ -236,21 +230,27 @@ def parse_object_spec(spec: str) -> tuple[str, str, list[str]]:
 
 
 def paste_objects(main, page: str, source: str, new_names: list[str], pages: list[str], geometry: dict,
-                  debug_dir: Path) -> None:
+                  existing: list[str], debug_dir: Path) -> None:
     select_page(main, page, pages)
     shot(debug_dir, f"objects_page_{page}")
     select_object(main, page, source, geometry, debug_dir)
-    press_toolbar(main, "Copy", "^c")
+    press_toolbar(main, "Copy", (430, 67))
     time.sleep(1)
+    taken = set(existing)
     for new_name in new_names:
-        press_toolbar(main, "Paste", "^v")
+        press_toolbar(main, "Paste", PASTE_BUTTON)
         time.sleep(2)
         shot(debug_dir, f"pasted_for_{new_name}")
-        print(f"after paste: {selected_object(main)!r}")
+        pasted = selected_object(main)
+        print(f"after paste: {pasted!r}")
+        if pasted.split("(")[0] in taken:
+            # Don't rename an existing object: the paste didn't select a new copy.
+            raise SystemExit(f"paste did not select a new object (Attribute panel shows {pasted!r})")
         try:
             rename_selected(main, new_name, debug_dir)
         except Exception as exc:  # the page block fallback renames it after the save
             print(f"renaming in the editor failed: {exc!r}")
+        taken.add(selected_object(main).split("(")[0])
         shot(debug_dir, f"renamed_{new_name}")
         print(f"after rename: {selected_object(main)!r}")
 
@@ -486,8 +486,8 @@ def main() -> int:
     for spec in args.grow_page:
         name, size = spec.split(":")
         grow_page(main, name, int(size), pages, debug_dir)
-    for page, source, new_names, _, geometry in object_steps:
-        paste_objects(main, page, source, new_names, pages, geometry, debug_dir)
+    for page, source, new_names, before, geometry in object_steps:
+        paste_objects(main, page, source, new_names, pages, geometry, before, debug_dir)
     for png in args.add_picture:
         add_picture(app, main, proc.pid, png, debug_dir)
     for picture_id in args.replace_picture:
