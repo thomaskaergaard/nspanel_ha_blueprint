@@ -28,10 +28,12 @@ Working notes so a resumed run can continue. Not user documentation.
 ## Status
 
 - [x] previews (/tmp/grid-previews, preview.py samples home:grid, home:grid_all, home:grid_few; CHROME_SHELL)
-- [ ] editor tool + workflow input
-- [ ] workflow run (objects added)
+- [x] editor tool + workflow input (9d43eaf)
+- [ ] workflow run (objects added): run 46597773839 = add_objects home:button06:button08,button09,button10,
+      grow_pages home:300, replace_pictures 50 51 82 83. Commits were pushed during the run, so its push may
+      fail: then take hmi/nspanel_eu.HMI from the structure-debug artifact.
 - [ ] home.txt layout/code + sync
-- [ ] firmware
-- [ ] blueprint
-- [ ] pictures
+- [x] firmware (112af08)
+- [x] blueprint (d58e5e7, yamllint OK)
+- [ ] pictures (rendered + dithered in 86378ac; import in the run above)
 - [ ] builds

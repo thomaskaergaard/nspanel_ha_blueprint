@@ -9,12 +9,23 @@
 | 51 | home background, light theme |
 | 52-66 | weather icons 1-15, dark theme (40x40, cropped from picture 50 at x 20, y 148) |
 | 67-81 | weather icons 1-15, light theme (cropped from picture 51) |
-| 82 / 83 | home background without the six tiles and the menu squares, dark / light |
+| 82 / 83 | home background without the nine tiles, dark / light |
 
 The home page uses 82/83 as its background (`home.pic=sys2+32`) while every home
-component still crops 50/51. A tile or menu square therefore shows only while its
-button is visible: the blueprint hides unused custom buttons (`vis 0`) and the firmware
-hides the notification, QR code and utilities buttons.
+component still crops 50/51. A tile therefore shows only while its button is visible:
+the blueprint hides unused custom buttons (`vis 0`).
+
+Home layout (3x3 grid): the tile card fills the right column from the status bar to the
+hardware button pills, with nine 62x66 tiles: button01-03, button04-06 and button08-10
+(button08-10 were added with the Edit HMI structure workflow's `add_objects` as copies of
+button06, ids 48-50). The menu buttons (button07 = custom button 7, utilities, QR code,
+entities, notifications) are 24 px icons in the status bar, left of the Bluetooth and
+Wi-Fi icons; the firmware hides the notification, QR code and utilities icons when unused.
+
+`python render.py --no-weather` renders the backgrounds only (the weather crops stay
+valid while the clock card doesn't move); render.py dithers every picture itself.
+With `CHROME_SHELL=<chrome-headless-shell>` render.py and preview.py use that binary's
+`--screenshot` instead of Playwright.
 
 `bg.html` needs the Material Design Icons webfont in `mdi/package/fonts/`
 (`npm pack @mdi/font` and unpack it here). Weather icon order follows
