@@ -28,6 +28,10 @@ on:
         description: "Space separated PAGE:BYTES, room to add for code in each page (empty = none)"
         required: false
         default: ""
+      add_objects:
+        description: "Space separated PAGE:SOURCE:NEW1,NEW2 - paste copies of object SOURCE named NEW1, NEW2 (empty = none)"
+        required: false
+        default: ""
       run_after:
         description: "Space separated Python scripts to run after the editor saved, before compiling (e.g. a page builder)"
         required: false
@@ -64,6 +68,7 @@ jobs:
           ADD_PICTURES: ${{ github.event.inputs.add_pictures }}
           REPLACE_PICTURES: ${{ github.event.inputs.replace_pictures }}
           GROW_PAGES: ${{ github.event.inputs.grow_pages }}
+          ADD_OBJECTS: ${{ github.event.inputs.add_objects }}
           RUN_AFTER: ${{ github.event.inputs.run_after }}
         run: |
           $ErrorActionPreference = "Stop"
@@ -74,6 +79,7 @@ jobs:
             foreach ($png in ($env:ADD_PICTURES -split ' ' | Where-Object { $_ })) { $argv += @("--add-picture", $png) }
             foreach ($id in ($env:REPLACE_PICTURES -split ' ' | Where-Object { $_ })) { $argv += @("--replace-picture", $id) }
             foreach ($g in ($env:GROW_PAGES -split ' ' | Where-Object { $_ })) { $argv += @("--grow-page", $g) }
+            foreach ($o in ($env:ADD_OBJECTS -split ' ' | Where-Object { $_ })) { $argv += @("--add-objects", $o) }
             python @argv
             if ($LASTEXITCODE) { throw "editing $variant failed" }
             foreach ($script in ($env:RUN_AFTER -split ' ' | Where-Object { $_ })) {
@@ -97,6 +103,7 @@ jobs:
           git commit -m "Edit .HMI structure with Nextion Editor: ${{ github.event.inputs.variants }}" \
             -m "copy page: '${{ github.event.inputs.copy_page }}', add pictures: '${{ github.event.inputs.add_pictures }}'" \
             -m "replace pictures: '${{ github.event.inputs.replace_pictures }}', grow pages: '${{ github.event.inputs.grow_pages }}'" \
+            -m "add objects: '${{ github.event.inputs.add_objects }}'" \
             -m "run after: '${{ github.event.inputs.run_after }}'"
           git push
 

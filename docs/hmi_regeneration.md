@@ -151,6 +151,12 @@ editor on a Windows runner (`tools/nextion_editor_structure.py`) and commits the
   object count, so the tools can then rewrite its content in place.
 - `add_pictures`: import PNGs as new pictures (next free ids).
 - `replace_pictures`: picture ids to replace with `hmi/dev/ui/<model>/pics/<id>.png`.
+- `add_objects`: `PAGE:SOURCE:NEW1,NEW2,...` copies object `SOURCE` of page `PAGE` and pastes one
+  copy per new name, renamed through the Attribute panel's `objname`. The copies keep the
+  source's attributes and events and are appended to the page (next free ids), so the ids of the
+  existing objects stay. After the save the repo parser checks the page (object count, names);
+  a copy the editor didn't rename is renamed in the page block. Then give the new objects their
+  own section in the text export (position, size, event code) and run the sync tool.
 - `variants`: one or more variants, edited one after another in a single run.
 
 `nextion_hmi_sync.py` reports pictures in `hmi/dev/ui/<model>/pics` that differ from the `.HMI`,

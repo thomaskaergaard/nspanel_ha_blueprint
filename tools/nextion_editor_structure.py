@@ -11,6 +11,12 @@ editor. This script opens a project, applies the requested steps and saves it:
   --grow-page NAME:BYTES  append about BYTES of comment lines to the page's Preinitialize
                      event, so the page block gets room for more code (the sync tool
                      replaces the comment with the code from the text export)
+  --add-objects PAGE:SOURCE:NEW1,NEW2,...  copy object SOURCE of page PAGE and paste it once
+                     per new name, then rename each copy (Attribute panel `objname`). The
+                     copies keep the source's attributes and event code; set their layout and
+                     code through the text export and the sync tool afterwards. After the save
+                     the repo parser checks the page; copies the editor didn't rename are
+                     renamed in the page block (same size, resealed).
 
 Every step leaves a screenshot in --debug-dir. Coordinates assume the 1024x768
 desktop of the GitHub Windows runner and the editor's default window layout.
@@ -38,6 +44,10 @@ PICTURE_ADD_BUTTON = (18, 441)
 PICTURE_REPLACE_BUTTON = (75, 441)
 PICTURE_LIST_FIRST = (95, 520)  # first thumbnail; Down moves the selection one picture
 EVENT_CODE_BOX = (650, 645)  # code box of the Event panel (shows the selected page's Preinitialize)
+ATTRIBUTE_COMBO = (910, 446)  # object selector at the top of the Attribute panel ("home(Page)")
+ATTRIBUTE_VALUE_X = 950  # value column of the Attribute grid
+ATTRIBUTE_OBJNAME_ROW_Y = 550  # third row (type, id, objname) of a Text object
+CANVAS_ORIGIN = (273, 137)  # screen position of page pixel (0, 0) in the Display panel (not scrolled)
 GROW_LINE = "//" + "-" * 98  # comment line used to grow a page block
 
 
@@ -90,8 +100,7 @@ def set_clipboard(text: str) -> None:
         win32clipboard.CloseClipboard()
 
 
-def grow_page(main, name: str, size: int, pages: list[str], debug_dir: Path) -> None:
-    """Append comment lines (about `size` bytes in the page block) to the page's Preinitialize event."""
+def select_page(main, name: str, pages: list[str]) -> None:
     main.set_focus()
     mouse.click(coords=PAGE_LIST_FIRST_ROW)  # the top visible row: the list may be scrolled
     time.sleep(1)
@@ -102,6 +111,11 @@ def grow_page(main, name: str, size: int, pages: list[str], debug_dir: Path) -> 
         keyboard.send_keys("{DOWN}")
         time.sleep(0.2)
     time.sleep(2)
+
+
+def grow_page(main, name: str, size: int, pages: list[str], debug_dir: Path) -> None:
+    """Append comment lines (about `size` bytes in the page block) to the page's Preinitialize event."""
+    select_page(main, name, pages)
     shot(debug_dir, f"grow_selected_{name}")
     mouse.click(coords=EVENT_CODE_BOX)
     time.sleep(0.5)
@@ -112,6 +126,186 @@ def grow_page(main, name: str, size: int, pages: list[str], debug_dir: Path) -> 
     keyboard.send_keys("^v")
     time.sleep(2)
     shot(debug_dir, f"grow_pasted_{name}")
+
+
+def page_objects(hmi_path: Path, page: str) -> list[dict]:
+    """[{attr: value}] of every object of a page, in page block order (the repo parser)."""
+    data = hmi_path.read_bytes()
+    for entry in hmi.editor_directory(data):
+        if entry.stale or not entry.name.endswith(".pa"):
+            continue
+        block = data[entry.off : entry.off + entry.size]
+        if len(block) < 56 or hmi.read_u32(block, 8) != 56:
+            continue
+        name, _, objects = hmi.parse_page_block(block)
+        if name == page:
+            return [{i["key"]: i["value"] for i in items if i["kind"] == "attr"} for items in objects]
+    raise SystemExit(f"page {page} not found in {hmi_path.name}")
+
+
+def attribute_combo(main):
+    """The object selector of the Attribute panel (UI Automation), or None."""
+    x, y = ATTRIBUTE_COMBO
+    for combo in main.descendants(control_type="ComboBox"):
+        rect = combo.rectangle()
+        if rect.left <= x <= rect.right and rect.top <= y <= rect.bottom:
+            return combo
+    return None
+
+
+def selected_object(main) -> str:
+    combo = attribute_combo(main)
+    if combo is None:
+        return "?"
+    try:
+        return combo.window_text() or (combo.selected_text() if hasattr(combo, "selected_text") else "")
+    except Exception as exc:  # the combo is a custom control on some editor versions
+        return f"? ({exc!r})"
+
+
+def select_object(main, page: str, name: str, geometry: dict, debug_dir: Path) -> None:
+    """Select object `name` of the current page: through the Attribute panel's selector, else on the canvas."""
+    combo = attribute_combo(main)
+    if combo is not None:
+        try:
+            items = combo.texts()
+            print(f"attribute selector: {len(items)} entries, current {selected_object(main)!r}")
+            match = next((t for t in items if t.split("(")[0] == name), None)
+            if match is not None:
+                combo.select(match)
+                time.sleep(2)
+        except Exception as exc:
+            print(f"attribute selector failed: {exc!r}")
+    if not selected_object(main).startswith(name + "("):
+        x = CANVAS_ORIGIN[0] + geometry["x"] + geometry["w"] // 2
+        y = CANVAS_ORIGIN[1] + geometry["y"] + geometry["h"] // 2
+        print(f"selecting {name} on the canvas at {x},{y}")
+        mouse.click(coords=(x, y))
+        time.sleep(2)
+    shot(debug_dir, f"object_selected_{page}_{name}")
+    current = selected_object(main)
+    print(f"selected: {current!r}")
+    if not current.startswith(name):
+        # Not fatal: the check after the save compares the copies with the source object.
+        print(f"warning: {page}.{name} may not be selected (Attribute panel shows {current!r})")
+
+
+def press_toolbar(main, title: str, keys: str) -> None:
+    """Press a main toolbar button (Copy, Paste) through UI Automation, else its shortcut."""
+    for button in main.descendants(title=title, control_type="Button"):
+        print(f"{title} button: {button.rectangle()}")
+        try:
+            button.invoke()
+        except Exception:
+            button.click_input()
+        return
+    print(f"{title} button not found; pressing {keys}")
+    keyboard.send_keys(keys)
+
+
+def rename_selected(main, new_name: str, debug_dir: Path) -> None:
+    """Set objname of the selected object in the Attribute panel."""
+    rows = [r for r in main.descendants(title="objname") if r.is_visible()]
+    if rows:
+        rect = rows[0].rectangle()
+        print(f"objname row: {rows[0].friendly_class_name()} {rect}")
+        try:  # .NET property grid rows expose the Value pattern
+            rows[0].iface_value.SetValue(new_name)
+            time.sleep(1)
+            if selected_object(main).startswith(new_name + "("):
+                return
+        except Exception as exc:
+            print(f"objname via Value pattern failed: {exc!r}")
+        target = (ATTRIBUTE_VALUE_X, (rect.top + rect.bottom) // 2)
+    else:
+        target = (ATTRIBUTE_VALUE_X, ATTRIBUTE_OBJNAME_ROW_Y)
+    mouse.double_click(coords=target)
+    time.sleep(1)
+    shot(debug_dir, f"objname_edit_{new_name}")
+    keyboard.send_keys("{HOME}+{END}")  # select the old name inside the cell editor
+    keyboard.send_keys(new_name)
+    time.sleep(0.5)
+    keyboard.send_keys("{ENTER}")
+    time.sleep(1.5)
+
+
+def parse_object_spec(spec: str) -> tuple[str, str, list[str]]:
+    """"PAGE:SOURCE:NEW1,NEW2" -> (page, source, [new names])."""
+    page, source, names = spec.split(":")
+    return page, source, [n for n in names.split(",") if n]
+
+
+def paste_objects(main, page: str, source: str, new_names: list[str], pages: list[str], geometry: dict,
+                  debug_dir: Path) -> None:
+    select_page(main, page, pages)
+    shot(debug_dir, f"objects_page_{page}")
+    select_object(main, page, source, geometry, debug_dir)
+    press_toolbar(main, "Copy", "^c")
+    time.sleep(1)
+    for new_name in new_names:
+        press_toolbar(main, "Paste", "^v")
+        time.sleep(2)
+        shot(debug_dir, f"pasted_for_{new_name}")
+        print(f"after paste: {selected_object(main)!r}")
+        try:
+            rename_selected(main, new_name, debug_dir)
+        except Exception as exc:  # the page block fallback renames it after the save
+            print(f"renaming in the editor failed: {exc!r}")
+        shot(debug_dir, f"renamed_{new_name}")
+        print(f"after rename: {selected_object(main)!r}")
+
+
+def rename_in_block(hmi_path: Path, page: str, renames: dict[int, str]) -> None:
+    """Rename objects (by index in the page block) in place: same block size, resealed."""
+    data = bytearray(hmi_path.read_bytes())
+    for entry in hmi.editor_directory(data):
+        if entry.stale or not entry.name.endswith(".pa"):
+            continue
+        original = bytes(data[entry.off : entry.off + entry.size])
+        if len(original) < 56 or hmi.read_u32(original, 8) != 56:
+            continue
+        name, header, objects = hmi.parse_page_block(original)
+        if name != page:
+            continue
+        for index, new_name in renames.items():
+            for item in objects[index]:
+                if item["kind"] == "attr" and item["key"] == "objname":
+                    print(f"renaming {page}.{item['value']} -> {new_name} in the page block")
+                    item["raw"] = new_name.encode("latin1")
+                    item["value"] = new_name
+        hmi.balance_length(page, header, objects, entry.size)
+        rebuilt = hmi.build_page_block(page, header, objects)
+        if len(rebuilt) != entry.size:
+            raise SystemExit(f"{page} changed size {entry.size}->{len(rebuilt)}")
+        hmi.reseal(rebuilt, original)
+        data[entry.off : entry.off + entry.size] = rebuilt
+        hmi_path.write_bytes(data)
+        return
+    raise SystemExit(f"page {page} not found")
+
+
+def check_added_objects(hmi_path: Path, page: str, source: str, before: list[str], new_names: list[str]) -> None:
+    """Verify the saved page with the repo parser; rename copies the editor left with other names."""
+    objects = page_objects(hmi_path, page)
+    names = [o.get("objname", page) for o in objects]
+    print(f"{page}: {len(before)} -> {len(objects)} objects; new: "
+          + ", ".join(f"{o.get('objname')} (id {o.get('id')})" for o in objects[len(before):]))
+    if len(objects) != len(before) + len(new_names):
+        raise SystemExit(f"{page} has {len(objects)} objects, expected {len(before) + len(new_names)}")
+    if names[: len(before)] != before:
+        raise SystemExit(f"the existing objects of {page} changed order or names")
+    renames = {len(before) + i: n for i, n in enumerate(new_names) if names[len(before) + i] != n}
+    if renames:
+        rename_in_block(hmi_path, page, renames)
+        objects = page_objects(hmi_path, page)
+    src = next(o for o in objects if o.get("objname") == source)
+    for obj in objects[len(before):]:
+        same = {k: v for k, v in obj.items() if k not in ("id", "objname", "x", "y", "endx", "endy")}
+        differs = [k for k, v in same.items() if src.get(k) != v]
+        print(f"  {obj['objname']}: id {obj['id']}, type {obj.get('type')}, differs from {source} in {differs}")
+    final = [o.get("objname") for o in objects[len(before):]]
+    if final != new_names:
+        raise SystemExit(f"new objects are {final}, expected {new_names}")
 
 
 def wait_file_dialog(pid: int, timeout: float = 20):
@@ -246,6 +440,8 @@ def main() -> int:
                         help="picture id to replace with hmi/dev/ui/<model>/pics/<id>.png")
     parser.add_argument("--grow-page", action="append", default=[],
                         help="NAME:BYTES - add room for about BYTES of code to page NAME")
+    parser.add_argument("--add-objects", action="append", default=[],
+                        help="PAGE:SOURCE:NEW1,NEW2,... - paste copies of object SOURCE, named NEW1, NEW2, ...")
     args = parser.parse_args()
 
     hmi_path = args.hmi.resolve()
@@ -255,6 +451,19 @@ def main() -> int:
     # Count before the editor opens the file (Windows then blocks reading it).
     picture_count = len(hmi.picture_names(hmi_path.read_bytes())) + len(args.add_picture)
     print(f"{len(pages)} pages: {', '.join(pages)}")
+    object_steps = []
+    for spec in args.add_objects:
+        page, source, new_names = parse_object_spec(spec)
+        objects = page_objects(hmi_path, page)
+        before = [o.get("objname", page) for o in objects]
+        if source not in before:
+            raise SystemExit(f"{page} has no object {source}")
+        clash = [n for n in new_names if n in before]
+        if clash:
+            raise SystemExit(f"{page} already has {clash}")
+        geometry = next(o for o in objects if o.get("objname") == source)
+        object_steps.append((page, source, new_names, before, geometry))
+        print(f"{page}: {len(before)} objects; adding {new_names} as copies of {source}")
 
     exe = args.editor_dir.resolve() / "Nextion Editor.exe"
     proc = subprocess.Popen([str(exe), str(hmi_path)], cwd=str(exe.parent))
@@ -277,6 +486,8 @@ def main() -> int:
     for spec in args.grow_page:
         name, size = spec.split(":")
         grow_page(main, name, int(size), pages, debug_dir)
+    for page, source, new_names, _, geometry in object_steps:
+        paste_objects(main, page, source, new_names, pages, geometry, debug_dir)
     for png in args.add_picture:
         add_picture(app, main, proc.pid, png, debug_dir)
     for picture_id in args.replace_picture:
@@ -306,6 +517,8 @@ def main() -> int:
         print(f"after save: {len(after)} pages, last: {after[-1]}")
     except Exception as exc:  # the editor saved, but the repo parser can't read the result
         print(f"warning: can't read the saved project with the repo tools: {exc!r}")
+    for page, source, new_names, before, _ in object_steps:
+        check_added_objects(hmi_path, page, source, before, new_names)
     return 0
 
 
