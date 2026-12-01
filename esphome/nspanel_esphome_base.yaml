@@ -47,7 +47,7 @@ external_components:
   - source:
       type: git
       url: https://github.com/thomaskaergaard/nspanel_ha_blueprint
-      ref: main
+      ref: home-grid
     refresh: 300s
     components:
       - nspanel_ha_blueprint
