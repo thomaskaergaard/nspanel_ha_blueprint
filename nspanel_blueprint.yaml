@@ -503,7 +503,9 @@ blueprint:
     home_page_custom_buttons:
       name: Home page - Custom buttons (optional)
       icon: mdi:home
-      description: Select the custom buttons for the Home page.
+      description: >-
+        Select the custom buttons for the Home page.
+        Buttons 1-6 and 8-10 fill the 3x3 grid row by row (EU glass TFT); button 7 is a small icon in the status bar.
       collapsed: true
       input:
         custom_buttons_font_size:
@@ -659,6 +661,54 @@ blueprint:
           selector: *selector_icon
         home_custom_button07_name:
           name: Home Page - Custom Button 7 - Title (Optional)
+          description: *description_home_custom_button_title
+          default: ""
+          selector:
+            text:
+        home_custom_button08:
+          name: Home page - Custom button 8 - Entity (Optional)
+          description: *description_home_custom_button_entity
+          default: *selector_entity_single_default_empty
+          selector: *selector_home_custom_button_entity
+        home_custom_button08_icon:
+          name: Home page - Custom button 8 - Icon (Optional)
+          description: *description_icon_automatic_default
+          default: []
+          selector: *selector_icon
+        home_custom_button08_name:
+          name: Home Page - Custom Button 8 - Title (Optional)
+          description: *description_home_custom_button_title
+          default: ""
+          selector:
+            text:
+        home_custom_button09:
+          name: Home page - Custom button 9 - Entity (Optional)
+          description: *description_home_custom_button_entity
+          default: *selector_entity_single_default_empty
+          selector: *selector_home_custom_button_entity
+        home_custom_button09_icon:
+          name: Home page - Custom button 9 - Icon (Optional)
+          description: *description_icon_automatic_default
+          default: []
+          selector: *selector_icon
+        home_custom_button09_name:
+          name: Home Page - Custom Button 9 - Title (Optional)
+          description: *description_home_custom_button_title
+          default: ""
+          selector:
+            text:
+        home_custom_button10:
+          name: Home page - Custom button 10 - Entity (Optional)
+          description: *description_home_custom_button_entity
+          default: *selector_entity_single_default_empty
+          selector: *selector_home_custom_button_entity
+        home_custom_button10_icon:
+          name: Home page - Custom button 10 - Icon (Optional)
+          description: *description_icon_automatic_default
+          default: []
+          selector: *selector_icon
+        home_custom_button10_name:
+          name: Home Page - Custom Button 10 - Title (Optional)
           description: *description_home_custom_button_title
           default: ""
           selector:
@@ -6400,6 +6450,24 @@ triggers:
       event_data:
         entity_id: !input 'alarm'
       id: home_custom_buttons
+    ##### Custom button 08 #####
+    - platform: event
+      event_type: state_changed
+      event_data:
+        entity_id: !input 'home_custom_button08'
+      id: home_custom_buttons
+    ##### Custom button 09 #####
+    - platform: event
+      event_type: state_changed
+      event_data:
+        entity_id: !input 'home_custom_button09'
+      id: home_custom_buttons
+    ##### Custom button 10 #####
+    - platform: event
+      event_type: state_changed
+      event_data:
+        entity_id: !input 'home_custom_button10'
+      id: home_custom_buttons
 
   ##### Trigger - Relays - State change #################################################################################################################
 
@@ -9606,6 +9674,18 @@ action:
             icon: !input home_custom_button07_icon
             name: !input home_custom_button07_name
             component: button07
+          - entity: !input home_custom_button08
+            icon: !input home_custom_button08_icon
+            name: !input home_custom_button08_name
+            component: button08
+          - entity: !input home_custom_button09
+            icon: !input home_custom_button09_icon
+            name: !input home_custom_button09_name
+            component: button09
+          - entity: !input home_custom_button10
+            icon: !input home_custom_button10_icon
+            name: !input home_custom_button10_name
+            component: button10
         entity_value:
           - entity: !input home_value01
             icon: !input home_value01_icon
