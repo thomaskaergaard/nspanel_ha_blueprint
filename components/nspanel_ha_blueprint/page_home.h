@@ -69,9 +69,17 @@ namespace nspanel_ha_blueprint {
       constexpr HMIComponent BUTTON04 = {"home.button04", 40};        ///< Button 4 (3 chars max)
       constexpr HMIComponent BUTTON05 = {"home.button05", 41};        ///< Button 5 (3 chars max)
       constexpr HMIComponent BUTTON06 = {"home.button06", 42};        ///< Button 6 (3 chars max)
-      constexpr HMIComponent BUTTON07 = {"home.button07", 31};        ///< Button 7 (3 chars max)
+      constexpr HMIComponent BUTTON07 = {"home.button07", 31};        ///< Button 7 (3 chars max), status bar icon
+      constexpr HMIComponent BUTTON08 = {"home.button08", 48};        ///< Button 8 (3 chars max), 3x3 grid row 3
+      constexpr HMIComponent BUTTON09 = {"home.button09", 49};        ///< Button 9 (3 chars max)
+      constexpr HMIComponent BUTTON10 = {"home.button10", 50};        ///< Button 10 (3 chars max)
 
-      // Bottom navigation buttons
+      /// Number of home custom buttons (button01..button10; button07 is the status bar icon).
+      constexpr uint8_t CUSTOM_BUTTONS = 10;
+      /// Font of the status bar icons (menu buttons and button07): 24 px icons.
+      constexpr uint8_t STATUS_ICON_FONT = 7;
+
+      // Menu buttons (status bar icons since the 3x3 grid)
       constexpr HMIComponent BT_NOTIFIC = {"home.bt_notific", 28};     ///< Notifications button (3 chars max)
       constexpr HMIComponent BT_QRCODE = {"home.bt_qrcode", 29};       ///< QR code button (3 chars max)
       constexpr HMIComponent BT_ENTITIES = {"home.bt_entities", 30};   ///< Entities button (3 chars max)

@@ -119,7 +119,7 @@ script:
     then:
       - lambda: |-
           if (notification_text.empty()) {
-            disp1->set_component_font_color(hmi::home::BT_NOTIFIC.name, Colors::BLACK);
+            disp1->set_component_font_color(hmi::home::BT_NOTIFIC.name, theme_color(Colors::BLACK));  // status bar colour
             if (current_page_id == hmi::home::PAGE.id) {
               disp1->hide_component("bt_notific");
             }
@@ -141,7 +141,7 @@ script:
           notification_label = "";
           notification_text = "";
           notification_unread->publish_state(false);
-          disp1->set_component_font_color(hmi::home::BT_NOTIFIC.name, Colors::BLACK);
+          disp1->set_component_font_color(hmi::home::BT_NOTIFIC.name, theme_color(Colors::BLACK));  // status bar colour
           if (current_page_id == hmi::home::PAGE.id) {
             disp1->hide_component("bt_notific");
           }

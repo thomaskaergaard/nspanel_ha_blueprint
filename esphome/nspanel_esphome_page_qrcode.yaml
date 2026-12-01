@@ -129,7 +129,7 @@ script:
   - id: !extend boot
     then:
       - lambda: |-
-          disp1->set_component_font(hmi::home::BT_QRCODE.name, id(home_custom_buttons_font_id));
+          disp1->set_component_font(hmi::home::BT_QRCODE.name, hmi::home::STATUS_ICON_FONT);
 
   - id: !extend page_change
     then:

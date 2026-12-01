@@ -96,16 +96,15 @@ script:
               id(home_chip_font_id) = val;
               return;
             } else if (component == "custom_buttons_font") {
-              // Custom buttons icon size
+              // Custom buttons icon size (the grid tiles; button07 and the menu buttons are
+              // status bar icons with a fixed 24 px font)
               id(home_custom_buttons_font_id) = val;
-              for (int i = 1; i <= 7; ++i) {
+              for (int i = 1; i <= hmi::home::CUSTOM_BUTTONS; ++i) {
+                if (i == 7) continue;
                 disp1->send_command_printf("home.button%02d.font=%" PRIu8, i, val);
                 feed_wdt_delay(${DELAY_SHORT});
               }
               feed_wdt_delay(${DELAY_DEFAULT});
-              disp1->set_component_font(hmi::home::BT_NOTIFIC.name, val);
-              disp1->set_component_font(hmi::home::BT_QRCODE.name, val);
-              disp1->set_component_font(hmi::home::BT_ENTITIES.name, val);
               blueprint_status_flags.page_home = true;
               return;
             } else if (component == "outdoor_temp_font") {  // Outdoor temperature font size
@@ -133,15 +132,23 @@ script:
           }
           feed_wdt_delay(${DELAY_DEFAULT});
 
-          // Custom buttons icon size
-          for (uint8_t i = 1; i <= 7; ++i) {
+          // Custom buttons icon size (grid tiles)
+          for (uint8_t i = 1; i <= hmi::home::CUSTOM_BUTTONS; ++i) {
+            if (i == 7) continue;
             disp1->send_command_printf("home.button%02d.font=%i", i, id(home_custom_buttons_font_id));
             feed_wdt_delay(${DELAY_SHORT});
           }
           feed_wdt_delay(${DELAY_DEFAULT});
 
+          // Status bar icons: button07 and the menu buttons (24 px)
+          disp1->set_component_font(hmi::home::BUTTON07.name, hmi::home::STATUS_ICON_FONT);
+          disp1->set_component_font(hmi::home::BT_NOTIFIC.name, hmi::home::STATUS_ICON_FONT);
+          disp1->set_component_font(hmi::home::BT_QRCODE.name, hmi::home::STATUS_ICON_FONT);
+          disp1->set_component_font(hmi::home::BT_ENTITIES.name, hmi::home::STATUS_ICON_FONT);
+          disp1->set_component_font(hmi::home::BT_UTILITIES.name, hmi::home::STATUS_ICON_FONT);
+          feed_wdt_delay(${DELAY_DEFAULT});
+
           // Other components icons size and color
-          disp1->set_component_font(hmi::home::BT_ENTITIES.name, id(home_custom_buttons_font_id));
           disp1->set_component_font(hmi::home::WIFI_ICON.name, id(home_chip_font_id));
           feed_wdt_delay(${DELAY_DEFAULT});
 
