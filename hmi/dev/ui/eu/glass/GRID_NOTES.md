@@ -27,7 +27,7 @@ Working notes so a resumed run can continue. Not user documentation.
 
 ## Status
 
-- [ ] previews
+- [x] previews (/tmp/grid-previews, preview.py samples home:grid, home:grid_all, home:grid_few; CHROME_SHELL)
 - [ ] editor tool + workflow input
 - [ ] workflow run (objects added)
 - [ ] home.txt layout/code + sync

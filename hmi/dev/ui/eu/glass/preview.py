@@ -11,7 +11,9 @@ from __future__ import annotations
 
 import html
 import json
+import os
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -57,9 +59,20 @@ def hmi_objects():
             attrs = {i["key"]: i["value"] for i in items if i["kind"] == "attr"}
             comps[attrs.get("objname", name)] = attrs
         out[name] = comps
+    # Objects of the text export that the .HMI doesn't have yet (e.g. new home tiles before the
+    # editor added them): preview them as copies of the object they will be copied from.
+    for page, comps in out.items():
+        path = G.CODE_DIR / f"{page}.txt"
+        if not path.exists():
+            continue
+        _, _, order = G.parse_export(path)
+        for o in order:
+            if o["name"] not in comps and o["name"] in PREVIEW_TEMPLATES:
+                comps[o["name"]] = dict(comps[PREVIEW_TEMPLATES[o["name"]]], objname=o["name"], id=1000)
     return out
 
 
+PREVIEW_TEMPLATES = {"button08": "button06", "button09": "button06", "button10": "button06"}
 HMI = hmi_objects()
 
 
@@ -80,6 +93,8 @@ def runtime_home(theme):
     for n in ("outdoor_temp", "indr_temp"):
         rt[n].update(font=3, xcen=0)
     rt["indr_temp_icon"]["font"] = 7
+    for n in ("bt_notific", "bt_qrcode", "bt_entities", "button07", "bt_utilities"):  # status bar icons
+        rt[n]["font"] = 7
     rt["time"]["xcen"] = 0
     rt["date"]["xcen"] = 0
     return rt
@@ -331,6 +346,22 @@ def samples():
                             "bt_qrcode", "bt_entities", "bt_utilities", "value03", "value03_icon", "bt_icon",
                             "value04", "value04_icon", "meridiem"]}
     S["keyb_num"] = {"pin": "•••", "under": "entitypage01"}
+    # 3x3 grid: nine custom buttons (amber = on), notification icon in the status bar
+    amber = G.rgb565((255, 193, 7))
+    grid = [("floor-plan", False), ("ceiling-light", True), ("lightbulb-group", False), ("outdoor-lamp", True),
+            ("robot-vacuum", False), ("lamp", False), ("television", True), ("fan", False), ("blinds", False)]
+    S["home:grid"] = dict(S["home"], hidden=["value03", "value03_icon", "bt_icon", "value04", "value04_icon", "meridiem",
+                                             "bt_qrcode", "bt_entities", "bt_utilities", "button07"],
+                          bt_notific={"txt": I("bell-ring"), "color": amber})
+    for name, (ic, on) in zip(["button01", "button02", "button03", "button04", "button05", "button06", "button08",
+                               "button09", "button10"], grid):
+        S["home:grid"][name] = {"txt": I(ic), "color": amber if on else 65535}
+    S["home:grid_all"] = dict(S["home:grid"], hidden=["value03", "value03_icon", "meridiem", "value04", "value04_icon"],
+                              bt_qrcode={"txt": I("qrcode")}, bt_entities={"txt": I("format-list-bulleted")},
+                              bt_utilities={"txt": I("chart-bar")}, button07={"txt": I("shield-home")},
+                              bt_icon={"txt": I("bluetooth")})
+    S["home:grid_few"] = dict(S["home:grid"], hidden=S["home:grid"]["hidden"] + ["button05", "button06", "button08",
+                                                                                 "button09", "button10"])
 
     # Calendar (ha/packages/nspanel_kalender.yaml): today, an empty day and a busy day
     def cal(label, rows, dots, more=0):
@@ -363,6 +394,8 @@ OUT = Path("/tmp/glass-pages/previews")
 
 
 def render_all(names):
+    if os.environ.get("CHROME_SHELL"):
+        return render_all_shell(names)
     from playwright.sync_api import sync_playwright
     S = samples()
     with sync_playwright() as pw:
@@ -386,6 +419,31 @@ def render_all(names):
                 p.screenshot(path=str(OUT / f"{key.replace(':', '_')}_{theme}.png"))
                 f.unlink()
         b.close()
+
+
+def page_html(key, theme, S):
+    name = key.split(":")[0]
+    sample = dict(S.get(key, {}))
+    if name == "home":
+        sample["weather"] = {"pic": (52 if theme == "dark" else 67) + 10}
+    if name.startswith("weather"):
+        sample["weather_icon"] = {"pic": G.WEATHER[theme] + 10}
+    body = render_page(name, theme, sample)
+    return PAGE_HTML.format(body=body, mdi=HERE / "mdi/package/fonts/materialdesignicons-webfont.woff2", ubuntu=UBUNTU)
+
+
+def render_all_shell(names):
+    """Render at 1x with the chrome-headless-shell binary in CHROME_SHELL (no Playwright)."""
+    S = samples()
+    for key in names:
+        for theme in ("dark", "light"):
+            f = OUT / f".{key.replace(':', '_')}_{theme}.html"
+            f.write_text(page_html(key, theme, S))
+            subprocess.run([os.environ["CHROME_SHELL"], "--no-sandbox", "--disable-dev-shm-usage", "--hide-scrollbars",
+                            "--window-size=480,320", "--virtual-time-budget=3000",
+                            f"--screenshot={OUT / (key.replace(':', '_') + '_' + theme + '.png')}", f"file://{f}"],
+                           check=True, capture_output=True, timeout=120)
+            f.unlink()
 
 
 if __name__ == "__main__":
