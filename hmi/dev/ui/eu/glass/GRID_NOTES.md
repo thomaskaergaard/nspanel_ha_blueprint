@@ -25,15 +25,14 @@ Working notes so a resumed run can continue. Not user documentation.
   wifi_icon 416 (28).
 - Clock card, info card, pills unchanged -> weather pictures 52-81 stay valid.
 
-## Status
+## Status: done (2026-12-01)
 
-- [x] previews (/tmp/grid-previews, preview.py samples home:grid, home:grid_all, home:grid_few; CHROME_SHELL)
-- [x] editor tool + workflow input (9d43eaf)
-- [ ] workflow run (objects added): run 46597773839 = add_objects home:button06:button08,button09,button10,
-      grow_pages home:300, replace_pictures 50 51 82 83. Commits were pushed during the run, so its push may
-      fail: then take hmi/nspanel_eu.HMI from the structure-debug artifact.
-- [ ] home.txt layout/code + sync
-- [x] firmware (112af08)
-- [x] blueprint (d58e5e7, yamllint OK)
-- [ ] pictures (rendered + dithered in 86378ac; import in the run above)
-- [ ] builds
+- Previews: /tmp/grid-previews (preview.py samples home:grid, home:grid_all, home:grid_few).
+- Structure run 46597773839 failed (selector typed into the page list; nothing committed).
+  Run 46598748559 succeeded (2d56ba5): button08-10 = ids 48-50, renamed in the editor,
+  home grown by 300 bytes, pictures 50 51 82 83 replaced. Sync a04e870.
+- Firmware 112af08, blueprint d58e5e7.
+- Build ESPHome 46598049847 OK (temporary ref 7e0320d, reverted 958606d).
+- Build TFT 46600011771 OK: 10,212,364 bytes, home 1860+216=2076 of 3584.
+- Not flashed. Flash TFT and firmware together (old firmware sets the menu icons to the
+  custom button font; old TFT has no button08-10).
