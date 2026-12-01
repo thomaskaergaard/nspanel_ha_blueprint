@@ -50,14 +50,19 @@ Page home
             {
                 weather.pic-=15
             }
-            for(sys0=3;sys0<=46;sys0++)
+            for(sys0=3;sys0<=50;sys0++)
             {
-                if(sys0!=7&&sys0!=33&&sys0!=34&&sys0!=38&&sys0!=39)
+                if(sys0!=7&&sys0!=33&&sys0!=34&&sys0!=38&&sys0!=39&&sys0!=47)
                 {
                     b[sys0].picc=sys2
                     b[sys0].pco=sys1
                 }
             }
+            for(sys0=28;sys0<=31;sys0++)
+            {
+                b[sys0].font=7
+            }
+            bt_utilities.font=7
             outdoor_temp.font=3
             indr_temp.font=3
             indr_temp_icon.font=7
@@ -303,9 +308,9 @@ Text chip_relay1
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 16
+        x coordinate            : 14
         y coordinate            : 6
-        Width                   : 30
+        Width                   : 25
         Height                  : 30
         Effect                  : load
         Effect Priority         : 0
@@ -330,9 +335,9 @@ Text chip_relay2
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 45
+        x coordinate            : 39
         y coordinate            : 6
-        Width                   : 30
+        Width                   : 25
         Height                  : 30
         Effect                  : load
         Effect Priority         : 0
@@ -357,9 +362,9 @@ Text chip_climate
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 74
+        x coordinate            : 64
         y coordinate            : 6
-        Width                   : 30
+        Width                   : 25
         Height                  : 30
         Effect                  : load
         Effect Priority         : 0
@@ -384,9 +389,9 @@ Text chip01
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 103
+        x coordinate            : 89
         y coordinate            : 6
-        Width                   : 30
+        Width                   : 25
         Height                  : 30
         Effect                  : load
         Effect Priority         : 0
@@ -411,9 +416,9 @@ Text chip02
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 132
+        x coordinate            : 114
         y coordinate            : 6
-        Width                   : 30
+        Width                   : 25
         Height                  : 30
         Effect                  : load
         Effect Priority         : 0
@@ -438,9 +443,9 @@ Text chip03
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 161
+        x coordinate            : 139
         y coordinate            : 6
-        Width                   : 30
+        Width                   : 25
         Height                  : 30
         Effect                  : load
         Effect Priority         : 0
@@ -465,9 +470,9 @@ Text chip04
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 190
+        x coordinate            : 164
         y coordinate            : 6
-        Width                   : 30
+        Width                   : 25
         Height                  : 30
         Effect                  : load
         Effect Priority         : 0
@@ -492,9 +497,9 @@ Text chip05
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 219
+        x coordinate            : 189
         y coordinate            : 6
-        Width                   : 30
+        Width                   : 25
         Height                  : 30
         Effect                  : load
         Effect Priority         : 0
@@ -519,9 +524,9 @@ Text chip06
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 248
+        x coordinate            : 214
         y coordinate            : 6
-        Width                   : 30
+        Width                   : 25
         Height                  : 30
         Effect                  : load
         Effect Priority         : 0
@@ -546,9 +551,9 @@ Text chip07
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 277
+        x coordinate            : 239
         y coordinate            : 6
-        Width                   : 30
+        Width                   : 25
         Height                  : 30
         Effect                  : load
         Effect Priority         : 0
@@ -600,7 +605,7 @@ Text value04
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 252
+        x coordinate            : 139
         y coordinate            : 9
         Width                   : 100
         Height                  : 25
@@ -627,9 +632,9 @@ Text value04_icon
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 354
+        x coordinate            : 239
         y coordinate            : 6
-        Width                   : 30
+        Width                   : 25
         Height                  : 30
         Effect                  : load
         Effect Priority         : 0
@@ -708,9 +713,9 @@ Text wifi_icon
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 414
+        x coordinate            : 416
         y coordinate            : 6
-        Width                   : 30
+        Width                   : 28
         Height                  : 30
         Effect                  : load
         Effect Priority         : 0
@@ -769,10 +774,10 @@ Text bt_notific
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 280
-        y coordinate            : 216
-        Width                   : 40
-        Height                  : 40
+        x coordinate            : 365
+        y coordinate            : 6
+        Width                   : 25
+        Height                  : 30
         Effect                  : load
         Effect Priority         : 0
         Effect Time             : 300
@@ -803,10 +808,10 @@ Text bt_qrcode
         Dragging                : 0
         Send Component ID       : on release
         Opacity                 : 127
-        x coordinate            : 322
-        y coordinate            : 216
-        Width                   : 40
-        Height                  : 40
+        x coordinate            : 315
+        y coordinate            : 6
+        Width                   : 25
+        Height                  : 30
         Effect                  : load
         Effect Priority         : 0
         Effect Time             : 300
@@ -830,10 +835,10 @@ Text bt_entities
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 364
-        y coordinate            : 216
-        Width                   : 40
-        Height                  : 40
+        x coordinate            : 340
+        y coordinate            : 6
+        Width                   : 25
+        Height                  : 30
         Effect                  : load
         Effect Priority         : 0
         Effect Time             : 300
@@ -879,10 +884,10 @@ Text button07
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 406
-        y coordinate            : 216
-        Width                   : 40
-        Height                  : 40
+        x coordinate            : 265
+        y coordinate            : 6
+        Width                   : 25
+        Height                  : 30
         Effect                  : load
         Effect Priority         : 0
         Effect Time             : 300
@@ -953,7 +958,7 @@ Text button01
         x coordinate            : 240
         y coordinate            : 52
         Width                   : 62
-        Height                  : 58
+        Height                  : 66
         Effect                  : load
         Effect Priority         : 0
         Effect Time             : 300
@@ -990,7 +995,7 @@ Text button02
         x coordinate            : 310
         y coordinate            : 52
         Width                   : 62
-        Height                  : 58
+        Height                  : 66
         Effect                  : load
         Effect Priority         : 0
         Effect Time             : 300
@@ -1027,7 +1032,7 @@ Text button03
         x coordinate            : 380
         y coordinate            : 52
         Width                   : 62
-        Height                  : 58
+        Height                  : 66
         Effect                  : load
         Effect Priority         : 0
         Effect Time             : 300
@@ -1062,9 +1067,9 @@ Text button04
         Send Component ID       : on press and release
         Opacity                 : 127
         x coordinate            : 240
-        y coordinate            : 126
+        y coordinate            : 125
         Width                   : 62
-        Height                  : 58
+        Height                  : 66
         Effect                  : load
         Effect Priority         : 0
         Effect Time             : 300
@@ -1099,9 +1104,9 @@ Text button05
         Send Component ID       : on press and release
         Opacity                 : 127
         x coordinate            : 310
-        y coordinate            : 126
+        y coordinate            : 125
         Width                   : 62
-        Height                  : 58
+        Height                  : 66
         Effect                  : load
         Effect Priority         : 0
         Effect Time             : 300
@@ -1136,9 +1141,9 @@ Text button06
         Send Component ID       : on press and release
         Opacity                 : 127
         x coordinate            : 380
-        y coordinate            : 126
+        y coordinate            : 125
         Width                   : 62
-        Height                  : 58
+        Height                  : 66
         Effect                  : load
         Effect Priority         : 0
         Effect Time             : 300
@@ -1165,6 +1170,117 @@ Text button06
             click_timer.en=0
             short_click_tm.en=1
 
+Text button08
+    Attributes
+        ID                      : 48
+        Scope                   : global
+        Dragging                : 0
+        Send Component ID       : on press and release
+        Opacity                 : 127
+        x coordinate            : 240
+        y coordinate            : 198
+        Width                   : 62
+        Height                  : 66
+        Effect                  : load
+        Effect Priority         : 0
+        Effect Time             : 300
+        Fill                    : crop image
+        Associated Keyboard     : none
+        Font ID                 : 8
+        Cropped Back. Picture ID: 0
+        Horizontal Alignment    : center
+        Vertical Alignment      : center
+        Input Type              : character
+        Text                    :
+        Max. Text Size          : 3
+        Word wrap               : disabled
+        Horizontal Spacing      : 0
+        Vertical Spacing        : 0
+
+    Events
+        Touch Press Event
+            short_click_tm.en=0
+            click_comp.txt="button08"
+            click_timer.en=1
+
+        Touch Release Event
+            click_timer.en=0
+            short_click_tm.en=1
+
+Text button09
+    Attributes
+        ID                      : 49
+        Scope                   : global
+        Dragging                : 0
+        Send Component ID       : on press and release
+        Opacity                 : 127
+        x coordinate            : 310
+        y coordinate            : 198
+        Width                   : 62
+        Height                  : 66
+        Effect                  : load
+        Effect Priority         : 0
+        Effect Time             : 300
+        Fill                    : crop image
+        Associated Keyboard     : none
+        Font ID                 : 8
+        Cropped Back. Picture ID: 0
+        Horizontal Alignment    : center
+        Vertical Alignment      : center
+        Input Type              : character
+        Text                    :
+        Max. Text Size          : 3
+        Word wrap               : disabled
+        Horizontal Spacing      : 0
+        Vertical Spacing        : 0
+
+    Events
+        Touch Press Event
+            short_click_tm.en=0
+            click_comp.txt="button09"
+            click_timer.en=1
+
+        Touch Release Event
+            click_timer.en=0
+            short_click_tm.en=1
+
+Text button10
+    Attributes
+        ID                      : 50
+        Scope                   : global
+        Dragging                : 0
+        Send Component ID       : on press and release
+        Opacity                 : 127
+        x coordinate            : 380
+        y coordinate            : 198
+        Width                   : 62
+        Height                  : 66
+        Effect                  : load
+        Effect Priority         : 0
+        Effect Time             : 300
+        Fill                    : crop image
+        Associated Keyboard     : none
+        Font ID                 : 8
+        Cropped Back. Picture ID: 0
+        Horizontal Alignment    : center
+        Vertical Alignment      : center
+        Input Type              : character
+        Text                    :
+        Max. Text Size          : 3
+        Word wrap               : disabled
+        Horizontal Spacing      : 0
+        Vertical Spacing        : 0
+
+    Events
+        Touch Press Event
+            short_click_tm.en=0
+            click_comp.txt="button10"
+            click_timer.en=1
+
+        Touch Release Event
+            click_timer.en=0
+            short_click_tm.en=1
+
 Text bt_utilities
     Attributes
         ID                      : 43
@@ -1172,10 +1288,10 @@ Text bt_utilities
         Dragging                : 0
         Send Component ID       : on release
         Opacity                 : 127
-        x coordinate            : 238
-        y coordinate            : 216
-        Width                   : 40
-        Height                  : 40
+        x coordinate            : 290
+        y coordinate            : 6
+        Width                   : 25
+        Height                  : 30
         Effect                  : load
         Effect Priority         : 0
         Effect Time             : 300
@@ -1253,9 +1369,9 @@ Text bt_icon
         Dragging                : 0
         Send Component ID       : on press and release
         Opacity                 : 127
-        x coordinate            : 384
+        x coordinate            : 390
         y coordinate            : 6
-        Width                   : 30
+        Width                   : 26
         Height                  : 30
         Effect                  : load
         Effect Priority         : 0
